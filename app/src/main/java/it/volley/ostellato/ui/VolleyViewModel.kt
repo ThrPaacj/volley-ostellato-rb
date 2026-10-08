@@ -1,0 +1,129 @@
+package it.volley.ostellato.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import it.volley.ostellato.data.MatchWithTeams
+import it.volley.ostellato.data.VolleyDao
+import it.volley.ostellato.model.Campionati
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.LocalDate
+
+/**
+ * Loads matches + standings for one campionato from the bundled/offline Room
+ * DB (Session 5: no network, no probabilities yet).
+ *
+ * - `null` giornata means "Oggi": today's matches, else the next giornata
+ *   with its "Nessuna gara oggi — prossima giornata: N" banner (mirrors
+ *   `volley/app/main.py _select_view`).
+ * - Each campionato keeps its own giornata selection ([GiornataMemory]), so
+ *   switching campionato and back restores the previous view.
+ * - Blocking DAO calls stay on [io]; stale results after a fast campionato
+ *   switch are dropped.
+ */
+class VolleyViewModel(
+    private val dao: VolleyDao,
+    private val today: () -> LocalDate = { LocalDate.now() },
+    private val io: CoroutineDispatcher = Dispatchers.IO,
+) : ViewModel() {
+
+    private val _state = MutableStateFlow(VolleyUiState())
+    val state: StateFlow<VolleyUiState> = _state
+
+    private val memory = GiornataMemory()
+    private var currentKey: String = Campionati.DEFAULT_KEY
+
+    init {
+        refresh()
+    }
+
+    /** Switch campionato (unknown keys fall back to the default, like the web). */
+    fun selectCampionato(key: String) {
+        memory.save(currentKey, _state.value.selectedGiornata)
+        currentKey = Campionati.get(key).key
+        refresh()
+    }
+
+    /** `null` = "Oggi". */
+    fun selectGiornata(giornata: Int?) {
+        memory.save(currentKey, giornata)
+        refresh()
+    }
+
+    private fun refresh() {
+        val key = currentKey
+        val selected = memory.restore(key)
+        _state.value = _state.value.copy(loading = true)
+        viewModelScope.launch {
+            val loaded = withContext(io) { load(key, selected) }
+            if (key == currentKey) _state.value = loaded
+        }
+    }
+
+    private fun load(campionatoKey: String, selected: Int?): VolleyUiState {
+        val entry = Campionati.get(campionatoKey)
+        val campionatoId = entry.currentCampionatoId
+        val storedGiornate = dao.listGiornate(campionatoId)
+        // Mirror the web fallback so the dropdown stays usable pre-seed.
+        val giornate = storedGiornate.ifEmpty { (1..26).toList() }
+        val standings = dao.standings(campionatoId)
+
+        val dayIso = today().toString()
+        val matches: List<MatchWithTeams>
+        val effective: Int?
+        val hasToday: Boolean
+        val upcoming: Int?
+        if (selected != null) {
+            matches = dao.matchesByGiornata(campionatoId, selected)
+            effective = selected
+            hasToday = false
+            upcoming = null
+        } else {
+            val todays = dao.matchesOnDate(campionatoId, dayIso)
+            if (todays.isNotEmpty()) {
+                matches = todays
+                effective = null
+                hasToday = true
+                upcoming = null
+            } else {
+                val next = dao.nextGiornata(campionatoId, "${dayIso}T00:00:00")
+                matches = if (next != null) dao.matchesByGiornata(campionatoId, next) else emptyList()
+                effective = next
+                hasToday = false
+                upcoming = next
+            }
+        }
+
+        val emptySeed = storedGiornate.isEmpty() && standings.isEmpty()
+        return VolleyUiState(
+            campionatoKey = entry.key,
+            title = entry.title,
+            seasonName = entry.currentSeasonName,
+            giornate = giornate,
+            selectedGiornata = selected,
+            matchesHeading = matchesHeadingFor(selected, hasToday, effective),
+            banner = bannerFor(selected, hasToday, upcoming, emptySeed),
+            matches = matches,
+            standings = standings,
+            isEmptySeed = emptySeed,
+            loading = false,
+        )
+    }
+}
+
+/** Factory so [MainActivity] can inject the DAO (and tests a fixed clock). */
+class VolleyViewModelFactory(
+    private val dao: VolleyDao,
+    private val today: () -> LocalDate = { LocalDate.now() },
+) : ViewModelProvider.Factory {
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        require(modelClass.isAssignableFrom(VolleyViewModel::class.java))
+        return VolleyViewModel(dao, today) as T
+    }
+}

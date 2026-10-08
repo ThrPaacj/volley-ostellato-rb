@@ -1,0 +1,111 @@
+package it.volley.ostellato.ui
+
+import it.volley.ostellato.data.MatchWithTeams
+import it.volley.ostellato.data.StandingWithTeam
+import it.volley.ostellato.model.Campionati
+
+/** One selectable campionato in the dropdown (key + label, display order). */
+data class CampionatoOption(val key: String, val label: String)
+
+/**
+ * Screen state for Session 5 (matches + standings, offline-first).
+ *
+ * No probabilities/forma yet (Session 6 wires the model in) and no refresh
+ * button/timestamp (Session 7). `selectedGiornata = null` means "Oggi"
+ * (today's matches, falling back to the next giornata).
+ */
+data class VolleyUiState(
+    val campionatoKey: String = Campionati.DEFAULT_KEY,
+    val campionati: List<CampionatoOption> =
+        Campionati.list().map { CampionatoOption(it.key, it.label) },
+    val title: String = Campionati.get(Campionati.DEFAULT_KEY).title,
+    val seasonName: String = Campionati.get(Campionati.DEFAULT_KEY).currentSeasonName,
+    val giornate: List<Int> = emptyList(),
+    val selectedGiornata: Int? = null,
+    val matchesHeading: String = "",
+    val banner: String? = null,
+    val matches: List<MatchWithTeams> = emptyList(),
+    val standings: List<StandingWithTeam> = emptyList(),
+    /** True when this campionato has no seed at all (web: empty giornate + standings). */
+    val isEmptySeed: Boolean = false,
+    val loading: Boolean = true,
+)
+
+/**
+ * Matches heading, mirroring `volley/app/main.py _select_view`:
+ * explicit giornata -> "Gare — Nª giornata", today's matches -> "Gare di
+ * oggi", otherwise the fallback giornata (or bare "Gare" when none exists).
+ */
+fun matchesHeadingFor(
+    selectedGiornata: Int?,
+    hasTodayMatches: Boolean,
+    effectiveGiornata: Int?,
+): String = when {
+    selectedGiornata != null -> "Gare — ${selectedGiornata}ª giornata"
+    hasTodayMatches -> "Gare di oggi"
+    effectiveGiornata != null -> "Gare — ${effectiveGiornata}ª giornata"
+    else -> "Gare"
+}
+
+/**
+ * Banner above the matches, mirroring `main.py`:
+ * - empty seed -> "Dati non ancora caricati" (short form; Session 7 adds the
+ *   "Aggiorna dati" button the web text points to);
+ * - explicit giornata or today's matches -> no banner;
+ * - otherwise "Nessuna gara oggi — prossima giornata: N" (or the bare
+ *   "Nessuna gara oggi." when nothing is scheduled).
+ */
+fun bannerFor(
+    selectedGiornata: Int?,
+    hasTodayMatches: Boolean,
+    upcomingGiornata: Int?,
+    isEmptySeed: Boolean,
+): String? = when {
+    isEmptySeed -> "Dati non ancora caricati"
+    selectedGiornata != null -> null
+    hasTodayMatches -> null
+    upcomingGiornata != null -> "Nessuna gara oggi — prossima giornata: $upcomingGiornata"
+    else -> "Nessuna gara oggi."
+}
+
+/**
+ * Per-campionato giornata memory: switching campionato preserves each
+ * campionato's selection (PLAN Session 5 accept). `null` means "Oggi",
+ * which is also the default for a never-visited campionato.
+ */
+class GiornataMemory {
+    private val saved = mutableMapOf<String, Int?>()
+
+    fun save(campionatoKey: String, giornata: Int?) {
+        saved[campionatoKey] = giornata
+    }
+
+    fun restore(campionatoKey: String): Int? = saved[campionatoKey]
+
+    fun snapshot(): Map<String, Int?> = saved.toMap()
+}
+
+/**
+ * `"2026-10-16T21:00:00"` -> `"16/10/26 21:00"`, mirroring the web
+ * `strftime('%d/%m/%y %H:%M')`. Null/blank/unparseable -> `"-"`.
+ */
+fun formatKickoff(kickoffAt: String?): String {
+    if (kickoffAt.isNullOrBlank()) return "-"
+    val match = Regex("""^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})""").find(kickoffAt)
+        ?: return "-"
+    val (year, month, day, hour, minute) = match.destructured
+    return "$day/$month/${year.takeLast(2)} $hour:$minute"
+}
+
+/**
+ * Italian decimal comma (`4.18` -> `"4,18"`, `"-"` when null), mirroring the
+ * web `it_num` filter. Rendered via the US locale + comma swap so output is
+ * deterministic regardless of device locale.
+ */
+fun formatItNum(value: Double?, digits: Int = 2): String {
+    if (value == null) return "-"
+    return "%.${digits}f".format(java.util.Locale.US, value).replace('.', ',')
+}
+
+/** Result cell: the stored result, or `"-"` when the match is unplayed. */
+fun formatResult(result: String?): String = result ?: "-"

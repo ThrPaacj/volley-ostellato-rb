@@ -3,38 +3,29 @@ package it.volley.ostellato
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import it.volley.ostellato.data.VolleyDatabase
+import it.volley.ostellato.ui.VolleyApp
+import it.volley.ostellato.ui.VolleyViewModel
+import it.volley.ostellato.ui.VolleyViewModelFactory
 
 class MainActivity : ComponentActivity() {
+    private val db by lazy { VolleyDatabase.create(applicationContext) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val dao = db.volleyDao()
         setContent {
             MaterialTheme {
-                VolleyApp()
+                val vm: VolleyViewModel = viewModel(
+                    factory = VolleyViewModelFactory(dao),
+                )
+                VolleyApp(vm)
             }
-        }
-    }
-}
-
-@Composable
-fun VolleyApp() {
-    Scaffold { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("Volley Ostellato — in arrivo")
         }
     }
 }
@@ -43,6 +34,6 @@ fun VolleyApp() {
 @Composable
 fun VolleyAppPreview() {
     MaterialTheme {
-        VolleyApp()
+        Text("Volley Ostellato")
     }
 }
