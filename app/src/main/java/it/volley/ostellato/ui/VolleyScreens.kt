@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -49,13 +50,17 @@ import it.volley.ostellato.data.StandingWithTeam
 import it.volley.ostellato.data.TeamEntity
 
 /**
- * Session 6 core UI: header + campionato/giornata dropdowns + partite list
+ * Session 7 core UI: header + campionato/giornata dropdowns + partite list
  * (with win probability `%` next to each team and last-5 forma `V/S + ▲/▼/▬`
  * below the name, mirroring the web `home.html`) + classifica table
  * (offline seed data). Ostellato rows are highlighted; Italian strings and
  * the web empty states are preserved.
  *
- * "Aggiorna dati" + timestamp (Session 7) plugs into this screen later.
+ * The header mirrors the web `site-head`: `Ultimo aggiornamento: ...` stamp
+ * (per-campionato `last_refresh:<chiave>`) + `Aggiorna dati` button for the
+ * current campionato; the transient refresh outcome (`flash`, web
+ * `_refresh_flash`) renders above the giornata banner. Offline the cached
+ * data keeps showing with the error flash.
  */
 @Composable
 fun VolleyApp(
@@ -67,6 +72,7 @@ fun VolleyApp(
         state = state,
         onCampionato = viewModel::selectCampionato,
         onGiornata = viewModel::selectGiornata,
+        onRefresh = viewModel::refreshData,
         modifier = modifier,
     )
 }
@@ -76,6 +82,7 @@ fun VolleyScreen(
     state: VolleyUiState,
     onCampionato: (String) -> Unit,
     onGiornata: (Int?) -> Unit,
+    onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(modifier = modifier) { innerPadding ->
@@ -88,6 +95,26 @@ fun VolleyScreen(
         ) {
             Text("Volley Ostellato", style = MaterialTheme.typography.headlineSmall)
             Text(state.title, style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(8.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "Ultimo aggiornamento: ${state.lastUpdate}",
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.weight(1f),
+                )
+                Spacer(Modifier.width(8.dp))
+                Button(
+                    onClick = onRefresh,
+                    enabled = !state.refreshing && !state.loading,
+                ) {
+                    Text(if (state.refreshing) "Aggiornamento…" else "Aggiorna dati")
+                }
+            }
             Spacer(Modifier.height(12.dp))
 
             CampionatoDropdown(state, onCampionato)
@@ -100,6 +127,7 @@ fun VolleyScreen(
                 return@Column
             }
 
+            state.flash?.let { Flash(text = it, isError = state.flashIsError) }
             state.banner?.let { Banner(text = it) }
 
             Text(state.matchesHeading, style = MaterialTheme.typography.titleMedium)
@@ -135,6 +163,31 @@ private fun Banner(text: String) {
             .fillMaxWidth()
             .padding(bottom = 8.dp)
             .background(MaterialTheme.colorScheme.secondaryContainer)
+            .padding(8.dp),
+    )
+}
+
+@Composable
+private fun Flash(text: String, isError: Boolean) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium,
+        fontWeight = FontWeight.Bold,
+        color = if (isError) {
+            MaterialTheme.colorScheme.onErrorContainer
+        } else {
+            MaterialTheme.colorScheme.onPrimaryContainer
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 8.dp)
+            .background(
+                if (isError) {
+                    MaterialTheme.colorScheme.errorContainer
+                } else {
+                    MaterialTheme.colorScheme.primaryContainer
+                },
+            )
             .padding(8.dp),
     )
 }
@@ -455,6 +508,10 @@ private fun previewState(): VolleyUiState {
             ),
         ),
         loading = false,
+        lastUpdate = "08/10/2026 09:30",
+        refreshing = false,
+        flash = null,
+        flashIsError = false,
     )
 }
 
@@ -462,6 +519,6 @@ private fun previewState(): VolleyUiState {
 @Composable
 fun VolleyScreenPreview() {
     MaterialTheme {
-        VolleyScreen(state = previewState(), onCampionato = {}, onGiornata = {})
+        VolleyScreen(state = previewState(), onCampionato = {}, onGiornata = {}, onRefresh = {})
     }
 }

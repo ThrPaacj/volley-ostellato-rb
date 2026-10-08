@@ -126,4 +126,60 @@ class VolleyUiLogicTest {
         assertEquals("-", formatResult(null))
         assertEquals("3 - 0", formatResult("3 - 0"))
     }
+
+    // --- refreshFlash (mirrors main.py _refresh_flash) ---
+
+    @Test
+    fun refreshFlash_errorWins() {
+        assertEquals(
+            "Aggiornamento non riuscito. Controlla la connessione e riprova.",
+            refreshFlash(updated = true, error = true),
+        )
+        assertEquals(
+            "Aggiornamento non riuscito. Controlla la connessione e riprova.",
+            refreshFlash(updated = false, error = true),
+        )
+    }
+
+    @Test
+    fun refreshFlash_success() {
+        assertEquals("Dati aggiornati con successo.", refreshFlash(updated = true, error = false))
+    }
+
+    @Test
+    fun refreshFlash_none() {
+        assertNull(refreshFlash(updated = false, error = false))
+    }
+
+    // --- formatLastUpdate (mirrors main.py _last_update) ---
+
+    @Test
+    fun formatLastUpdate_unknown() {
+        assertEquals("dati non ancora caricati", formatLastUpdate(null))
+        assertEquals("dati non ancora caricati", formatLastUpdate(""))
+        assertEquals("dati non ancora caricati", formatLastUpdate("   "))
+    }
+
+    @Test
+    fun formatLastUpdate_localDateTime() {
+        // No zone: rendered as-is, independent of device timezone.
+        assertEquals("08/10/2026 09:30", formatLastUpdate("2026-10-08T09:30:00"))
+    }
+
+    @Test
+    fun formatLastUpdate_offsetStamp() {
+        val previous = java.util.TimeZone.getDefault()
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"))
+        try {
+            assertEquals("08/10/2026 09:30", formatLastUpdate("2026-10-08T09:30:00+00:00"))
+            assertEquals("08/10/2026 12:00", formatLastUpdate("2026-10-08T12:00:00Z"))
+        } finally {
+            java.util.TimeZone.setDefault(previous)
+        }
+    }
+
+    @Test
+    fun formatLastUpdate_garbagePassesThrough() {
+        assertEquals("not-a-stamp", formatLastUpdate("not-a-stamp"))
+    }
 }

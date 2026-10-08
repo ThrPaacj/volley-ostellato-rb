@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import it.volley.ostellato.data.MatchWithTeams
+import it.volley.ostellato.data.RefreshRepository
 import it.volley.ostellato.data.VolleyDao
 import it.volley.ostellato.data.groupTeamHistory
 import it.volley.ostellato.model.Campionati
@@ -17,7 +18,8 @@ import java.time.LocalDate
 
 /**
  * Loads matches + standings + probabilities/forma for one campionato from
- * the bundled/offline Room DB (Session 6: model wired in, still no network).
+ * the bundled/offline Room DB, plus per-campionato FIPAV refresh
+ * (Session 7: mirrors `main.py POST /aggiorna` + `db.refresh_current`).
  *
  * Strengths come from *this* campionato's current + past standings (per
  * `main.py`: same società, different % per campionato); trends/forma from
@@ -29,6 +31,9 @@ import java.time.LocalDate
  *   `volley/app/main.py _select_view`).
  * - Each campionato keeps its own giornata selection ([GiornataMemory]), so
  *   switching campionato and back restores the previous view.
+ * - [refreshData] re-scrapes only the current season of the visible
+ *   campionato; network failures keep the cached data and show the
+ *   `"Aggiornamento non riuscito. ..."` flash (airplane mode).
  * - Blocking DAO calls stay on [io]; stale results after a fast campionato
  *   switch are dropped.
  */
@@ -36,6 +41,7 @@ class VolleyViewModel(
     private val dao: VolleyDao,
     private val today: () -> LocalDate = { LocalDate.now() },
     private val io: CoroutineDispatcher = Dispatchers.IO,
+    private val refreshRepo: RefreshRepository? = null,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(VolleyUiState())
@@ -61,9 +67,47 @@ class VolleyViewModel(
         refresh()
     }
 
+    /**
+     * Re-scrape the visible campionato's current season (web
+     * `POST /aggiorna`). No-op when no [RefreshRepository] was injected
+     * (pure-offline previews/tests). Success reloads the view and shows
+     * `"Dati aggiornati con successo."`; failure keeps the cache and shows
+     * the error flash.
+     */
+    fun refreshData() {
+        val repo = refreshRepo ?: return
+        val key = currentKey
+        _state.value = _state.value.copy(refreshing = true, flash = null, flashIsError = false)
+        viewModelScope.launch {
+            try {
+                withContext(io) { repo.refreshCurrent(key) }
+            } catch (_: Exception) {
+                if (key == currentKey) {
+                    _state.value = _state.value.copy(
+                        refreshing = false,
+                        flash = refreshFlash(updated = false, error = true),
+                        flashIsError = true,
+                    )
+                }
+                return@launch
+            }
+            val selected = memory.restore(key)
+            val loaded = withContext(io) { load(key, selected) }
+            if (key == currentKey) {
+                _state.value = loaded.copy(
+                    refreshing = false,
+                    flash = refreshFlash(updated = true, error = false),
+                    flashIsError = false,
+                )
+            }
+        }
+    }
+
     private fun refresh() {
         val key = currentKey
         val selected = memory.restore(key)
+        // Web flash (`?aggiornato`/`?errore`) is transient: a navigation
+        // clears it, so a campionato/giornata switch drops flash/refreshing.
         _state.value = _state.value.copy(loading = true)
         viewModelScope.launch {
             val loaded = withContext(io) { load(key, selected) }
@@ -115,6 +159,11 @@ class VolleyViewModel(
         val forma = formaFor(history)
         val probs = probsFor(matches, strengths, trends)
 
+        // Session 7: header stamp (web `last_update`, per-campionato first).
+        val lastUpdate = formatLastUpdate(
+            dao.getMeta("last_refresh:${entry.key}") ?: dao.getMeta("last_refresh"),
+        )
+
         return VolleyUiState(
             campionatoKey = entry.key,
             title = entry.title,
@@ -129,18 +178,23 @@ class VolleyViewModel(
             forma = forma,
             isEmptySeed = emptySeed,
             loading = false,
+            lastUpdate = lastUpdate,
+            refreshing = false,
+            flash = null,
+            flashIsError = false,
         )
     }
 }
 
-/** Factory so [MainActivity] can inject the DAO (and tests a fixed clock). */
+/** Factory so [MainActivity] can inject the DAO + refresh repo (and tests a fixed clock). */
 class VolleyViewModelFactory(
     private val dao: VolleyDao,
     private val today: () -> LocalDate = { LocalDate.now() },
+    private val refreshRepo: RefreshRepository? = null,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         require(modelClass.isAssignableFrom(VolleyViewModel::class.java))
-        return VolleyViewModel(dao, today) as T
+        return VolleyViewModel(dao, today, refreshRepo = refreshRepo) as T
     }
 }

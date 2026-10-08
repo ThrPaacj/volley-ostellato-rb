@@ -21,8 +21,11 @@ import java.time.temporal.ChronoUnit
  *
  * All writes run inside one `runInTransaction` block; calls are blocking and
  * must stay off the main thread.
+ *
+ * Open for Session 7 ViewModel tests, which fake [refreshCurrent] without
+ * network fixtures.
  */
-class RefreshRepository(
+open class RefreshRepository(
     private val db: VolleyDatabase,
     private val client: FipavClient = FipavClient(),
 ) {
@@ -33,7 +36,7 @@ class RefreshRepository(
     )
 
     /** Fetch the current season of [campionatoKey] and persist it. */
-    fun refreshCurrent(campionatoKey: String = Campionati.DEFAULT_KEY): Summary {
+    open fun refreshCurrent(campionatoKey: String = Campionati.DEFAULT_KEY): Summary {
         val entry = Campionati.get(campionatoKey)
         // Fetch first: on network failure nothing below runs, cache is kept.
         val page = client.scrapeFor(entry.key, season = "current")

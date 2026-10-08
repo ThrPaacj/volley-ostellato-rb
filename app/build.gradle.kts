@@ -5,9 +5,41 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+import java.util.Properties
+
+// Optional release signing (Session 7): keep the keystore + passwords out of
+// git (`*.jks`/`*.keystore`/`local.properties` are gitignored). Create once
+// with keytool (see README), then add to local.properties:
+//   volley.keystore.path=C\:\\Users\\you\\volley-release.jks
+//   volley.keystore.password=...
+//   volley.key.alias=volley
+//   volley.key.password=...
+// (env VOLLEY_KEYSTORE_PATH/PASSWORD, VOLLEY_KEY_ALIAS/PASSWORD work too).
+// Without it, assembleRelease stays unsigned.
+val volleyLocalProps = Properties()
+run {
+    val propsFile = rootProject.file("local.properties")
+    if (propsFile.exists()) propsFile.inputStream().use { stream -> volleyLocalProps.load(stream) }
+}
+fun volleySecret(prop: String, env: String): String? =
+    volleyLocalProps.getProperty(prop)?.takeIf { value: String -> value.isNotBlank() }
+        ?: System.getenv(env)?.takeIf { value: String -> value.isNotBlank() }
+
 android {
     namespace = "it.volley.ostellato"
     compileSdk = 35
+
+    signingConfigs {
+        val keystorePath = volleySecret("volley.keystore.path", "VOLLEY_KEYSTORE_PATH")
+        if (keystorePath != null && file(keystorePath).exists()) {
+            create("volleyRelease") {
+                storeFile = file(keystorePath)
+                storePassword = volleySecret("volley.keystore.password", "VOLLEY_KEYSTORE_PASSWORD")
+                keyAlias = volleySecret("volley.key.alias", "VOLLEY_KEY_ALIAS")
+                keyPassword = volleySecret("volley.key.password", "VOLLEY_KEY_PASSWORD")
+            }
+        }
+    }
 
     defaultConfig {
         applicationId = "it.volley.ostellato"
@@ -38,6 +70,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Signed when volleyRelease is configured above, else unsigned.
+            signingConfigs.findByName("volleyRelease")?.let { signingConfig = it }
         }
     }
     compileOptions {

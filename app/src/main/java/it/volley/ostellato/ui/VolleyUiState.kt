@@ -8,17 +8,23 @@ import it.volley.ostellato.model.Campionati
 data class CampionatoOption(val key: String, val label: String)
 
 /**
- * Screen state for Session 6 (matches + standings + probabilities/forma,
- * offline-first).
+ * Screen state for Session 7 (matches + standings + probabilities/forma +
+ * FIPAV refresh, offline-first).
  *
- * No refresh button/timestamp yet (Session 7). `selectedGiornata = null`
- * means "Oggi" (today's matches, falling back to the next giornata).
+ * `selectedGiornata = null` means "Oggi" (today's matches, falling back to
+ * the next giornata).
  *
  * - [probs]: match id -> `(homePct, awayPct)` percents summing to 100
  *   (mirrors `main.py _with_probabilities`; missing strengths/trends fall
  *   back to neutral so every shown match has a probability);
  * - [forma]: team id -> last-5 `V/S` letters + `▲/▼/▬` arrow (mirrors
  *   `_attach_forma`; only teams with finished matches have an entry).
+ * - [lastUpdate]: display-ready refresh stamp, mirroring the web
+ *   `last_update` (`"dati non ancora caricati"` when no refresh is known);
+ * - [refreshing]: true while a FIPAV refresh is in flight (button disabled);
+ * - [flash]/[flashIsError]: transient outcome of `POST /aggiorna`
+ *   (`_refresh_flash`): success or `"Aggiornamento non riuscito. ..."`
+ *   error, cleared on the next campionato/giornata navigation.
  */
 data class VolleyUiState(
     val campionatoKey: String = Campionati.DEFAULT_KEY,
@@ -37,6 +43,14 @@ data class VolleyUiState(
     /** True when this campionato has no seed at all (web: empty giornate + standings). */
     val isEmptySeed: Boolean = false,
     val loading: Boolean = true,
+    /** Display stamp for the header (`Ultimo aggiornamento: ...`). */
+    val lastUpdate: String = "dati non ancora caricati",
+    /** True while `refreshData()` awaits the FIPAV fetch. */
+    val refreshing: Boolean = false,
+    /** Transient refresh outcome banner (web `flash`); null when none. */
+    val flash: String? = null,
+    /** True when [flash] is the network-error text (error styling). */
+    val flashIsError: Boolean = false,
 )
 
 /**
@@ -74,6 +88,42 @@ fun bannerFor(
     hasTodayMatches -> null
     upcomingGiornata != null -> "Nessuna gara oggi — prossima giornata: $upcomingGiornata"
     else -> "Nessuna gara oggi."
+}
+
+/**
+ * Refresh outcome banner, mirroring `volley/app/main.py _refresh_flash`:
+ * error text wins, then the success text, else no banner.
+ */
+fun refreshFlash(updated: Boolean, error: Boolean): String? = when {
+    error -> "Aggiornamento non riuscito. Controlla la connessione e riprova."
+    updated -> "Dati aggiornati con successo."
+    else -> null
+}
+
+/**
+ * Display stamp for the header, mirroring `volley/app/main.py _last_update`:
+ * `"dati non ancora caricati"` when unknown, else `"dd/MM/yyyy HH:mm"`.
+ * Accepts the ISO stamps written by `db.py _now_iso`
+ * (`"...+00:00"`) and by [RefreshRepository] (`Instant` `"...Z"`); an
+ * unparseable non-blank stamp is returned as-is.
+ */
+fun formatLastUpdate(stamp: String?): String {
+    if (stamp.isNullOrBlank()) return "dati non ancora caricati"
+    val text = stamp.trim()
+    val zoned = try {
+        java.time.Instant.parse(text).atZone(java.time.ZoneId.systemDefault())
+    } catch (_: Exception) {
+        try {
+            java.time.OffsetDateTime.parse(text).atZoneSameInstant(java.time.ZoneId.systemDefault())
+        } catch (_: Exception) {
+            try {
+                java.time.LocalDateTime.parse(text).atZone(java.time.ZoneId.systemDefault())
+            } catch (_: Exception) {
+                return text
+            }
+        }
+    }
+    return zoned.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
 }
 
 /**
