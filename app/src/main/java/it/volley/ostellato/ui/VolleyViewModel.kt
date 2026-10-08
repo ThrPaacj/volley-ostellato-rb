@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import it.volley.ostellato.data.MatchWithTeams
 import it.volley.ostellato.data.VolleyDao
+import it.volley.ostellato.data.groupTeamHistory
 import it.volley.ostellato.model.Campionati
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -15,8 +16,13 @@ import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
 /**
- * Loads matches + standings for one campionato from the bundled/offline Room
- * DB (Session 5: no network, no probabilities yet).
+ * Loads matches + standings + probabilities/forma for one campionato from
+ * the bundled/offline Room DB (Session 6: model wired in, still no network).
+ *
+ * Strengths come from *this* campionato's current + past standings (per
+ * `main.py`: same società, different % per campionato); trends/forma from
+ * current + past played matches (most recent first). Missing strengths fall
+ * back to neutral so every match has a probability.
  *
  * - `null` giornata means "Oggi": today's matches, else the next giornata
  *   with its "Nessuna gara oggi — prossima giornata: N" banner (mirrors
@@ -100,6 +106,15 @@ class VolleyViewModel(
         }
 
         val emptySeed = storedGiornate.isEmpty() && standings.isEmpty()
+
+        // Session 6: per-campionato probabilities + forma (mirrors main.py).
+        val pastStandings = dao.standings(entry.pastCampionatoId)
+        val strengths = buildTeamStrengths(standings, pastStandings, entry.pastTeamCount)
+        val history = groupTeamHistory(dao.playedMatches(campionatoId, entry.pastCampionatoId))
+        val trends = trendsFor(history)
+        val forma = formaFor(history)
+        val probs = probsFor(matches, strengths, trends)
+
         return VolleyUiState(
             campionatoKey = entry.key,
             title = entry.title,
@@ -110,6 +125,8 @@ class VolleyViewModel(
             banner = bannerFor(selected, hasToday, upcoming, emptySeed),
             matches = matches,
             standings = standings,
+            probs = probs,
+            forma = forma,
             isEmptySeed = emptySeed,
             loading = false,
         )

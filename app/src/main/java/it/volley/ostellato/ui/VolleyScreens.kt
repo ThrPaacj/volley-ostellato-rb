@@ -33,8 +33,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -45,12 +49,13 @@ import it.volley.ostellato.data.StandingWithTeam
 import it.volley.ostellato.data.TeamEntity
 
 /**
- * Session 5 core UI: header + campionato/giornata dropdowns + partite list +
- * classifica table (offline seed data). Ostellato rows are highlighted;
- * Italian strings and the web empty states are preserved.
+ * Session 6 core UI: header + campionato/giornata dropdowns + partite list
+ * (with win probability `%` next to each team and last-5 forma `V/S + ▲/▼/▬`
+ * below the name, mirroring the web `home.html`) + classifica table
+ * (offline seed data). Ostellato rows are highlighted; Italian strings and
+ * the web empty states are preserved.
  *
- * Probabilities + forma (Session 6) and "Aggiorna dati" + timestamp
- * (Session 7) plug into this screen later.
+ * "Aggiorna dati" + timestamp (Session 7) plugs into this screen later.
  */
 @Composable
 fun VolleyApp(
@@ -102,7 +107,7 @@ fun VolleyScreen(
             if (state.matches.isEmpty()) {
                 Text("Nessuna gara da mostrare.", style = MaterialTheme.typography.bodyMedium)
             } else {
-                state.matches.forEach { row -> MatchCard(row) }
+                state.matches.forEach { row -> MatchCard(row, state.probs, state.forma) }
             }
 
             Spacer(Modifier.height(16.dp))
@@ -209,8 +214,13 @@ private fun GiornataDropdown(state: VolleyUiState, onGiornata: (Int?) -> Unit) {
 }
 
 @Composable
-private fun MatchCard(row: MatchWithTeams) {
+private fun MatchCard(
+    row: MatchWithTeams,
+    probs: Map<Long, Pair<Int, Int>>,
+    forma: Map<Long, FormaDisplay>,
+) {
     val ostellato = row.home.isOstellato || row.away.isOstellato
+    val (homePct, awayPct) = probs[row.match.id] ?: (null to null)
     Card(
         colors = if (ostellato) {
             CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
@@ -237,8 +247,18 @@ private fun MatchCard(row: MatchWithTeams) {
                 )
             }
             Spacer(Modifier.height(4.dp))
-            TeamLine(name = row.home.nameDisplay, isOstellato = row.home.isOstellato)
-            TeamLine(name = row.away.nameDisplay, isOstellato = row.away.isOstellato)
+            TeamLine(
+                name = row.home.nameDisplay,
+                probPct = homePct,
+                forma = forma[row.home.id],
+                isOstellato = row.home.isOstellato,
+            )
+            TeamLine(
+                name = row.away.nameDisplay,
+                probPct = awayPct,
+                forma = forma[row.away.id],
+                isOstellato = row.away.isOstellato,
+            )
             row.match.setsDetail?.let { detail ->
                 Spacer(Modifier.height(4.dp))
                 Text(detail, style = MaterialTheme.typography.bodySmall)
@@ -248,16 +268,59 @@ private fun MatchCard(row: MatchWithTeams) {
 }
 
 @Composable
-private fun TeamLine(name: String, isOstellato: Boolean) {
+private fun TeamLine(name: String, probPct: Int?, forma: FormaDisplay?, isOstellato: Boolean) {
+    Column(Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = name,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = if (isOstellato) FontWeight.Bold else FontWeight.Normal,
+                color = if (isOstellato) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = formatProb(probPct),
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        forma?.let { FormaLine(it) }
+    }
+}
+
+private val FormaGreen = Color(0xFF1A7F37)
+private val FormaRed = Color(0xFFD1242F)
+
+@Composable
+private fun FormaLine(forma: FormaDisplay) {
     Text(
-        text = name,
-        style = MaterialTheme.typography.bodyLarge,
-        fontWeight = if (isOstellato) FontWeight.Bold else FontWeight.Normal,
-        color = if (isOstellato) {
-            MaterialTheme.colorScheme.onPrimaryContainer
-        } else {
-            MaterialTheme.colorScheme.onSurface
+        text = buildAnnotatedString {
+            forma.letters.forEach { letter ->
+                withStyle(SpanStyle(color = if (letter == "V") FormaGreen else FormaRed, fontWeight = FontWeight.Bold)) {
+                    append(letter)
+                }
+                append(" ")
+            }
+            val arrowColor = when (forma.dir) {
+                "up" -> FormaGreen
+                "down" -> FormaRed
+                else -> Color.Gray
+            }
+            val arrowWeight = if (forma.dir == "flat") FontWeight.Normal else FontWeight.Bold
+            withStyle(SpanStyle(color = arrowColor, fontWeight = arrowWeight)) {
+                append(forma.arrow)
+            }
         },
+        style = MaterialTheme.typography.bodySmall,
     )
 }
 
@@ -359,7 +422,7 @@ private fun previewState(): VolleyUiState {
         matches = listOf(
             MatchWithTeams(
                 match = MatchEntity(
-                    campionatoId = 93377, giornata = 1, gara = 1,
+                    id = 10, campionatoId = 93377, giornata = 1, gara = 1,
                     kickoffAt = "2026-10-15T21:15:00",
                     homeTeamId = 1, awayTeamId = 2, result = "3 - 0",
                     setsDetail = "25-20, 25-18, 25-22",
@@ -367,6 +430,11 @@ private fun previewState(): VolleyUiState {
                 home = home,
                 away = away,
             ),
+        ),
+        probs = mapOf(10L to (13 to 87)),
+        forma = mapOf(
+            2L to FormaDisplay(listOf("V", "V", "V"), "▲", "up"),
+            1L to FormaDisplay(listOf("S", "S"), "▼", "down"),
         ),
         standings = listOf(
             StandingWithTeam(

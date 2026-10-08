@@ -8,11 +8,17 @@ import it.volley.ostellato.model.Campionati
 data class CampionatoOption(val key: String, val label: String)
 
 /**
- * Screen state for Session 5 (matches + standings, offline-first).
+ * Screen state for Session 6 (matches + standings + probabilities/forma,
+ * offline-first).
  *
- * No probabilities/forma yet (Session 6 wires the model in) and no refresh
- * button/timestamp (Session 7). `selectedGiornata = null` means "Oggi"
- * (today's matches, falling back to the next giornata).
+ * No refresh button/timestamp yet (Session 7). `selectedGiornata = null`
+ * means "Oggi" (today's matches, falling back to the next giornata).
+ *
+ * - [probs]: match id -> `(homePct, awayPct)` percents summing to 100
+ *   (mirrors `main.py _with_probabilities`; missing strengths/trends fall
+ *   back to neutral so every shown match has a probability);
+ * - [forma]: team id -> last-5 `V/S` letters + `▲/▼/▬` arrow (mirrors
+ *   `_attach_forma`; only teams with finished matches have an entry).
  */
 data class VolleyUiState(
     val campionatoKey: String = Campionati.DEFAULT_KEY,
@@ -26,6 +32,8 @@ data class VolleyUiState(
     val banner: String? = null,
     val matches: List<MatchWithTeams> = emptyList(),
     val standings: List<StandingWithTeam> = emptyList(),
+    val probs: Map<Long, Pair<Int, Int>> = emptyMap(),
+    val forma: Map<Long, FormaDisplay> = emptyMap(),
     /** True when this campionato has no seed at all (web: empty giornate + standings). */
     val isEmptySeed: Boolean = false,
     val loading: Boolean = true,

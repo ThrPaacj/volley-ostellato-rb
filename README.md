@@ -25,11 +25,14 @@ gradlew.bat assembleRelease :: APK release da distribuire via file
 
 ## Stato
 
-Vedi `PLAN.md` — Session 5: UI principale (`ui/VolleyScreens.kt`,
+Vedi `PLAN.md` — Session 6: probabilità + forma (`ui/MatchExtras.kt`,
+`VolleyViewModel`, specchio di `volley/app/main.py _with_probabilities` /
+`_team_trend_info` / `_attach_forma`: `%` accanto a ogni squadra, forma `V/S`
+ultime-5 + `▲/▼/▬`, valori per campionato — stessa società, `%` diverse,
+17FC neutrale al via; «Aggiorna dati» in Session 7). Session 5: UI principale (`ui/VolleyScreens.kt`,
 `VolleyViewModel`, specchio di `volley/app/main.py _select_view`: header +
 dropdown campionato/giornata + partite + classifica, highlight Ostellato,
-stati vuoti italiani, giornata preservata tra campionati; probabilità/forma
-in Session 6, «Aggiorna dati» in Session 7). Session 4: refresh FIPAV (`data/Fipav*.kt`,
+stati vuoti italiani, giornata preservata tra campionati). Session 4: refresh FIPAV (`data/Fipav*.kt`,
 `RefreshRepository`, specchio di `volley/app/scrape.py` + `refresh_current`)
 per campionato (passato congelato, `last_refresh:<chiave>`), offline-first:
 senza rete restano i dati in cache. Test parser/refresh su JVM con fixture
