@@ -1,0 +1,1049 @@
+<!--
+CId=86104
+StId=2297
+-->
+
+<!DOCTYPE html>
+<html>
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><link href="/js/jquery/jquery-ui.css" type="text/css" rel="stylesheet" /><link href="/css/base.min.css" type="text/css" rel="stylesheet" /><link rel="stylesheet" type="text/css" href="/css/modal-menu.css" /><link rel="stylesheet" type="text/css" href="/js/lightslider/css/lightslider.css" /><link rel="stylesheet" type="text/css" href="/js/slicknav/slicknav.css" /><link rel="stylesheet" type="text/css" href="/js/slicknav/slicknav-style.css" /><link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.ashx" />
+
+    <script src="/js/jquery/jquery-3.1.0.min.js"></script>
+    <script src="/js/jquery/jquery-ui.js"></script>
+    <script type="text/javascript">
+        jQuery.noConflict();
+    </script>
+    <script src="/js/mootools-core-1.5.1.js" type="text/javascript"></script>
+    <script src="/js/mootools-more-1.5.1.js" type="text/javascript"></script>
+    <!--[if (gte IE 6)&(lte IE 8)]>
+      <script type="text/javascript" src="/js/selectivizr.js?nocache=20141120a"></script>
+    <![endif]-->
+    <script type="text/javascript" src="/js/checkform.js?nocache=20160616a"></script>
+    <script type="text/javascript" src="/js/jsManager.js?nocache=20160708a"></script>
+    <script type="text/javascript" src="/js/slideshow.js?nocache=20141120a"></script>
+    <script type="text/javascript" src="/js/MenuMatic_0.68.4.js?nocache=20160616a"></script>
+    <script type="text/javascript" src="/js/cerabox/cerabox.min.js?nocache=20141120a"></script>
+    <script type="text/javascript" src="/js/mediabox/mediaboxAdvanced.js?nocaches=2023"></script>
+    <script type="text/javascript" src="/js/DatePicker/DatePickerFull.js?nocache=20141120a"></script>
+    <script type="text/javascript" src="/js/lightslider/js/lightslider.js"></script>
+    <script type="text/javascript" src="/js/slicknav/jquery.slicknav.min.js"></script>
+    
+    <script type="text/javascript">
+        Locale.use('it-IT');
+
+        window.addEvent('load', function () {
+            equalize('#layout-area2, #layout-area3, #layout-area4');
+            equalize('#layout-area3 .col');
+            $$('.popup-image').cerabox({ group: false, displayTitle: false });
+
+            jQuery('.cerabox-close').click(function () {
+                jQuery('body').css('overflow','')
+            })
+            //console.log('');
+
+
+          
+          getMyBingMaps();
+
+        });
+        window.addEvent('domready', function () {
+            paginazioneBoxAfter();
+
+        });
+        function paginazioneBoxAfter() {
+            $$('.box-file-multipli').cerabox({ group: false, displayTitle: true, mobileView: false });
+            $$('.box-page-ricerca-multipli').cerabox({ group: false, displayTitle: true, mobileView: false });
+            $$('.box-rassegna-multipli').cerabox({ group: false, displayTitle: true, mobileView: false });
+            $$('.aps-cer').cerabox({ group: false, displayTitle: true, mobileView: false });
+        }
+
+    </script>
+
+
+
+    
+    <script type="text/javascript">
+        function Stagione(SId) {
+            CaricaPaginaGet('/risultati-classifiche.aspx?act=settimana', 'SId=' + SId, 'lbSettimana');
+            CaricaPaginaGet('/risultati-classifiche.aspx?act=campionato', 'SId=' + SId, 'lbCampionato', 'Campionato(' + SId + ', \'\');');
+        }
+        function Campionato(SId, CId) {
+            CaricaPaginaGet('/risultati-classifiche.aspx?act=societa', 'SId=' + SId + '&CId=' + CId, 'lbSocieta');
+        }
+        function EsportaXls(ff) {
+            var pp = window.open('about:blank', 'popXls');
+            ff.target = 'popXls';
+            var xAction = ff.action;
+            ff.action = 'esporta-risultati.aspx';
+            ff.submit();
+            ff.target = '';
+            ff.action = xAction;
+            pp.focus();
+        }
+    </script>
+<link href="/files/2312/0/Css/1384/stile.css" type="text/css" rel="stylesheet" /><meta property="og:title" content="FIPAV CRER - Pagine Pubbliche | Risultati e classifiche" /><meta property="og:type" content="article" /><meta property="og:url" content="https://crer.portalefipav.net/risultati-classifiche.aspx?PId=29422&amp;ComitatoId=35&amp;StId=2297&amp;DataDa=&amp;StatoGara=&amp;CId=86104&amp;SId=&amp;btFiltro=CERCA" /><meta property="og:image" content="http://crer.portalefipav.net/files/2312/Logo/" /><meta property="og:site_name" content="FIPAV CRER - Pagine Pubbliche" /><meta property="og:description" content="" /><meta property="fb:app_id" content="576743645751508" /><title>
+	FIPAV CRER - Pagine Pubbliche | Risultati e classifiche
+</title></head>
+<body>
+    
+	
+<div id="layout-container" class=" desktop clsP_29422">
+	<div id="layout-area1" style="width:100%">
+		<div class="col col-4">
+			
+<div id="BoxId_69832" name="BoxId_69832" class="box box-4">
+	<div class=""style="background: transparent;"><div class="box-menu-back"><div class="box-menu menu-horizontal" id="box_menu_hor_69832" style="height: 45px;"></div></div>
+
+<script type="text/javascript">
+//<![CDATA[
+if(document.getElementById('nav')){var myMenu = new MenuMatic({ matchWidthMode: true, hideDelay: 200, stretchMainMenu:true });$('box_menu_hor_69832').setStyle('height','');}
+// ]]>
+</script>
+	</div>
+</div>
+		</div>
+	</div>
+	<div id="layout-area-corpo">
+	<div id="layout-area3" style="width:100%">
+		<div class="col col-4">
+	<h1>Risultati e classifiche delle gare</h1>
+<div id="BoxId_69834" class="box box-4">
+	<div class="box-padding">
+	<form id="filtro" method="get" action="/risultati-classifiche.aspx">
+		<input type="hidden" name="ComitatoId" value="35">
+		<label>
+			Stagione sportiva:<br />
+			<select name="StId" tabindex="1" class="input-select" onchange="Stagione(this.options[this.selectedIndex].value)">
+				<option value="2415">Stagione Sportiva 2026 / 2027</option>
+				<option value="2297" selected="selected">Stagione Sportiva 2025 / 2026</option>
+				<option value="2178">Stagione Sportiva 2024 / 2025</option>
+				<option value="2060">Stagione Sportiva 2023 / 2024</option>
+				<option value="1942">Stagione Sportiva 2022 / 2023</option>
+				<option value="1823">Stagione Sportiva 2021 / 2022</option>
+				<option value="1704">Stagione Sportiva 2020 / 2021</option>
+				<option value="1585">Stagione Sportiva 2019 / 2020</option>
+				<option value="1466">Stagione Sportiva 2018 / 2019</option>
+				<option value="1347">Stagione Sportiva 2017 / 2018</option>
+				<option value="1228">Stagione Sportiva 2016 / 2017</option>
+				<option value="1109">Stagione Sportiva 2015 / 2016</option>
+				<option value="990">Stagione Sportiva 2014 / 2015</option>
+				<option value="871">Stagione Sportiva 2013 / 2014</option>
+				<option value="752">Stagione Sportiva 2012 / 2013</option>
+				<option value="646">Stagione Sportiva 2011 / 2012</option>
+				<option value="157">Stagione Sportiva 2010 / 2011</option>
+				<option value="121">Stagione Sportiva 2009 / 2010</option>
+			</select>
+		</label>
+		<label id="lbSettimana">
+			Settimana: <br />
+			<select name="DataDa" class="input-select" tabindex="2">
+				<option value="">Tutte le date..</option>
+				<option value="01/07/2025">dal 01/07/2025 al 06/07/2025</option>
+				<option value="07/07/2025">dal 07/07/2025 al 13/07/2025</option>
+				<option value="14/07/2025">dal 14/07/2025 al 20/07/2025</option>
+				<option value="21/07/2025">dal 21/07/2025 al 27/07/2025</option>
+				<option value="28/07/2025">dal 28/07/2025 al 03/08/2025</option>
+				<option value="04/08/2025">dal 04/08/2025 al 10/08/2025</option>
+				<option value="11/08/2025">dal 11/08/2025 al 17/08/2025</option>
+				<option value="18/08/2025">dal 18/08/2025 al 24/08/2025</option>
+				<option value="25/08/2025">dal 25/08/2025 al 31/08/2025</option>
+				<option value="01/09/2025">dal 01/09/2025 al 07/09/2025</option>
+				<option value="08/09/2025">dal 08/09/2025 al 14/09/2025</option>
+				<option value="15/09/2025">dal 15/09/2025 al 21/09/2025</option>
+				<option value="22/09/2025">dal 22/09/2025 al 28/09/2025</option>
+				<option value="29/09/2025">dal 29/09/2025 al 05/10/2025</option>
+				<option value="06/10/2025">dal 06/10/2025 al 12/10/2025</option>
+				<option value="13/10/2025">dal 13/10/2025 al 19/10/2025</option>
+				<option value="20/10/2025">dal 20/10/2025 al 26/10/2025</option>
+				<option value="27/10/2025">dal 27/10/2025 al 02/11/2025</option>
+				<option value="03/11/2025">dal 03/11/2025 al 09/11/2025</option>
+				<option value="10/11/2025">dal 10/11/2025 al 16/11/2025</option>
+				<option value="17/11/2025">dal 17/11/2025 al 23/11/2025</option>
+				<option value="24/11/2025">dal 24/11/2025 al 30/11/2025</option>
+				<option value="01/12/2025">dal 01/12/2025 al 07/12/2025</option>
+				<option value="08/12/2025">dal 08/12/2025 al 14/12/2025</option>
+				<option value="15/12/2025">dal 15/12/2025 al 21/12/2025</option>
+				<option value="22/12/2025">dal 22/12/2025 al 28/12/2025</option>
+				<option value="29/12/2025">dal 29/12/2025 al 04/01/2026</option>
+				<option value="05/01/2026">dal 05/01/2026 al 11/01/2026</option>
+				<option value="12/01/2026">dal 12/01/2026 al 18/01/2026</option>
+				<option value="19/01/2026">dal 19/01/2026 al 25/01/2026</option>
+				<option value="26/01/2026">dal 26/01/2026 al 01/02/2026</option>
+				<option value="02/02/2026">dal 02/02/2026 al 08/02/2026</option>
+				<option value="09/02/2026">dal 09/02/2026 al 15/02/2026</option>
+				<option value="16/02/2026">dal 16/02/2026 al 22/02/2026</option>
+				<option value="23/02/2026">dal 23/02/2026 al 01/03/2026</option>
+				<option value="02/03/2026">dal 02/03/2026 al 08/03/2026</option>
+				<option value="09/03/2026">dal 09/03/2026 al 15/03/2026</option>
+				<option value="16/03/2026">dal 16/03/2026 al 22/03/2026</option>
+				<option value="23/03/2026">dal 23/03/2026 al 29/03/2026</option>
+				<option value="30/03/2026">dal 30/03/2026 al 05/04/2026</option>
+				<option value="06/04/2026">dal 06/04/2026 al 12/04/2026</option>
+				<option value="13/04/2026">dal 13/04/2026 al 19/04/2026</option>
+				<option value="20/04/2026">dal 20/04/2026 al 26/04/2026</option>
+				<option value="27/04/2026">dal 27/04/2026 al 03/05/2026</option>
+				<option value="04/05/2026">dal 04/05/2026 al 10/05/2026</option>
+				<option value="11/05/2026">dal 11/05/2026 al 17/05/2026</option>
+				<option value="18/05/2026">dal 18/05/2026 al 24/05/2026</option>
+				<option value="25/05/2026">dal 25/05/2026 al 31/05/2026</option>
+				<option value="01/06/2026">dal 01/06/2026 al 07/06/2026</option>
+				<option value="08/06/2026">dal 08/06/2026 al 14/06/2026</option>
+				<option value="15/06/2026">dal 15/06/2026 al 21/06/2026</option>
+				<option value="22/06/2026">dal 22/06/2026 al 28/06/2026</option>
+				<option value="29/06/2026">dal 29/06/2026 al 30/06/2026</option>
+			</select>
+		</label>
+		<label class="size-0_5">
+			Stato gara:<br />
+			<select name="StatoGara" class="input-select-0_5" tabindex="3">
+				<option value="">Tutti..</option>
+				<option value="1">Disputate</option>
+				<option value="0">Da disputare</option>
+			</select>
+		</label>
+		<label id="lbCampionato" class="size-3">
+			Campionato:<br />
+			<select name="CId" class="input-select-3" tabindex="4" onchange="Campionato(2297, this.options[this.selectedIndex].value)">
+					<option value="">Tutti i campionati..</option>
+				</optgroup>
+				<optgroup label="Serie C Maschile">
+					<option value="84898">CM Gir. A</option>
+					<option value="84899">CM Gir. B</option>
+					<option value="89484">CM Quarto di finale 1</option>
+					<option value="89485">CM Quarto di finale 2</option>
+					<option value="89486">CM Quarto di finale 3</option>
+					<option value="89487">CM Quarto di finale 4</option>
+					<option value="89488">CM Semifinale 1</option>
+					<option value="89489">CM Semifinale 2</option>
+					<option value="89493">CM Finale</option>
+				</optgroup>
+				<optgroup label="Serie C Femminile">
+					<option value="84900">CF Gir. A</option>
+					<option value="84901">CF Gir. B</option>
+					<option value="84902">CF Gir. C</option>
+					<option value="89494">CF Quarto di finale 1</option>
+					<option value="89495">CF Quarto di finale 2</option>
+					<option value="89496">CF Quarto di finale 3</option>
+					<option value="89497">CF Quarto di finale 4</option>
+					<option value="89498">CF Semifinale 1</option>
+					<option value="89499">CF Semifinale 2</option>
+					<option value="89500">CF Finale</option>
+				</optgroup>
+				<optgroup label="Serie D Maschile">
+					<option value="84903">DM Gir. A</option>
+					<option value="84904">DM Gir. B</option>
+					<option value="84905">DM Gir. C</option>
+					<option value="89862">DM Semifinale 1</option>
+					<option value="89863">DM Semifinale 2</option>
+					<option value="89864">DM Semifinale 3</option>
+					<option value="89865">DM Semifinale 4</option>
+					<option value="89866">DM Semifinale 5</option>
+					<option value="89867">DM Semifinale 6</option>
+					<option value="90244">DM Finale 1</option>
+					<option value="90245">DM Finale 2</option>
+					<option value="90246">DM Finale 3</option>
+				</optgroup>
+				<optgroup label="Serie D Femminile">
+					<option value="84906">DF Gir. A</option>
+					<option value="84907">DF Gir. B</option>
+					<option value="84908">DF Gir. C</option>
+					<option value="84909">DF Gir. D</option>
+					<option value="84968">DF Gir. E</option>
+					<option value="90247">DF Semifinale 1</option>
+					<option value="90248">DF Semifinale 2</option>
+					<option value="90249">DF Semifinale 3</option>
+					<option value="90250">DF Semifinale 4</option>
+					<option value="90251">DF Semifinale 5</option>
+					<option value="90252">DF Semifinale 6</option>
+					<option value="90253">DF Finale 1</option>
+					<option value="90254">DF Finale 2</option>
+					<option value="90255">DF Finale 3</option>
+				</optgroup>
+				<optgroup label="Play Off Serie 1DF">
+					<option value="91327">1DFA</option>
+				</optgroup>
+				<optgroup label="Trofeo dei Territori Maschile">
+					<option value="90866">TDTM Girone A</option>
+					<option value="90867">TDTM Girone B</option>
+					<option value="90868">TDTM Girone 5°-8° Posto</option>
+					<option value="90871">TDTM Girone 1°-4° Posto</option>
+				</optgroup>
+				<optgroup label="Trofeo dei Territori Femminile">
+					<option value="90846">TDTF Girone A</option>
+					<option value="90847">TDTF Girone B</option>
+					<option value="90848">TDTF Girone 5°-8° Posto</option>
+					<option value="90849">TDTF Girone 1°-4° Posto</option>
+				</optgroup>
+				<optgroup label="Under 13 Maschile">
+					<option value="91005">Under 13 Maschile Quarto di finale 1</option>
+					<option value="91006">Under 13 Maschile Quarto di finale 2</option>
+					<option value="91007">Under 13 Maschile Quarto di finale 3</option>
+					<option value="91009">Under 13 Maschile Quarto di finale 4</option>
+					<option value="91422">U13 Maschile Semifinale 1</option>
+					<option value="91423">U13 Maschile Semifinale 2</option>
+					<option value="91008">Under 13 Maschile Finale 3°-4° Posto</option>
+					<option value="91424">Under 13 Maschile Finale 1°-2° Posto</option>
+				</optgroup>
+				<optgroup label="Under 13 Femminile">
+					<option value="91445">Under 13 Femminile Quarto di Finale 1</option>
+					<option value="91449">Under 13 Femminile Quarto di Finale 2</option>
+					<option value="91450">Under 13 Femminile Quarto di Finale 3</option>
+					<option value="91451">Under 13 Femminile Quarto di Finale 4</option>
+					<option value="91452">Under 13 Femminile Semifinale 1</option>
+					<option value="91453">Under 13 Femminile Semifinale 2</option>
+					<option value="91455">Under 13 Femminile Finale 3°-4° Posto</option>
+					<option value="91454">Under 13 Femminile Finale 1°-2° Posto</option>
+				</optgroup>
+				<optgroup label="Under 14M ">
+					<option value="91521">Under 14M Semifinale 1</option>
+					<option value="91522">Under 14M Semifinale 2</option>
+					<option value="91523">Under 14M Finale</option>
+				</optgroup>
+				<optgroup label="Under 14F ER">
+					<option value="86105">Under 14F ER - Gir. A</option>
+					<option value="86106">Under 14F ER - Gir. B</option>
+					<option value="86107">Under 14F ER - Gir. C</option>
+					<option value="88337">Under 14F ER - Gir. D</option>
+					<option value="88338">Under 14F ER - Gir. E</option>
+					<option value="88339">Under 14F ER - Gir. F</option>
+					<option value="88340">Under 14F ER - Gir. G</option>
+					<option value="88341">Under 14F ER - Gir. H</option>
+					<option value="88342">Under 14F ER - Gir. I Final Four</option>
+				</optgroup>
+				<optgroup label="Under 15M ER">
+					<option value="87957">Under 15M ER - Gir. A</option>
+					<option value="87981">Under 15M ER - Gir. B</option>
+					<option value="87982">Under 15M ER - Gir. C</option>
+					<option value="88182">Under 15M ER - Gir. D</option>
+					<option value="88187">Under 15M ER - Gir. E</option>
+					<option value="88188">Under 15M ER - Gir. F</option>
+					<option value="88189">Under 15M ER - Gir. G</option>
+					<option value="88190">Under 15M ER - Gir. H Final Four</option>
+				</optgroup>
+				<optgroup label="Under 16F ER">
+					<option value="86102">Under 16F ER - Gir. A</option>
+					<option value="86103">Under 16F ER - Gir. B</option>
+					<option value="86104" selected="selected">Under 16F ER - Gir. C</option>
+					<option value="88361">Under 16F ER - Gir. D</option>
+					<option value="88362">Under 16F ER - Gir. E</option>
+					<option value="88363">Under 16F ER - Gir. F</option>
+					<option value="88364">Under 16F ER - Gir. G</option>
+					<option value="88366">Under 16F ER - Gir. H</option>
+					<option value="88367">Under 16F ER - Gir. I Final Four</option>
+				</optgroup>
+				<optgroup label="Under 17M ER">
+					<option value="86101">Under 17M ER - Gir. A</option>
+					<option value="88370">Under 17M ER - Gir. B Final Four</option>
+				</optgroup>
+				<optgroup label="Under 18F ER">
+					<option value="86108">Under 18F ER - Gir. A</option>
+					<option value="86403">Under 18F ER - Gir. B</option>
+					<option value="88371">Under 18F ER Quarto di finale 1</option>
+					<option value="88529">Under 18F ER Quarto di finale 2</option>
+					<option value="88531">Under 18F ER Quarto di finale 3</option>
+					<option value="88530">Under 18F ER Quarto di finale 4</option>
+					<option value="88532">Under 18F ER Semifinale 1</option>
+					<option value="88533">Under 18F ER Semifinale 2</option>
+					<option value="88535">Under 18F ER Finale</option>
+				</optgroup>
+				<optgroup label="Under 19M ER">
+					<option value="87991">Under 19M ER - Gir. A</option>
+					<option value="87992">Under 19M ER - Gir. B</option>
+					<option value="87993">Under 19M ER - Gir. C</option>
+					<option value="88201">Under 19M ER - Gir. D Final Four</option>
+				</optgroup>
+				<optgroup label="Under 14F Campione Territori">
+					<option value="90320">Under 14F Campione Territori Quarto di Finale 1</option>
+					<option value="90321">Under 14F Campione Territori Quarto di Finale 2</option>
+					<option value="90322">Under 14F Campione Territori Quarto di Finale 3</option>
+					<option value="90323">Under 14F Campione Territori Quarto di Finale 4</option>
+					<option value="90324">Under 14F Campione Territori Semifinale 1</option>
+					<option value="90325">Under 14F Campione Territori Semifinale 2</option>
+					<option value="90326">Under 14F Campione Territori Finale</option>
+				</optgroup>
+				<optgroup label="Under 16F Campione Territori">
+					<option value="90388">Under 16F Campione Territori Quarto di Finale 1</option>
+					<option value="90389">Under 16F Campione Territori Quarto di Finale 2</option>
+					<option value="90390">Under 16F Campione Territori Quarto di Finale 3</option>
+					<option value="90391">Under 16F Campione Territori Quarto di Finale 4</option>
+					<option value="90392">Under 16F Campione Territori Semifinale 1</option>
+					<option value="90393">Under 16F Campione Territori Semifinale 2</option>
+					<option value="90394">Under 16F Campione Territori Finale</option>
+				</optgroup>
+				<optgroup label="Under 17M Campione Territori">
+					<option value="90396">Under 17M Campione Terrritori Quarto di Finale 1</option>
+					<option value="90397">Under 17M Campione Terrritori Quarto di Finale 2</option>
+					<option value="90398">Under 17M Campione Terrritori Quarto di Finale 3</option>
+					<option value="90399">Under 17M Campione Terrritori Quarto di Finale 4</option>
+					<option value="90400">Under 17M Campione Terrritori Semifinale 1</option>
+					<option value="90401">Under 17M Campione Terrritori Semifinale 2</option>
+					<option value="90402">Under 17M Campione Terrritori Finale</option>
+				</optgroup>
+				<optgroup label="Under 18F Campione Territori">
+					<option value="90404">Under 18F Campione Territori Quarto di Finale 1</option>
+					<option value="90405">Under 18F Campione Territori Quarto di Finale 2</option>
+					<option value="90406">Under 18F Campione Territori Quarto di Finale 3</option>
+					<option value="90407">Under 18F Campione Territori Quarto di Finale 4</option>
+					<option value="90408">Under 18F Campione Territori Semifinale 1</option>
+					<option value="90409">Under 18F Campione Territori Semifinale 2</option>
+					<option value="90410">Under 18F Campione Territori Finale</option>
+				</optgroup>
+				<optgroup label="Under 13M 3x3">
+					<option value="90570">Under 13M 3x3 Girone A</option>
+					<option value="90571">Under 13M 3x3 Girone B</option>
+					<option value="90572">Under 13M 3x3 Girone C</option>
+					<option value="90573">Under 13M 3x3 Girone D</option>
+					<option value="90574">Under 13M 3x3 Girone E 1°-4° Posto</option>
+					<option value="90575">Under 13M 3x3 Girone F 5°-8° Posto</option>
+					<option value="90576">Under 13M 3x3 Girone G 9°-12° Posto</option>
+				</optgroup>
+				<optgroup label="Under 12M 6X6">
+					<option value="91458">Under 12M 6X6 Girone A</option>
+					<option value="91459">Under 12M 6X6 Girone B</option>
+					<option value="91460">Under 12M 6X6 Pool 1°-4° posto</option>
+					<option value="91461">Under 12M 6X6 Pool 5°-8° posto</option>
+					<option value="91462">Under 12M 6X6 Finale 1°-2° Posto</option>
+					<option value="91463">Under 12M 6X6  Finale 3°-4° posto</option>
+					<option value="91811">Under 12M 6X6  Finale 5°-6° posto</option>
+					<option value="91812">Under 12M 6X6  Finale 7°-8° posto</option>
+				</optgroup>
+				<optgroup label="Under 12F 6X6 ">
+					<option value="91465">Under 12F 6X6 Girone A</option>
+					<option value="91466">Under 12F 6X6 Girone B</option>
+					<option value="91467">Under 12F 6X6 Girone C</option>
+					<option value="91470">Under 12F 6X6 Girone D 1°-3° Posto</option>
+					<option value="91469">Under 12F 6X6 Girone E 4°-6° Posto</option>
+					<option value="91468">Under 12F 6X6 Girone F 7°-9° Posto</option>
+				</optgroup>
+				<optgroup label="Under 12X 6X6">
+					<option value="91472">Under 12X 6X6 Girone A</option>
+					<option value="91473">Under 12X 6X6 Girone B</option>
+					<option value="91474">Under 12X 6X6 Girone C 1°-3° Posto</option>
+					<option value="91475">Under 12X 6X6 Girone D 4°-6° Posto</option>
+				</optgroup>
+				<optgroup label="Under 11X 4vs4 ">
+					<option value="91478">Under 11X 4vs4 Girone A</option>
+					<option value="91479">Under 11X 4vs4 Girone B</option>
+					<option value="91480">Under 11X 4vs4 Girone C</option>
+					<option value="91481">Under 11X 4vs4 Girone D</option>
+					<option value="91482">Under 11X 4vs4 Girone E Semifinali 1°-4° posto</option>
+					<option value="91483">Under 11X 4vs4 Girone E Finale 3°-4° posto</option>
+					<option value="91484">Under 11X 4vs4 Girone E Finale 1°-2° posto</option>
+					<option value="91485">Under 11X 4vs4 Girone F Semifinali 5°-8° posto</option>
+					<option value="91488">Under 11X 4vs4 Girone F Finale 7°-8° posto</option>
+					<option value="91487">Under 11X 4vs4 Girone F Finale 5°-6° posto</option>
+					<option value="91486">Under 11X 4vs4 Girone G Semifinali 9°-12° posto</option>
+					<option value="91489">Under 11X 4vs4 Girone G Finale 11°-12° posto</option>
+					<option value="91490">Under 11X 4vs4 Girone G Finale 9°-10° posto</option>
+				</optgroup>
+				<optgroup label="Open Misto">
+					<option value="90755">Open Misto Semifinale 1</option>
+					<option value="90756">Open Misto Semifinale 2</option>
+					<option value="90759">Open Misto Finale</option>
+			</select>
+		</label>
+		<label id="lbSocieta" class="size-2">
+			Società:<br />
+			<select name="SId" class="input-select-2" tabindex="5">
+					<option value="">Tutte le societ&agrave;..</option>
+					<option value="3630">A.S.D. VOLLEY ACADEMY</option>
+					<option value="4503">CLAI IMOLA VOLLEY</option>
+					<option value="3471">LIBERTAS VOLLEY FORLI' A.S.D.</option>
+					<option value="2829">OLIMPIA TEODORA</option>
+					<option value="4877">PALLAVOLO BOLOGNA SSD A R L</option>
+					<option value="1939">TEODORA SETTORE GIOVANILE ASD</option>
+			</select>
+		</label>
+		<label class="size-0_5">
+			&nbsp;<br />
+			<input type="hidden" name="PId" value="29422" />
+			<input type="submit" name="btFiltro" value="CERCA" class="button bt-search" style="width:100px;" />
+		</label>
+		<label class="size-0_5">
+			&nbsp;<br />
+			<input type="button" name="btXls" onclick="EsportaXls(this.form);" value="Esporta" class="button bt-excel" style="width:100px;" />
+		</label>
+	</form>
+<table class="tbl tbl-risultati">
+	<caption>Under 16F ER - Gir. C<a style="margin-left:10px;" target="_blank" title="Aggiungi calendario gare a Google Calendar" href="https://www.portalefipav.net/CalendarioGare.asp?c=2712273A3E283E28363A2E18226A7677607663" class="link_calendar"><img style="width:20px;" src="/img/icone/calendar.png" alt="calendario"></a><a onclick="window.open('/classifica.aspx?tipo=avulsa&CId=86104','_blank','height=800,width=1000');" href="#" class="link_classificas"><img src="/img/classifica-avulsa.gif" alt="classifica"></a></caption>
+	<thead>
+		<tr>
+			<th style="width:40px;">Gara</th>
+			<th style="width:20px;" title="Giornata">G</th>
+			<th style="width:90px;">Data / ora</th>
+			<th style="width:320px;">Squadra casa</th>
+			<th style="width:320px;">Squadra ospite</th>
+			<th style="width:50px;" title="Risultato">Risul.</th>
+			<th class="isMobile">Dettagli</th>
+			<th style="width:40px;">&nbsp;</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td style="text-align:center">2860</td>
+			<td style="text-align:center">1</td>
+			<td style="text-align:center">26/10/25 15:30</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PB SAN LAZZARO BO</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538244">3 - 2</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538244"><span class="parziali">25-18</span><span class="parziali">25-14</span><span class="parziali">18-25</span><span class="parziali">23-25</span><span class="parziali">17-15</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538244"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: AMATO&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2861</td>
+			<td style="text-align:center">1</td>
+			<td style="text-align:center">28/10/25 20:00</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">OLIMPIA TEODORA RAVENNA RA</td>
+			<td title="LIBERTAS VOLLEY FORLI' A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3471/Loghi/LogoS3471.jpg" alt="">LIBERTAS VOLLEY FORLI FC</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538245">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538245"><span class="parziali">25-19</span><span class="parziali">25-12</span><span class="parziali">25-8</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538245"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra M. Montanari&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;via Aquileia 29&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: DE NISCO&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2862</td>
+			<td style="text-align:center">1</td>
+			<td style="text-align:center">27/10/25 19:00</td>
+			<td title="TEODORA SETTORE GIOVANILE ASD"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1939/Loghi/LogoS1939.jpg" alt="">CONSAR TEODORA</td>
+			<td title="A.S.D. VOLLEY ACADEMY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3630/Loghi/LogoS3630.png" alt="">VOLLEY ACADEMY MANU BENELLI RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538246">0 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538246"><span class="parziali">13-25</span><span class="parziali">14-25</span><span class="parziali">14-25</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538246"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra M. Montanari&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;via Aquileia 29&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: BRUNELLI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2863</td>
+			<td style="text-align:center">2</td>
+			<td style="text-align:center">04/11/25 20:00</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">OLIMPIA TEODORA RAVENNA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538247">1 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538247"><span class="parziali">25-12</span><span class="parziali">14-25</span><span class="parziali">20-25</span><span class="parziali">14-25</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538247"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Comunale&lt;/b&gt;&lt;br /&gt; CASALFIUMANESE BO&lt;br /&gt;Via Andrea Costa 15&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: MORINI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2864</td>
+			<td style="text-align:center">2</td>
+			<td style="text-align:center">05/11/25 21:00</td>
+			<td title="LIBERTAS VOLLEY FORLI' A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3471/Loghi/LogoS3471.jpg" alt="">LIBERTAS VOLLEY FORLI FC</td>
+			<td title="TEODORA SETTORE GIOVANILE ASD"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1939/Loghi/LogoS1939.jpg" alt="">CONSAR TEODORA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538248">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538248"><span class="parziali">25-13</span><span class="parziali">25-19</span><span class="parziali">25-11</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538248"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA DANTE ALIGHIERI&lt;/b&gt;&lt;br /&gt; FORLI&#39; FC&lt;br /&gt;Via Italia, 56&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: MARCHETTI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2865</td>
+			<td style="text-align:center">2</td>
+			<td style="text-align:center">04/11/25 20:30</td>
+			<td title="A.S.D. VOLLEY ACADEMY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3630/Loghi/LogoS3630.png" alt="">VOLLEY ACADEMY MANU BENELLI RA</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PB SAN LAZZARO BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538249">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538249"><span class="parziali">25-22</span><span class="parziali">25-12</span><span class="parziali">25-21</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538249"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: DI BERNARDO&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2866</td>
+			<td style="text-align:center">3</td>
+			<td style="text-align:center">09/11/25 11:00</td>
+			<td title="TEODORA SETTORE GIOVANILE ASD"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1939/Loghi/LogoS1939.jpg" alt="">CONSAR TEODORA</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538250">0 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538250"><span class="parziali">12-25</span><span class="parziali">17-25</span><span class="parziali">14-25</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538250"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA ITIS &quot;NUOVA&quot;&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;CASSINO, 10&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: BARDUCCI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2867</td>
+			<td style="text-align:center">3</td>
+			<td style="text-align:center">11/11/25 20:00</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">OLIMPIA TEODORA RAVENNA RA</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PB SAN LAZZARO BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538251">3 - 1</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538251"><span class="parziali">25-18</span><span class="parziali">25-22</span><span class="parziali">21-25</span><span class="parziali">25-15</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538251"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA M. MONTANARI&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;VIA AQUILEIA, 29&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: BRUNELLI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2868</td>
+			<td style="text-align:center">3</td>
+			<td style="text-align:center">18/11/25 20:30</td>
+			<td title="A.S.D. VOLLEY ACADEMY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3630/Loghi/LogoS3630.png" alt="">VOLLEY ACADEMY MANU BENELLI RA</td>
+			<td title="LIBERTAS VOLLEY FORLI' A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3471/Loghi/LogoS3471.jpg" alt="">LIBERTAS VOLLEY FORLI FC</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538252">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538252"><span class="parziali">25-16</span><span class="parziali">25-15</span><span class="parziali">25-14</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538252"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: ANTONELLINI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2869</td>
+			<td style="text-align:center">4</td>
+			<td style="text-align:center">02/12/25 20:00</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY</td>
+			<td title="LIBERTAS VOLLEY FORLI' A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3471/Loghi/LogoS3471.jpg" alt="">LIBERTAS VOLLEY FORLI FC</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538253">1 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538253"><span class="parziali">25-21</span><span class="parziali">17-25</span><span class="parziali">16-25</span><span class="parziali">19-25</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538253"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Comunale&lt;/b&gt;&lt;br /&gt; CASALFIUMANESE BO&lt;br /&gt;Via Andrea Costa 15&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: CENEDESE&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2870</td>
+			<td style="text-align:center">4</td>
+			<td style="text-align:center">02/12/25 20:30</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PB SAN LAZZARO BO</td>
+			<td title="TEODORA SETTORE GIOVANILE ASD"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1939/Loghi/LogoS1939.jpg" alt="">CONSAR TEODORA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538254">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538254"><span class="parziali">25-13</span><span class="parziali">25-16</span><span class="parziali">25-14</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538254"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: COCCHI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2871</td>
+			<td style="text-align:center">4</td>
+			<td style="text-align:center">25/11/25 20:00</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">OLIMPIA TEODORA RAVENNA RA</td>
+			<td title="A.S.D. VOLLEY ACADEMY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3630/Loghi/LogoS3630.png" alt="">VOLLEY ACADEMY MANU BENELLI RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538255">3 - 1</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538255"><span class="parziali">25-21</span><span class="parziali">25-16</span><span class="parziali">21-25</span><span class="parziali">25-14</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538255"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra M. Montanari&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;via Aquileia 29&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: DOZZA&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2872</td>
+			<td style="text-align:center">5</td>
+			<td style="text-align:center">25/11/25 21:00</td>
+			<td title="LIBERTAS VOLLEY FORLI' A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3471/Loghi/LogoS3471.jpg" alt="">LIBERTAS VOLLEY FORLI FC</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PB SAN LAZZARO BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538256">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538256"><span class="parziali">25-16</span><span class="parziali">25-12</span><span class="parziali">25-22</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538256"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA DANTE ALIGHIERI&lt;/b&gt;&lt;br /&gt; FORLI&#39; FC&lt;br /&gt;Via Italia, 56&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: RAGONE&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2873</td>
+			<td style="text-align:center">5</td>
+			<td style="text-align:center">07/12/25 11:00</td>
+			<td title="TEODORA SETTORE GIOVANILE ASD"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1939/Loghi/LogoS1939.jpg" alt="">CONSAR TEODORA</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">OLIMPIA TEODORA RAVENNA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538257">0 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538257"><span class="parziali">13-25</span><span class="parziali">11-25</span><span class="parziali">12-25</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538257"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA ITIS &quot;NUOVA&quot;&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;CASSINO, 10&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: BARDUCCI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2874</td>
+			<td style="text-align:center">5</td>
+			<td style="text-align:center">09/12/25 20:30</td>
+			<td title="A.S.D. VOLLEY ACADEMY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3630/Loghi/LogoS3630.png" alt="">VOLLEY ACADEMY MANU BENELLI RA</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538258">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538258"><span class="parziali">25-16</span><span class="parziali">25-18</span><span class="parziali">25-18</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538258"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: BRUNELLI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2875</td>
+			<td style="text-align:center">6</td>
+			<td style="text-align:center">16/12/25 20:00</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PB SAN LAZZARO BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538259">1 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538259"><span class="parziali">21-25</span><span class="parziali">18-25</span><span class="parziali">25-23</span><span class="parziali">18-25</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538259"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Comunale&lt;/b&gt;&lt;br /&gt; CASALFIUMANESE BO&lt;br /&gt;Via Andrea Costa 15&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: MORINI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2876</td>
+			<td style="text-align:center">6</td>
+			<td style="text-align:center">21/12/25 17:00</td>
+			<td title="LIBERTAS VOLLEY FORLI' A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3471/Loghi/LogoS3471.jpg" alt="">LIBERTAS VOLLEY FORLI FC</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">OLIMPIA TEODORA RAVENNA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538260">0 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538260"><span class="parziali">12-25</span><span class="parziali">24-26</span><span class="parziali">18-25</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538260"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA DANTE ALIGHIERI&lt;/b&gt;&lt;br /&gt; FORLI&#39; FC&lt;br /&gt;Via Italia, 56&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: CRESCENTINI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2877</td>
+			<td style="text-align:center">6</td>
+			<td style="text-align:center">16/12/25 20:30</td>
+			<td title="A.S.D. VOLLEY ACADEMY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3630/Loghi/LogoS3630.png" alt="">VOLLEY ACADEMY MANU BENELLI RA</td>
+			<td title="TEODORA SETTORE GIOVANILE ASD"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1939/Loghi/LogoS1939.jpg" alt="">CONSAR TEODORA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538261">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538261"><span class="parziali">25-11</span><span class="parziali">25-19</span><span class="parziali">25-15</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538261"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: BABINI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2878</td>
+			<td style="text-align:center">7</td>
+			<td style="text-align:center">13/01/26 20:00</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">OLIMPIA TEODORA RAVENNA RA</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538262">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538262"><span class="parziali">25-11</span><span class="parziali">25-21</span><span class="parziali">25-15</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538262"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra M. Montanari&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;via Aquileia 29&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: DOZZA&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2879</td>
+			<td style="text-align:center">7</td>
+			<td style="text-align:center">13/01/26 20:45</td>
+			<td title="TEODORA SETTORE GIOVANILE ASD"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1939/Loghi/LogoS1939.jpg" alt="">CONSAR TEODORA</td>
+			<td title="LIBERTAS VOLLEY FORLI' A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3471/Loghi/LogoS3471.jpg" alt="">LIBERTAS VOLLEY FORLI FC</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538263">0 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538263"><span class="parziali">16-25</span><span class="parziali">11-25</span><span class="parziali">20-25</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538263"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA ITIS &quot;NUOVA&quot;&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;CASSINO, 10&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: DI BERNARDO&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2880</td>
+			<td style="text-align:center">7</td>
+			<td style="text-align:center">13/01/26 20:30</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PB SAN LAZZARO BO</td>
+			<td title="A.S.D. VOLLEY ACADEMY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3630/Loghi/LogoS3630.png" alt="">VOLLEY ACADEMY MANU BENELLI RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538264">3 - 1</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538264"><span class="parziali">22-25</span><span class="parziali">25-22</span><span class="parziali">25-19</span><span class="parziali">25-17</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538264"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: VITILLO&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2881</td>
+			<td style="text-align:center">8</td>
+			<td style="text-align:center">27/01/26 20:00</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY</td>
+			<td title="TEODORA SETTORE GIOVANILE ASD"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1939/Loghi/LogoS1939.jpg" alt="">CONSAR TEODORA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538265">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538265"><span class="parziali">25-20</span><span class="parziali">25-18</span><span class="parziali">25-16</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538265"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Comunale&lt;/b&gt;&lt;br /&gt; CASALFIUMANESE BO&lt;br /&gt;Via Andrea Costa 15&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: CENEDESE&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2882</td>
+			<td style="text-align:center">8</td>
+			<td style="text-align:center">30/01/26 19:00</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PB SAN LAZZARO BO</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">OLIMPIA TEODORA RAVENNA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538266">2 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538266"><span class="parziali">21-25</span><span class="parziali">20-25</span><span class="parziali">25-19</span><span class="parziali">25-20</span><span class="parziali">7-15</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538266"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: DI LEO&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2883</td>
+			<td style="text-align:center">8</td>
+			<td style="text-align:center">29/01/26 20:30</td>
+			<td title="LIBERTAS VOLLEY FORLI' A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3471/Loghi/LogoS3471.jpg" alt="">LIBERTAS VOLLEY FORLI FC</td>
+			<td title="A.S.D. VOLLEY ACADEMY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3630/Loghi/LogoS3630.png" alt="">VOLLEY ACADEMY MANU BENELLI RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538267">2 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538267"><span class="parziali">16-25</span><span class="parziali">25-19</span><span class="parziali">20-25</span><span class="parziali">25-18</span><span class="parziali">10-15</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538267"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA DANTE ALIGHIERI&lt;/b&gt;&lt;br /&gt; FORLI&#39; FC&lt;br /&gt;Via Italia, 56&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: CRESCENTINI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2884</td>
+			<td style="text-align:center">9</td>
+			<td style="text-align:center">25/01/26 11:00</td>
+			<td title="LIBERTAS VOLLEY FORLI' A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3471/Loghi/LogoS3471.jpg" alt="">LIBERTAS VOLLEY FORLI FC</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538268">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538268"><span class="parziali">25-21</span><span class="parziali">25-22</span><span class="parziali">25-7</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538268"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA DANTE ALIGHIERI&lt;/b&gt;&lt;br /&gt; FORLI&#39; FC&lt;br /&gt;Via Italia, 56&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: CASADEI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2885</td>
+			<td style="text-align:center">9</td>
+			<td style="text-align:center">01/02/26 11:00</td>
+			<td title="TEODORA SETTORE GIOVANILE ASD"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1939/Loghi/LogoS1939.jpg" alt="">CONSAR TEODORA</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PB SAN LAZZARO BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538269">2 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538269"><span class="parziali">25-22</span><span class="parziali">23-25</span><span class="parziali">24-26</span><span class="parziali">25-20</span><span class="parziali">4-15</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538269"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA ITIS &quot;NUOVA&quot;&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;CASSINO, 10&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: MAGNANI&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">2886</td>
+			<td style="text-align:center">9</td>
+			<td style="text-align:center">07/01/26 20:30</td>
+			<td title="A.S.D. VOLLEY ACADEMY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3630/Loghi/LogoS3630.png" alt="">VOLLEY ACADEMY MANU BENELLI RA</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">OLIMPIA TEODORA RAVENNA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538270">0 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538270"><span class="parziali">23-25</span><span class="parziali">21-25</span><span class="parziali">16-25</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538270"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: CARANNANTE&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2887</td>
+			<td style="text-align:center">10</td>
+			<td style="text-align:center">05/02/26 20:30</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PB SAN LAZZARO BO</td>
+			<td title="LIBERTAS VOLLEY FORLI' A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3471/Loghi/LogoS3471.jpg" alt="">LIBERTAS VOLLEY FORLI FC</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538271">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538271"><span class="parziali">25-22</span><span class="parziali">25-14</span><span class="parziali">25-16</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538271"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: AMATO&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2888</td>
+			<td style="text-align:center">10</td>
+			<td style="text-align:center">03/02/26 20:00</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">OLIMPIA TEODORA RAVENNA RA</td>
+			<td title="TEODORA SETTORE GIOVANILE ASD"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1939/Loghi/LogoS1939.jpg" alt="">CONSAR TEODORA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538272">3 - 0</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538272"><span class="parziali">25-12</span><span class="parziali">25-14</span><span class="parziali">25-14</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538272"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra M. Montanari&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;via Aquileia 29&lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: DE NISCO&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">2889</td>
+			<td style="text-align:center">10</td>
+			<td style="text-align:center">06/02/26 21:15</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY</td>
+			<td title="A.S.D. VOLLEY ACADEMY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3630/Loghi/LogoS3630.png" alt="">VOLLEY ACADEMY MANU BENELLI RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131538273">2 - 3</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131538273"><span class="parziali">26-24</span><span class="parziali">23-25</span><span class="parziali">25-23</span><span class="parziali">21-25</span><span class="parziali">13-15</span></td>
+			<td style="text-align:center">
+				<span id="StatoGara_131538273"><img src="/img/statogara/stato5.png" class="tips ris-img" alt="statogara" title="gara omologata" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Aldo Moro&lt;/b&gt;&lt;br /&gt;TOSCANELLA DI DOZZA DOZZA BO&lt;br /&gt;Piazza della Loggia  &lt;/p&gt;&lt;p class=&quot;designazione&quot;&gt;&lt;b&gt;Designazioni&lt;/b&gt;&lt;br&gt;1&#176; arbitro: DE MARE&lt;/p&gt;" />
+			</td>
+		</tr>
+	</tbody>
+</table>
+<table class="tbl tbl-classifica">
+	<caption>
+		<div style="overflow:auto; margin: 0 0 5px"><select name="GaraGiornata" class="classifica-select-giornata" onchange="document.location.href='/risultati-classifiche.aspx?PId=29422&amp;ComitatoId=35&amp;StId=2297&amp;DataDa=&amp;StatoGara=&amp;CId=86104&amp;SId=&amp;btFiltro=CERCA&GG=' + this.options[this.selectedIndex].value;">
+		<option value="">Classifica all'ultima giornata..</option>
+<option value="1">Classifica alla giornata n&deg; 1</option>
+<option value="2">Classifica alla giornata n&deg; 2</option>
+<option value="3">Classifica alla giornata n&deg; 3</option>
+<option value="4">Classifica alla giornata n&deg; 4</option>
+<option value="5">Classifica alla giornata n&deg; 5</option>
+<option value="6">Classifica alla giornata n&deg; 6</option>
+<option value="7">Classifica alla giornata n&deg; 7</option>
+<option value="8">Classifica alla giornata n&deg; 8</option>
+<option value="9">Classifica alla giornata n&deg; 9</option>
+<option value="10">Classifica alla giornata n&deg; 10</option>
+</select></div>
+	</caption>
+		<thead>
+			<tr>
+<th style="width: 50px;" title="Posizione">Pos.</th>
+<th style="width: text-align:left;">Squadra</th>
+<th style="width: 70px;">Punti</th>
+<th style="width: 40px;" title="Partite Giocate">PG</th>
+<th style="width: 40px;" title="Partite Vinte">PV</th>
+<th style="width: 40px;" title="Partite Perse">PP</th>
+<th style="width: 40px;" title="Set Fatti">SF</th>
+<th style="width: 40px;" title="Set Subiti">SS</th>
+<th style="width: 40px;" title="Quoziente Set">QS</th>
+<th style="width: 40px;" title="Punti Fatti">PF</th>
+<th style="width: 40px;" title="Punti Subiti">PS</th>
+<th style="width: 40px;" title="Quoziente Punti">QP</th>
+<th style="width: 50px;" title="Penalit&agrave;">Penal.</th>
+</tr>
+</thead>
+			<tr>
+<td style="text-align:center">1</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">OLIMPIA TEODORA RAVENNA RA</td>
+<td style="text-align:center;font-weight: bold;">29</td>
+<td style="text-align:center;font-weight: bold;">10</td>
+<td style="text-align:center;font-weight: bold;">10</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">30</td>
+<td style="text-align:center;font-weight: bold;">5</td>
+<td style="text-align:center;font-weight: bold;">6,00</td>
+<td style="text-align:center;font-weight: bold;">834</td>
+<td style="text-align:center;font-weight: bold;">603</td>
+<td style="text-align:center;font-weight: bold;">1,38</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr>
+<td style="text-align:center">2</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3630/Loghi/LogoS3630.png" alt="">VOLLEY ACADEMY MANU BENELLI RA</td>
+<td style="text-align:center;font-weight: bold;">19</td>
+<td style="text-align:center;font-weight: bold;">10</td>
+<td style="text-align:center;font-weight: bold;">7</td>
+<td style="text-align:center;font-weight: bold;">3</td>
+<td style="text-align:center;font-weight: bold;">23</td>
+<td style="text-align:center;font-weight: bold;">13</td>
+<td style="text-align:center;font-weight: bold;">1,77</td>
+<td style="text-align:center;font-weight: bold;">808</td>
+<td style="text-align:center;font-weight: bold;">710</td>
+<td style="text-align:center;font-weight: bold;">1,14</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr>
+<td style="text-align:center">3</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PB SAN LAZZARO BO</td>
+<td style="text-align:center;font-weight: bold;">17</td>
+<td style="text-align:center;font-weight: bold;">10</td>
+<td style="text-align:center;font-weight: bold;">6</td>
+<td style="text-align:center;font-weight: bold;">4</td>
+<td style="text-align:center;font-weight: bold;">21</td>
+<td style="text-align:center;font-weight: bold;">18</td>
+<td style="text-align:center;font-weight: bold;">1,17</td>
+<td style="text-align:center;font-weight: bold;">844</td>
+<td style="text-align:center;font-weight: bold;">808</td>
+<td style="text-align:center;font-weight: bold;">1,04</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr>
+<td style="text-align:center">4</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3471/Loghi/LogoS3471.jpg" alt="">LIBERTAS VOLLEY FORLI FC</td>
+<td style="text-align:center;font-weight: bold;">16</td>
+<td style="text-align:center;font-weight: bold;">10</td>
+<td style="text-align:center;font-weight: bold;">5</td>
+<td style="text-align:center;font-weight: bold;">5</td>
+<td style="text-align:center;font-weight: bold;">17</td>
+<td style="text-align:center;font-weight: bold;">16</td>
+<td style="text-align:center;font-weight: bold;">1,06</td>
+<td style="text-align:center;font-weight: bold;">682</td>
+<td style="text-align:center;font-weight: bold;">670</td>
+<td style="text-align:center;font-weight: bold;">1,02</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr>
+<td style="text-align:center">5</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY</td>
+<td style="text-align:center;font-weight: bold;">8</td>
+<td style="text-align:center;font-weight: bold;">10</td>
+<td style="text-align:center;font-weight: bold;">2</td>
+<td style="text-align:center;font-weight: bold;">8</td>
+<td style="text-align:center;font-weight: bold;">13</td>
+<td style="text-align:center;font-weight: bold;">24</td>
+<td style="text-align:center;font-weight: bold;">0,54</td>
+<td style="text-align:center;font-weight: bold;">736</td>
+<td style="text-align:center;font-weight: bold;">823</td>
+<td style="text-align:center;font-weight: bold;">0,89</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr>
+<td style="text-align:center">6</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1939/Loghi/LogoS1939.jpg" alt="">CONSAR TEODORA</td>
+<td style="text-align:center;font-weight: bold;">1</td>
+<td style="text-align:center;font-weight: bold;">10</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">10</td>
+<td style="text-align:center;font-weight: bold;">2</td>
+<td style="text-align:center;font-weight: bold;">30</td>
+<td style="text-align:center;font-weight: bold;">0,07</td>
+<td style="text-align:center;font-weight: bold;">493</td>
+<td style="text-align:center;font-weight: bold;">783</td>
+<td style="text-align:center;font-weight: bold;">0,63</td>
+<td style="text-align:center">0</td>
+</tr>
+</table>
+<script type="text/javascript">
+	window.addEvent('domready', function () {
+		var tip = new Tips('.tips', { className: 'risultati-tips' });
+		$$('.link_classifica').each(function(el){ el.addEvent('click', function(){ Apri('','', this.href, 'cla');return false; }); });
+	});
+</script>
+	</div>
+	</div>
+		</div>
+	</div>
+	</div>
+	<div id="layout-area5" style="width:100%">
+		<div class="col col-4">
+		</div>
+	</div>
+</div>
+
+    
+
+<!--Pagina generata in 00:00:00.0312413 secondi-->
+</body>
+</html>
+

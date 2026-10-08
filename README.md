@@ -25,7 +25,10 @@ gradlew.bat assembleRelease :: APK release da distribuire via file
 
 ## Stato
 
-Vedi `PLAN.md` — Session 3: Room DB (`data/`, specchio di `volley/app/db.py`)
-con seed offline `assets/seed.db` (51 squadre, 758 gare, 3 formazioni
-Ostellato) + test DAO/seed su JVM via Robolectric. Rigenera il seed con
-`python tools/build_seed.py` dopo ogni refresh di `../volley/data/volley.db`.
+Vedi `PLAN.md` — Session 4: refresh FIPAV (`data/Fipav*.kt`,
+`RefreshRepository`, specchio di `volley/app/scrape.py` + `refresh_current`)
+per campionato (passato congelato, `last_refresh:<chiave>`), offline-first:
+senza rete restano i dati in cache. Test parser/refresh su JVM con fixture
+`src/test/resources/fixtures` (da `../volley/tests/fixtures`) + seed offline
+`assets/seed.db`. Rigenera il seed con `python tools/build_seed.py` dopo ogni
+refresh di `../volley/data/volley.db`.

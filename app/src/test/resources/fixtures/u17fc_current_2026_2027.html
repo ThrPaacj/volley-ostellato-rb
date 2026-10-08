@@ -1,0 +1,1254 @@
+<!--
+CId=93822
+StId=2415
+-->
+
+<!DOCTYPE html>
+<html>
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><link href="/js/jquery/jquery-ui.css" type="text/css" rel="stylesheet" /><link href="/css/base.min.css" type="text/css" rel="stylesheet" /><link rel="stylesheet" type="text/css" href="/css/modal-menu.css" /><link rel="stylesheet" type="text/css" href="/js/lightslider/css/lightslider.css" /><link rel="stylesheet" type="text/css" href="/js/slicknav/slicknav.css" /><link rel="stylesheet" type="text/css" href="/js/slicknav/slicknav-style.css" /><link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.ashx" />
+
+    <script src="/js/jquery/jquery-3.1.0.min.js"></script>
+    <script src="/js/jquery/jquery-ui.js"></script>
+    <script type="text/javascript">
+        jQuery.noConflict();
+    </script>
+    <script src="/js/mootools-core-1.5.1.js" type="text/javascript"></script>
+    <script src="/js/mootools-more-1.5.1.js" type="text/javascript"></script>
+    <!--[if (gte IE 6)&(lte IE 8)]>
+      <script type="text/javascript" src="/js/selectivizr.js?nocache=20141120a"></script>
+    <![endif]-->
+    <script type="text/javascript" src="/js/checkform.js?nocache=20160616a"></script>
+    <script type="text/javascript" src="/js/jsManager.js?nocache=20160708a"></script>
+    <script type="text/javascript" src="/js/slideshow.js?nocache=20141120a"></script>
+    <script type="text/javascript" src="/js/MenuMatic_0.68.4.js?nocache=20160616a"></script>
+    <script type="text/javascript" src="/js/cerabox/cerabox.min.js?nocache=20141120a"></script>
+    <script type="text/javascript" src="/js/mediabox/mediaboxAdvanced.js?nocaches=2023"></script>
+    <script type="text/javascript" src="/js/DatePicker/DatePickerFull.js?nocache=20141120a"></script>
+    <script type="text/javascript" src="/js/lightslider/js/lightslider.js"></script>
+    <script type="text/javascript" src="/js/slicknav/jquery.slicknav.min.js"></script>
+    
+    <script type="text/javascript">
+        Locale.use('it-IT');
+
+        window.addEvent('load', function () {
+            equalize('#layout-area2, #layout-area3, #layout-area4');
+            equalize('#layout-area3 .col');
+            $$('.popup-image').cerabox({ group: false, displayTitle: false });
+
+            jQuery('.cerabox-close').click(function () {
+                jQuery('body').css('overflow','')
+            })
+            //console.log('');
+
+
+          
+          getMyBingMaps();
+
+        });
+        window.addEvent('domready', function () {
+            paginazioneBoxAfter();
+
+        });
+        function paginazioneBoxAfter() {
+            $$('.box-file-multipli').cerabox({ group: false, displayTitle: true, mobileView: false });
+            $$('.box-page-ricerca-multipli').cerabox({ group: false, displayTitle: true, mobileView: false });
+            $$('.box-rassegna-multipli').cerabox({ group: false, displayTitle: true, mobileView: false });
+            $$('.aps-cer').cerabox({ group: false, displayTitle: true, mobileView: false });
+        }
+
+    </script>
+
+
+
+    
+    <script type="text/javascript">
+        function Stagione(SId) {
+            CaricaPaginaGet('/risultati-classifiche.aspx?act=settimana', 'SId=' + SId, 'lbSettimana');
+            CaricaPaginaGet('/risultati-classifiche.aspx?act=campionato', 'SId=' + SId, 'lbCampionato', 'Campionato(' + SId + ', \'\');');
+        }
+        function Campionato(SId, CId) {
+            CaricaPaginaGet('/risultati-classifiche.aspx?act=societa', 'SId=' + SId + '&CId=' + CId, 'lbSocieta');
+        }
+        function EsportaXls(ff) {
+            var pp = window.open('about:blank', 'popXls');
+            ff.target = 'popXls';
+            var xAction = ff.action;
+            ff.action = 'esporta-risultati.aspx';
+            ff.submit();
+            ff.target = '';
+            ff.action = xAction;
+            pp.focus();
+        }
+    </script>
+<link href="/files/2312/0/Css/1384/stile.css" type="text/css" rel="stylesheet" /><meta property="og:title" content="FIPAV CRER - Pagine Pubbliche | Risultati e classifiche" /><meta property="og:type" content="article" /><meta property="og:url" content="https://crer.portalefipav.net/risultati-classifiche.aspx?PId=29422&amp;ComitatoId=35&amp;StId=2415&amp;DataDa=&amp;StatoGara=&amp;CId=93822&amp;SId=&amp;btFiltro=CERCA" /><meta property="og:image" content="http://crer.portalefipav.net/files/2312/Logo/" /><meta property="og:site_name" content="FIPAV CRER - Pagine Pubbliche" /><meta property="og:description" content="" /><meta property="fb:app_id" content="576743645751508" /><title>
+	FIPAV CRER - Pagine Pubbliche | Risultati e classifiche
+</title></head>
+<body>
+    
+	
+<div id="layout-container" class=" desktop clsP_29422">
+	<div id="layout-area1" style="width:100%">
+		<div class="col col-4">
+			
+<div id="BoxId_69832" name="BoxId_69832" class="box box-4">
+	<div class=""style="background: transparent;"><div class="box-menu-back"><div class="box-menu menu-horizontal" id="box_menu_hor_69832" style="height: 45px;"></div></div>
+
+<script type="text/javascript">
+//<![CDATA[
+if(document.getElementById('nav')){var myMenu = new MenuMatic({ matchWidthMode: true, hideDelay: 200, stretchMainMenu:true });$('box_menu_hor_69832').setStyle('height','');}
+// ]]>
+</script>
+	</div>
+</div>
+		</div>
+	</div>
+	<div id="layout-area-corpo">
+	<div id="layout-area3" style="width:100%">
+		<div class="col col-4">
+	<h1>Risultati e classifiche delle gare</h1>
+<div id="BoxId_69834" class="box box-4">
+	<div class="box-padding">
+	<form id="filtro" method="get" action="/risultati-classifiche.aspx">
+		<input type="hidden" name="ComitatoId" value="35">
+		<label>
+			Stagione sportiva:<br />
+			<select name="StId" tabindex="1" class="input-select" onchange="Stagione(this.options[this.selectedIndex].value)">
+				<option value="2415" selected="selected">Stagione Sportiva 2026 / 2027</option>
+				<option value="2297">Stagione Sportiva 2025 / 2026</option>
+				<option value="2178">Stagione Sportiva 2024 / 2025</option>
+				<option value="2060">Stagione Sportiva 2023 / 2024</option>
+				<option value="1942">Stagione Sportiva 2022 / 2023</option>
+				<option value="1823">Stagione Sportiva 2021 / 2022</option>
+				<option value="1704">Stagione Sportiva 2020 / 2021</option>
+				<option value="1585">Stagione Sportiva 2019 / 2020</option>
+				<option value="1466">Stagione Sportiva 2018 / 2019</option>
+				<option value="1347">Stagione Sportiva 2017 / 2018</option>
+				<option value="1228">Stagione Sportiva 2016 / 2017</option>
+				<option value="1109">Stagione Sportiva 2015 / 2016</option>
+				<option value="990">Stagione Sportiva 2014 / 2015</option>
+				<option value="871">Stagione Sportiva 2013 / 2014</option>
+				<option value="752">Stagione Sportiva 2012 / 2013</option>
+				<option value="646">Stagione Sportiva 2011 / 2012</option>
+				<option value="157">Stagione Sportiva 2010 / 2011</option>
+				<option value="121">Stagione Sportiva 2009 / 2010</option>
+			</select>
+		</label>
+		<label id="lbSettimana">
+			Settimana: <br />
+			<select name="DataDa" class="input-select" tabindex="2">
+				<option value="">Tutte le date..</option>
+				<option value="01/07/2026">dal 01/07/2026 al 05/07/2026</option>
+				<option value="06/07/2026">dal 06/07/2026 al 12/07/2026</option>
+				<option value="13/07/2026">dal 13/07/2026 al 19/07/2026</option>
+				<option value="20/07/2026">dal 20/07/2026 al 26/07/2026</option>
+				<option value="27/07/2026">dal 27/07/2026 al 02/08/2026</option>
+				<option value="03/08/2026">dal 03/08/2026 al 09/08/2026</option>
+				<option value="10/08/2026">dal 10/08/2026 al 16/08/2026</option>
+				<option value="17/08/2026">dal 17/08/2026 al 23/08/2026</option>
+				<option value="24/08/2026">dal 24/08/2026 al 30/08/2026</option>
+				<option value="31/08/2026">dal 31/08/2026 al 06/09/2026</option>
+				<option value="07/09/2026">dal 07/09/2026 al 13/09/2026</option>
+				<option value="14/09/2026">dal 14/09/2026 al 20/09/2026</option>
+				<option value="21/09/2026">dal 21/09/2026 al 27/09/2026</option>
+				<option value="28/09/2026">dal 28/09/2026 al 04/10/2026</option>
+				<option value="05/10/2026">dal 05/10/2026 al 11/10/2026</option>
+				<option value="12/10/2026">dal 12/10/2026 al 18/10/2026</option>
+				<option value="19/10/2026">dal 19/10/2026 al 25/10/2026</option>
+				<option value="26/10/2026">dal 26/10/2026 al 01/11/2026</option>
+				<option value="02/11/2026">dal 02/11/2026 al 08/11/2026</option>
+				<option value="09/11/2026">dal 09/11/2026 al 15/11/2026</option>
+				<option value="16/11/2026">dal 16/11/2026 al 22/11/2026</option>
+				<option value="23/11/2026">dal 23/11/2026 al 29/11/2026</option>
+				<option value="30/11/2026">dal 30/11/2026 al 06/12/2026</option>
+				<option value="07/12/2026">dal 07/12/2026 al 13/12/2026</option>
+				<option value="14/12/2026">dal 14/12/2026 al 20/12/2026</option>
+				<option value="21/12/2026">dal 21/12/2026 al 27/12/2026</option>
+				<option value="28/12/2026">dal 28/12/2026 al 03/01/2027</option>
+				<option value="04/01/2027">dal 04/01/2027 al 10/01/2027</option>
+				<option value="11/01/2027">dal 11/01/2027 al 17/01/2027</option>
+				<option value="18/01/2027">dal 18/01/2027 al 24/01/2027</option>
+				<option value="25/01/2027">dal 25/01/2027 al 31/01/2027</option>
+				<option value="01/02/2027">dal 01/02/2027 al 07/02/2027</option>
+				<option value="08/02/2027">dal 08/02/2027 al 14/02/2027</option>
+				<option value="15/02/2027">dal 15/02/2027 al 21/02/2027</option>
+				<option value="22/02/2027">dal 22/02/2027 al 28/02/2027</option>
+				<option value="01/03/2027">dal 01/03/2027 al 07/03/2027</option>
+				<option value="08/03/2027">dal 08/03/2027 al 14/03/2027</option>
+				<option value="15/03/2027">dal 15/03/2027 al 21/03/2027</option>
+				<option value="22/03/2027">dal 22/03/2027 al 28/03/2027</option>
+				<option value="29/03/2027">dal 29/03/2027 al 04/04/2027</option>
+				<option value="05/04/2027">dal 05/04/2027 al 11/04/2027</option>
+				<option value="12/04/2027">dal 12/04/2027 al 18/04/2027</option>
+				<option value="19/04/2027">dal 19/04/2027 al 25/04/2027</option>
+				<option value="26/04/2027">dal 26/04/2027 al 02/05/2027</option>
+				<option value="03/05/2027">dal 03/05/2027 al 09/05/2027</option>
+				<option value="10/05/2027">dal 10/05/2027 al 16/05/2027</option>
+				<option value="17/05/2027">dal 17/05/2027 al 23/05/2027</option>
+				<option value="24/05/2027">dal 24/05/2027 al 30/05/2027</option>
+				<option value="31/05/2027">dal 31/05/2027 al 06/06/2027</option>
+				<option value="07/06/2027">dal 07/06/2027 al 13/06/2027</option>
+				<option value="14/06/2027">dal 14/06/2027 al 20/06/2027</option>
+				<option value="21/06/2027">dal 21/06/2027 al 27/06/2027</option>
+				<option value="28/06/2027">dal 28/06/2027 al 30/06/2027</option>
+			</select>
+		</label>
+		<label class="size-0_5">
+			Stato gara:<br />
+			<select name="StatoGara" class="input-select-0_5" tabindex="3">
+				<option value="">Tutti..</option>
+				<option value="1">Disputate</option>
+				<option value="0">Da disputare</option>
+			</select>
+		</label>
+		<label id="lbCampionato" class="size-3">
+			Campionato:<br />
+			<select name="CId" class="input-select-3" tabindex="4" onchange="Campionato(2415, this.options[this.selectedIndex].value)">
+					<option value="">Tutti i campionati..</option>
+				</optgroup>
+				<optgroup label="Serie C Maschile">
+					<option value="92487">CM Gir. A</option>
+					<option value="92488">CM Gir. B</option>
+				</optgroup>
+				<optgroup label="Serie C Femminile">
+					<option value="92489">CF Gir. A</option>
+					<option value="92490">CF Gir. B</option>
+					<option value="92491">CF Gir. C</option>
+				</optgroup>
+				<optgroup label="Serie D Maschile">
+					<option value="92492">DM Gir. A</option>
+					<option value="92493">DM Gir. B</option>
+					<option value="92494">DM Gir. C</option>
+				</optgroup>
+				<optgroup label="Serie D Femminile">
+					<option value="92495">DF Gir. A</option>
+					<option value="92496">DF Gir. B</option>
+					<option value="92497">DF Gir. C</option>
+					<option value="92498">DF Gir. D</option>
+					<option value="92499">DF Gir. E</option>
+				</optgroup>
+				<optgroup label="Under 15F ER">
+					<option value="93810">15FA</option>
+					<option value="93812">15FB</option>
+					<option value="93813">15FC</option>
+				</optgroup>
+				<optgroup label="Under 17F ER">
+					<option value="93820">17FA</option>
+					<option value="93821">17FB</option>
+					<option value="93822" selected="selected">17FC</option>
+				</optgroup>
+				<optgroup label="Under 17M ER">
+					<option value="93778">17MA</option>
+				</optgroup>
+				<optgroup label="Under 19F ER">
+					<option value="93757">19FA</option>
+				</optgroup>
+				<optgroup label="CAMPIONATI NAZIONALI">
+					<option value="92450">CAMPIONATI NAZIONALI</option>
+			</select>
+		</label>
+		<label id="lbSocieta" class="size-2">
+			Società:<br />
+			<select name="SId" class="input-select-2" tabindex="5">
+					<option value="">Tutte le societ&agrave;..</option>
+					<option value="4010">ASD VOLLEY OSTELLATO</option>
+					<option value="3103">CATTOLICA VOLLEY</option>
+					<option value="4503">CLAI IMOLA VOLLEY</option>
+					<option value="5021">GS PORTO ROBUR COSTA 2030</option>
+					<option value="3606">INVOLLEY SSD ARL</option>
+					<option value="2829">OLIMPIA TEODORA</option>
+					<option value="4877">PALLAVOLO BOLOGNA SSD A R L</option>
+					<option value="1926">PALLAVOLO FAENZA A.S.D.</option>
+			</select>
+		</label>
+		<label class="size-0_5">
+			&nbsp;<br />
+			<input type="hidden" name="PId" value="29422" />
+			<input type="submit" name="btFiltro" value="CERCA" class="button bt-search" style="width:100px;" />
+		</label>
+		<label class="size-0_5">
+			&nbsp;<br />
+			<input type="button" name="btXls" onclick="EsportaXls(this.form);" value="Esporta" class="button bt-excel" style="width:100px;" />
+		</label>
+	</form>
+<table class="tbl tbl-risultati">
+	<caption>17FC<a style="margin-left:10px;" target="_blank" title="Aggiungi calendario gare a Google Calendar" href="https://www.portalefipav.net/CalendarioGare.asp?c=80B5809D998F998F919D89BF85CDD0D5CED3C2" class="link_calendar"><img style="width:20px;" src="/img/icone/calendar.png" alt="calendario"></a></caption>
+	<thead>
+		<tr>
+			<th style="width:40px;">Gara</th>
+			<th style="width:20px;" title="Giornata">G</th>
+			<th style="width:90px;">Data / ora</th>
+			<th style="width:320px;">Squadra casa</th>
+			<th style="width:320px;">Squadra ospite</th>
+			<th style="width:50px;" title="Risultato">Risul.</th>
+			<th class="isMobile">Dettagli</th>
+			<th style="width:40px;">&nbsp;</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td style="text-align:center">3012</td>
+			<td style="text-align:center">1</td>
+			<td style="text-align:center">18/10/26 10:30</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658359">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658359">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658359"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALAZZETTO DELLO SPORT&lt;/b&gt;&lt;br /&gt; OSTELLATO FE&lt;br /&gt;VIA MARCAVALLO 35-B&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3013</td>
+			<td style="text-align:center">1</td>
+			<td style="text-align:center">14/10/26 20:30</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658360">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658360">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658360"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3014</td>
+			<td style="text-align:center">1</td>
+			<td style="text-align:center">14/10/26 20:30</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658361">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658361">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658361"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3015</td>
+			<td style="text-align:center">1</td>
+			<td style="text-align:center">12/10/26 20:45</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658362">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658362">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658362"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA SCUOLA MEDIA FILIPPINI&lt;/b&gt;&lt;br /&gt; CATTOLICA RN&lt;br /&gt;Via del Partigiano, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3016</td>
+			<td style="text-align:center">2</td>
+			<td style="text-align:center">01/11/26 11:00</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658363">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658363">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658363"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA IVO BADIALI (EX CAVALLERIZZA)&lt;/b&gt;&lt;br /&gt; FAENZA RA&lt;br /&gt;PIAZZA DANTE, 8&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3017</td>
+			<td style="text-align:center">2</td>
+			<td style="text-align:center">02/11/26 19:30</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658364">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658364">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658364"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;SCUOLA 1&#176; GRADO LUIGI  BATTAGLIA&lt;/b&gt;&lt;br /&gt; FUSIGNANO RA&lt;br /&gt;VIA GIOVANNI  XXIII&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3018</td>
+			<td style="text-align:center">2</td>
+			<td style="text-align:center">02/11/26 20:30</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658365">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658365">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658365"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Comunale&lt;/b&gt;&lt;br /&gt; CASALFIUMANESE BO&lt;br /&gt;Via Andrea Costa 15&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3019</td>
+			<td style="text-align:center">2</td>
+			<td style="text-align:center">01/11/26 11:00</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658366">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658366">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658366"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA ITIS &quot;NUOVA&quot;&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;CASSINO, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3020</td>
+			<td style="text-align:center">3</td>
+			<td style="text-align:center">08/11/26 10:30</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658367">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658367">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658367"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALAZZETTO DELLO SPORT&lt;/b&gt;&lt;br /&gt; OSTELLATO FE&lt;br /&gt;VIA MARCAVALLO 35-B&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3021</td>
+			<td style="text-align:center">3</td>
+			<td style="text-align:center">09/11/26 20:45</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658368">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658368">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658368"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA SCUOLA MEDIA FILIPPINI&lt;/b&gt;&lt;br /&gt; CATTOLICA RN&lt;br /&gt;Via del Partigiano, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3022</td>
+			<td style="text-align:center">3</td>
+			<td style="text-align:center">09/11/26 20:30</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658369">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658369">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658369"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Comunale&lt;/b&gt;&lt;br /&gt; CASALFIUMANESE BO&lt;br /&gt;Via Andrea Costa 15&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3023</td>
+			<td style="text-align:center">3</td>
+			<td style="text-align:center">18/11/26 20:30</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658370">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658370">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658370"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3024</td>
+			<td style="text-align:center">4</td>
+			<td style="text-align:center">30/11/26 19:30</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658371">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658371">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658371"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;SCUOLA 1&#176; GRADO LUIGI  BATTAGLIA&lt;/b&gt;&lt;br /&gt; FUSIGNANO RA&lt;br /&gt;VIA GIOVANNI  XXIII&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3025</td>
+			<td style="text-align:center">4</td>
+			<td style="text-align:center">29/11/26 11:00</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658372">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658372">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658372"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA ITIS &quot;NUOVA&quot;&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;CASSINO, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3026</td>
+			<td style="text-align:center">4</td>
+			<td style="text-align:center">25/11/26 20:30</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658373">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658373">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658373"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3027</td>
+			<td style="text-align:center">4</td>
+			<td style="text-align:center">29/11/26 11:00</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658374">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658374">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658374"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA IVO BADIALI (EX CAVALLERIZZA)&lt;/b&gt;&lt;br /&gt; FAENZA RA&lt;br /&gt;PIAZZA DANTE, 8&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3028</td>
+			<td style="text-align:center">5</td>
+			<td style="text-align:center">06/12/26 10:30</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658375">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658375">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658375"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALAZZETTO DELLO SPORT&lt;/b&gt;&lt;br /&gt; OSTELLATO FE&lt;br /&gt;VIA MARCAVALLO 35-B&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3029</td>
+			<td style="text-align:center">5</td>
+			<td style="text-align:center">07/12/26 20:30</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658376">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658376">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658376"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Comunale&lt;/b&gt;&lt;br /&gt; CASALFIUMANESE BO&lt;br /&gt;Via Andrea Costa 15&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3030</td>
+			<td style="text-align:center">5</td>
+			<td style="text-align:center">06/12/26 11:00</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658377">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658377">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658377"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA IVO BADIALI (EX CAVALLERIZZA)&lt;/b&gt;&lt;br /&gt; FAENZA RA&lt;br /&gt;PIAZZA DANTE, 8&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3031</td>
+			<td style="text-align:center">5</td>
+			<td style="text-align:center">07/12/26 20:45</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658378">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658378">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658378"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA SCUOLA MEDIA FILIPPINI&lt;/b&gt;&lt;br /&gt; CATTOLICA RN&lt;br /&gt;Via del Partigiano, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3032</td>
+			<td style="text-align:center">6</td>
+			<td style="text-align:center">21/12/26 20:45</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658379">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658379">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658379"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA SCUOLA MEDIA FILIPPINI&lt;/b&gt;&lt;br /&gt; CATTOLICA RN&lt;br /&gt;Via del Partigiano, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3033</td>
+			<td style="text-align:center">6</td>
+			<td style="text-align:center">21/12/26 19:30</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658380">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658380">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658380"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;SCUOLA 1&#176; GRADO LUIGI  BATTAGLIA&lt;/b&gt;&lt;br /&gt; FUSIGNANO RA&lt;br /&gt;VIA GIOVANNI  XXIII&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3034</td>
+			<td style="text-align:center">6</td>
+			<td style="text-align:center">16/12/26 20:30</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658381">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658381">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658381"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3035</td>
+			<td style="text-align:center">6</td>
+			<td style="text-align:center">16/12/26 20:30</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658382">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658382">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658382"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3036</td>
+			<td style="text-align:center">7</td>
+			<td style="text-align:center">10/01/27 10:30</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658383">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658383">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658383"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALAZZETTO DELLO SPORT&lt;/b&gt;&lt;br /&gt; OSTELLATO FE&lt;br /&gt;VIA MARCAVALLO 35-B&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3037</td>
+			<td style="text-align:center">7</td>
+			<td style="text-align:center">10/01/27 11:00</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658384">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658384">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658384"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA ITIS &quot;NUOVA&quot;&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;CASSINO, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3038</td>
+			<td style="text-align:center">7</td>
+			<td style="text-align:center">11/01/27 20:30</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658385">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658385">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658385"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Comunale&lt;/b&gt;&lt;br /&gt; CASALFIUMANESE BO&lt;br /&gt;Via Andrea Costa 15&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3039</td>
+			<td style="text-align:center">7</td>
+			<td style="text-align:center">10/01/27 11:00</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658386">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658386">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658386"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA IVO BADIALI (EX CAVALLERIZZA)&lt;/b&gt;&lt;br /&gt; FAENZA RA&lt;br /&gt;PIAZZA DANTE, 8&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3040</td>
+			<td style="text-align:center">8</td>
+			<td style="text-align:center">18/01/27 20:30</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658387">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658387">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658387"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Comunale&lt;/b&gt;&lt;br /&gt; CASALFIUMANESE BO&lt;br /&gt;Via Andrea Costa 15&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3041</td>
+			<td style="text-align:center">8</td>
+			<td style="text-align:center">18/01/27 19:30</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658388">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658388">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658388"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;SCUOLA 1&#176; GRADO LUIGI  BATTAGLIA&lt;/b&gt;&lt;br /&gt; FUSIGNANO RA&lt;br /&gt;VIA GIOVANNI  XXIII&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3042</td>
+			<td style="text-align:center">8</td>
+			<td style="text-align:center">17/01/27 11:00</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658389">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658389">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658389"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA ITIS &quot;NUOVA&quot;&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;CASSINO, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3043</td>
+			<td style="text-align:center">8</td>
+			<td style="text-align:center">17/01/27 11:00</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658390">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658390">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658390"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA IVO BADIALI (EX CAVALLERIZZA)&lt;/b&gt;&lt;br /&gt; FAENZA RA&lt;br /&gt;PIAZZA DANTE, 8&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3044</td>
+			<td style="text-align:center">9</td>
+			<td style="text-align:center">24/01/27 10:30</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658391">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658391">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658391"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALAZZETTO DELLO SPORT&lt;/b&gt;&lt;br /&gt; OSTELLATO FE&lt;br /&gt;VIA MARCAVALLO 35-B&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3045</td>
+			<td style="text-align:center">9</td>
+			<td style="text-align:center">20/01/27 20:30</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658392">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658392">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658392"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3046</td>
+			<td style="text-align:center">9</td>
+			<td style="text-align:center">20/01/27 20:30</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658393">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658393">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658393"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3047</td>
+			<td style="text-align:center">9</td>
+			<td style="text-align:center">25/01/27 20:45</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658394">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658394">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658394"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA SCUOLA MEDIA FILIPPINI&lt;/b&gt;&lt;br /&gt; CATTOLICA RN&lt;br /&gt;Via del Partigiano, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3048</td>
+			<td style="text-align:center">10</td>
+			<td style="text-align:center">07/02/27 11:00</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658395">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658395">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658395"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA ITIS &quot;NUOVA&quot;&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;CASSINO, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3049</td>
+			<td style="text-align:center">10</td>
+			<td style="text-align:center">08/02/27 19:30</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658396">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658396">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658396"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;SCUOLA 1&#176; GRADO LUIGI  BATTAGLIA&lt;/b&gt;&lt;br /&gt; FUSIGNANO RA&lt;br /&gt;VIA GIOVANNI  XXIII&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3050</td>
+			<td style="text-align:center">10</td>
+			<td style="text-align:center">07/02/27 11:00</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658397">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658397">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658397"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA IVO BADIALI (EX CAVALLERIZZA)&lt;/b&gt;&lt;br /&gt; FAENZA RA&lt;br /&gt;PIAZZA DANTE, 8&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3051</td>
+			<td style="text-align:center">10</td>
+			<td style="text-align:center">03/02/27 20:30</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658398">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658398">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658398"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3052</td>
+			<td style="text-align:center">11</td>
+			<td style="text-align:center">21/02/27 10:30</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658399">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658399">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658399"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALAZZETTO DELLO SPORT&lt;/b&gt;&lt;br /&gt; OSTELLATO FE&lt;br /&gt;VIA MARCAVALLO 35-B&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3053</td>
+			<td style="text-align:center">11</td>
+			<td style="text-align:center">22/02/27 20:30</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658400">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658400">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658400"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Comunale&lt;/b&gt;&lt;br /&gt; CASALFIUMANESE BO&lt;br /&gt;Via Andrea Costa 15&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3054</td>
+			<td style="text-align:center">11</td>
+			<td style="text-align:center">22/02/27 20:45</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658401">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658401">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658401"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA SCUOLA MEDIA FILIPPINI&lt;/b&gt;&lt;br /&gt; CATTOLICA RN&lt;br /&gt;Via del Partigiano, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3055</td>
+			<td style="text-align:center">11</td>
+			<td style="text-align:center">17/02/27 20:30</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658402">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658402">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658402"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3056</td>
+			<td style="text-align:center">12</td>
+			<td style="text-align:center">24/02/27 20:30</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658403">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658403">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658403"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3057</td>
+			<td style="text-align:center">12</td>
+			<td style="text-align:center">01/03/27 19:30</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658404">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658404">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658404"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;SCUOLA 1&#176; GRADO LUIGI  BATTAGLIA&lt;/b&gt;&lt;br /&gt; FUSIGNANO RA&lt;br /&gt;VIA GIOVANNI  XXIII&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3058</td>
+			<td style="text-align:center">12</td>
+			<td style="text-align:center">28/02/27 11:00</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658405">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658405">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658405"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA ITIS &quot;NUOVA&quot;&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;CASSINO, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3059</td>
+			<td style="text-align:center">12</td>
+			<td style="text-align:center">24/02/27 20:30</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658406">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658406">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658406"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3060</td>
+			<td style="text-align:center">13</td>
+			<td style="text-align:center">14/03/27 10:30</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658407">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658407">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658407"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALAZZETTO DELLO SPORT&lt;/b&gt;&lt;br /&gt; OSTELLATO FE&lt;br /&gt;VIA MARCAVALLO 35-B&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3061</td>
+			<td style="text-align:center">13</td>
+			<td style="text-align:center">14/03/27 11:00</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658408">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658408">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658408"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA IVO BADIALI (EX CAVALLERIZZA)&lt;/b&gt;&lt;br /&gt; FAENZA RA&lt;br /&gt;PIAZZA DANTE, 8&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3062</td>
+			<td style="text-align:center">13</td>
+			<td style="text-align:center">15/03/27 20:30</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658409">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658409">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658409"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Comunale&lt;/b&gt;&lt;br /&gt; CASALFIUMANESE BO&lt;br /&gt;Via Andrea Costa 15&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">3063</td>
+			<td style="text-align:center">13</td>
+			<td style="text-align:center">14/03/27 11:00</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658410">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658410">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658410"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA ITIS &quot;NUOVA&quot;&lt;/b&gt;&lt;br /&gt; RAVENNA RA&lt;br /&gt;CASSINO, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3064</td>
+			<td style="text-align:center">14</td>
+			<td style="text-align:center">23/12/26 20:00</td>
+			<td title="OLIMPIA TEODORA"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+			<td title="ASD VOLLEY OSTELLATO"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658411">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658411">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658411"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Palestra Dante&lt;/b&gt;&lt;br /&gt;Lido Adriano RAVENNA RA&lt;br /&gt;Via Tono Zancanaro&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3065</td>
+			<td style="text-align:center">14</td>
+			<td style="text-align:center">15/03/27 19:30</td>
+			<td title="INVOLLEY SSD ARL"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+			<td title="GS PORTO ROBUR COSTA 2030"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658412">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658412">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658412"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;SCUOLA 1&#176; GRADO LUIGI  BATTAGLIA&lt;/b&gt;&lt;br /&gt; FUSIGNANO RA&lt;br /&gt;VIA GIOVANNI  XXIII&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3066</td>
+			<td style="text-align:center">14</td>
+			<td style="text-align:center">15/03/27 20:45</td>
+			<td title="CATTOLICA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+			<td title="CLAI IMOLA VOLLEY"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658413">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658413">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658413"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;PALESTRA SCUOLA MEDIA FILIPPINI&lt;/b&gt;&lt;br /&gt; CATTOLICA RN&lt;br /&gt;Via del Partigiano, 10&lt;/p&gt;" />
+			</td>
+		</tr>
+		<tr class="dispari">
+			<td style="text-align:center">3067</td>
+			<td style="text-align:center">14</td>
+			<td style="text-align:center">17/03/27 20:30</td>
+			<td title="PALLAVOLO BOLOGNA SSD A R L"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+			<td title="PALLAVOLO FAENZA A.S.D."><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+			<td style="text-align:center" class="risultato" id="Risultato_131658414">-</td>
+			<td class="risultato-dettagli isMobile" id="Parziali_131658414">&nbsp;</td>
+			<td style="text-align:center">
+				<span id="StatoGara_131658414"><img src="/img/statogara/stato0.png" class="tips ris-img" alt="statogara" title="da disputare" /></span>
+				<img src="/img/info_16.png" class="tips ris-img" alt="info" title="
+&lt;p&gt;&lt;b&gt;Pal.Kennedy&lt;/b&gt;&lt;br /&gt; SAN LAZZARO DI SAVENA BO&lt;br /&gt;Via Kennedy 63&lt;/p&gt;" />
+			</td>
+		</tr>
+	</tbody>
+</table>
+<table class="tbl tbl-classifica">
+	<caption>
+		<div style="overflow:auto; margin: 0 0 5px"><select name="GaraGiornata" class="classifica-select-giornata" onchange="document.location.href='/risultati-classifiche.aspx?PId=29422&amp;ComitatoId=35&amp;StId=2415&amp;DataDa=&amp;StatoGara=&amp;CId=93822&amp;SId=&amp;btFiltro=CERCA&GG=' + this.options[this.selectedIndex].value;">
+		<option value="">Classifica all'ultima giornata..</option>
+<option value="1">Classifica alla giornata n&deg; 1</option>
+<option value="2">Classifica alla giornata n&deg; 2</option>
+<option value="3">Classifica alla giornata n&deg; 3</option>
+<option value="4">Classifica alla giornata n&deg; 4</option>
+<option value="5">Classifica alla giornata n&deg; 5</option>
+<option value="6">Classifica alla giornata n&deg; 6</option>
+<option value="7">Classifica alla giornata n&deg; 7</option>
+<option value="8">Classifica alla giornata n&deg; 8</option>
+<option value="9">Classifica alla giornata n&deg; 9</option>
+<option value="10">Classifica alla giornata n&deg; 10</option>
+<option value="11">Classifica alla giornata n&deg; 11</option>
+<option value="12">Classifica alla giornata n&deg; 12</option>
+<option value="13">Classifica alla giornata n&deg; 13</option>
+<option value="14">Classifica alla giornata n&deg; 14</option>
+</select></div>
+	</caption>
+		<thead>
+			<tr>
+<th style="width: 50px;" title="Posizione">Pos.</th>
+<th style="width: text-align:left;">Squadra</th>
+<th style="width: 70px;">Punti</th>
+<th style="width: 40px;" title="Partite Giocate">PG</th>
+<th style="width: 40px;" title="Partite Vinte">PV</th>
+<th style="width: 40px;" title="Partite Perse">PP</th>
+<th style="width: 40px;" title="Set Fatti">SF</th>
+<th style="width: 40px;" title="Set Subiti">SS</th>
+<th style="width: 40px;" title="Quoziente Set">QS</th>
+<th style="width: 40px;" title="Punti Fatti">PF</th>
+<th style="width: 40px;" title="Punti Subiti">PS</th>
+<th style="width: 40px;" title="Quoziente Punti">QP</th>
+<th style="width: 50px;" title="Penalit&agrave;">Penal.</th>
+</tr>
+</thead>
+			<tr class="promozione">
+<td style="text-align:center">1</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4503/Loghi/LogoS4503.jpg" alt="">CLAI IMOLA VOLLEY BO</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr class="promozione">
+<td style="text-align:center">2</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/5021/Loghi/LogoS5021.png" alt="">CONSAR TEODORA RA</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr>
+<td style="text-align:center">3</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3103/Loghi/LogoS3103.jpg" alt="">DAVE&SUN CATTOLICA RN</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr>
+<td style="text-align:center">4</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/1926/Loghi/LogoS1926.jpg" alt="">FENIX FAENZA RA</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr>
+<td style="text-align:center">5</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4877/Loghi/LogoS4877.jpg" alt="">PALLAVOLO BOLOGNA BO</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr>
+<td style="text-align:center">6</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/3606/Loghi/LogoS3606.jpg" alt="">VBR MORINI SERVICE RA</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr>
+<td style="text-align:center">7</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/2829/Loghi/LogoS2829.jpeg" alt="">VOLLEY ACADEMY OLIMPIA RA</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center">0</td>
+</tr>
+			<tr>
+<td style="text-align:center">8</td>
+<td style="padding: 2px 4px;"><img style="object-fit: contain;width: 40px;height: 40px;border: 1px solid #b7b7b7;padding: 3px;margin: 4px;" src="/mngArea/Societa/img/4010/Loghi/LogoS4010.png" alt="">VOLLEY OSTELLATO FE</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0</td>
+<td style="text-align:center;font-weight: bold;">0,00</td>
+<td style="text-align:center">0</td>
+</tr>
+</table>
+<script type="text/javascript">
+	window.addEvent('domready', function () {
+		var tip = new Tips('.tips', { className: 'risultati-tips' });
+		$$('.link_classifica').each(function(el){ el.addEvent('click', function(){ Apri('','', this.href, 'cla');return false; }); });
+	});
+</script>
+	</div>
+	</div>
+		</div>
+	</div>
+	</div>
+	<div id="layout-area5" style="width:100%">
+		<div class="col col-4">
+		</div>
+	</div>
+</div>
+
+    
+
+<!--Pagina generata in 00:00:00.0313977 secondi-->
+</body>
+</html>
+

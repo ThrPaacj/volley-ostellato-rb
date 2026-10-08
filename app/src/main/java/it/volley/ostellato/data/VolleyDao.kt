@@ -139,6 +139,19 @@ interface VolleyDao {
     @Query("SELECT * FROM teams WHERE societa_id = :societaId AND campionato = :campionatoKey LIMIT 1")
     fun teamBySocieta(societaId: Int, campionatoKey: String): TeamEntity?
 
+    /** Lookup for rare teams without a società id (per-campionato name fallback). */
+    @Query("SELECT * FROM teams WHERE societa_id IS NULL AND campionato = :campionatoKey AND name_display = :nameDisplay LIMIT 1")
+    fun teamByName(campionatoKey: String, nameDisplay: String): TeamEntity?
+
+    @Query("SELECT * FROM matches WHERE source_match_id = :sourceMatchId LIMIT 1")
+    fun matchBySourceId(sourceMatchId: Long): MatchEntity?
+
+    @Query("SELECT * FROM matches WHERE campionato_id = :campionatoId AND giornata = :giornata AND gara = :gara LIMIT 1")
+    fun matchByGiornataGara(campionatoId: Int, giornata: Int, gara: Int?): MatchEntity?
+
+    @Query("SELECT * FROM standings WHERE campionato_id = :campionatoId AND team_id = :teamId AND giornata = :giornata LIMIT 1")
+    fun standingFor(campionatoId: Int, teamId: Long, giornata: Int): StandingEntity?
+
     /**
      * Refresh a team's display data in place, preserving `teams.id` so
      * existing matches/standings keep resolving. Mirrors the `ON CONFLICT
@@ -190,6 +203,10 @@ interface VolleyDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertTeams(teams: List<TeamEntity>)
+
+    /** Single-team insert for Session 4 get-or-create (returns the new row id). */
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    fun insertTeam(team: TeamEntity): Long
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertMatches(matches: List<MatchEntity>): List<Long>
