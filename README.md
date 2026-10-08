@@ -25,4 +25,5 @@ gradlew.bat assembleRelease :: APK release da distribuire via file
 
 ## Stato
 
-Vedi `PLAN.md` — Session 1: scaffold con schermata segnaposto.
+Vedi `PLAN.md` — Session 2: pure model port (`model/VolleyModel.kt`,
+`model/Campionati.kt`) con test JVM.
