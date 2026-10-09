@@ -27,11 +27,15 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -61,6 +65,10 @@ import it.volley.ostellato.data.TeamEntity
  * current campionato; the transient refresh outcome (`flash`, web
  * `_refresh_flash`) renders above the giornata banner. Offline the cached
  * data keeps showing with the error flash.
+ *
+ * Session 8: `VolleyApp` auto-refreshes stale campionati on `ON_START`
+ * (silent, throttled at 6h) so opening the app updates the data without
+ * tapping the button.
  */
 @Composable
 fun VolleyApp(
@@ -68,6 +76,14 @@ fun VolleyApp(
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsState()
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_START) viewModel.autoRefreshOnStart()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     VolleyScreen(
         state = state,
         onCampionato = viewModel::selectCampionato,

@@ -167,3 +167,46 @@ fun formatItNum(value: Double?, digits: Int = 2): String {
 
 /** Result cell: the stored result, or `"-"` when the match is unplayed. */
 fun formatResult(result: String?): String = result ?: "-"
+
+/** Hours after which `autoRefreshOnStart` treats a campionato as stale. */
+const val AUTO_REFRESH_THRESHOLD_HOURS = 6L
+
+/**
+ * Parse a refresh stamp written by `db.py _now_iso` (`...+00:00`), by
+ * [it.volley.ostellato.data.RefreshRepository] (`Instant ...Z`), or as a bare
+ * `LocalDateTime`. Null when blank/unparseable (caller treats it as stale).
+ */
+fun parseRefreshInstant(stamp: String?): java.time.Instant? {
+    if (stamp.isNullOrBlank()) return null
+    val text = stamp.trim()
+    try {
+        return java.time.Instant.parse(text)
+    } catch (_: Exception) {
+    }
+    try {
+        return java.time.OffsetDateTime.parse(text).toInstant()
+    } catch (_: Exception) {
+    }
+    try {
+        return java.time.LocalDateTime.parse(text)
+            .atZone(java.time.ZoneId.systemDefault()).toInstant()
+    } catch (_: Exception) {
+        return null
+    }
+}
+
+/**
+ * True when [stamp] is missing/unparseable or older than [thresholdHours]
+ * relative to [now]. Same stamp formats as [formatLastUpdate].
+ */
+fun isRefreshStale(
+    stamp: String?,
+    now: java.time.Instant,
+    thresholdHours: Long = AUTO_REFRESH_THRESHOLD_HOURS,
+): Boolean {
+    val at = parseRefreshInstant(stamp) ?: return true
+    val age = java.time.Duration.between(at, now)
+    // Future stamps (clock skew) count as fresh.
+    if (age.isNegative()) return false
+    return age.toHours() >= thresholdHours
+}

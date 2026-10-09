@@ -38,6 +38,13 @@ congelato). Esito nel banner sopra la lista (specchio di `_refresh_flash`):
 Il banner è transitorio: sparisce alla prossima navigazione
 (campionato/giornata), come il `?aggiornato`/`?errore` web.
 
+All'apertura l'app si auto-aggiorna in silenzio (`ON_START`):
+mostra subito la cache, poi riscarica in background i soli campionati
+con timbro mancante o più vecchio di 6 ore (`last_refresh:<chiave>` con
+fallback globale). L'esito è silenzioso — nessun banner di successo o
+errore; offline restano i dati in cache. Il pulsante **Aggiorna dati**
+resta per il refresh manuale immediato del campionato visibile.
+
 ## Release e sideload
 
 1. Crea una volta il keystore locale (fuori git: `*.jks` ignorato):
@@ -65,7 +72,11 @@ Il banner è transitorio: sparisce alla prossima navigazione
 
 ## Stato
 
-Vedi `PLAN.md` — Session 7: refresh in UI (`ui/VolleyScreens.kt`,
+Vedi `PLAN.md` — Session 8: auto-refresh all'apertura (`VolleyViewModel.autoRefreshOnStart`
++ hook `ON_START` in `ui/VolleyScreens.kt`, helper `isRefreshStale`/
+`parseRefreshInstant` in `ui/VolleyUiState.kt`: cache subito, poi background
+dei soli campionati stale >6h, esito silenzioso, offline tiene la cache).
+Session 7: refresh in UI (`ui/VolleyScreens.kt`,
 `VolleyViewModel.refreshData`, `MainActivity` inietta `RefreshRepository`,
 specchio di `volley/app/main.py POST /aggiorna` + `_refresh_flash` +
 `_last_update`: header `Ultimo aggiornamento: ...` per campionato +

@@ -14,12 +14,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.Instant
 import java.time.LocalDate
 
 /**
  * Loads matches + standings + probabilities/forma for one campionato from
  * the bundled/offline Room DB, plus per-campionato FIPAV refresh
- * (Session 7: mirrors `main.py POST /aggiorna` + `db.refresh_current`).
+ * (Session 7: mirrors `main.py POST /aggiorna` + `db.refresh_current`;
+ * Session 8: foreground auto-refresh on open).
  *
  * Strengths come from *this* campionato's current + past standings (per
  * `main.py`: same società, different % per campionato); trends/forma from
@@ -34,6 +36,11 @@ import java.time.LocalDate
  * - [refreshData] re-scrapes only the current season of the visible
  *   campionato; network failures keep the cached data and show the
  *   `"Aggiornamento non riuscito. ..."` flash (airplane mode).
+ * - [autoRefreshOnStart] re-scrapes every stale campionato (missing stamp
+ *   or older than [AUTO_REFRESH_THRESHOLD_HOURS], per-campionato stamp
+ *   first, global fallback) when the app returns to the foreground.
+ *   Cache shows first; the outcome is silent (no flash) so a cold start
+ *   never greets the user with a banner. Failures keep the cache.
  * - Blocking DAO calls stay on [io]; stale results after a fast campionato
  *   switch are dropped.
  */
@@ -42,6 +49,7 @@ class VolleyViewModel(
     private val today: () -> LocalDate = { LocalDate.now() },
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val refreshRepo: RefreshRepository? = null,
+    private val now: () -> Instant = { Instant.now() },
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(VolleyUiState())
@@ -100,6 +108,51 @@ class VolleyViewModel(
                     flashIsError = false,
                 )
             }
+        }
+    }
+
+    /**
+     * Foreground auto-refresh (Session 8): call from `ON_START` so the app
+     * refreshes when the user opens it or returns to it. Cache shows first;
+     * only stale campionati are re-scraped (missing stamp or older than
+     * [AUTO_REFRESH_THRESHOLD_HOURS]); the outcome is silent — no success
+     * or error flash — and failures keep the cache.
+     *
+     * Throttling is via the stored stamps, so repeated foregrounding within
+     * the threshold is a cheap no-op. Skips when a refresh is already in
+     * flight or no [RefreshRepository] was injected.
+     */
+    fun autoRefreshOnStart() {
+        val repo = refreshRepo ?: return
+        if (_state.value.refreshing) return
+        viewModelScope.launch {
+            val staleKeys = withContext(io) {
+                Campionati.list().map { it.key }.filter { key ->
+                    val entry = Campionati.get(key)
+                    val stamp = dao.getMeta("last_refresh:${entry.key}")
+                        ?: dao.getMeta("last_refresh")
+                    isRefreshStale(stamp, now())
+                }
+            }
+            if (staleKeys.isEmpty()) return@launch
+            if (_state.value.refreshing) return@launch
+            _state.value = _state.value.copy(refreshing = true)
+            for (key in staleKeys) {
+                try {
+                    withContext(io) { repo.refreshCurrent(key) }
+                } catch (_: Exception) {
+                    // Best-effort per campionato: airplane mode keeps the cache.
+                }
+            }
+            val current = currentKey
+            val selected = memory.restore(current)
+            val loaded = withContext(io) { load(current, selected) }
+            if (current != currentKey) return@launch
+            // A manual refresh owns its banner: don't clobber its flash
+            // (its data is already fresh).
+            val curState = _state.value
+            if (!curState.refreshing && curState.flash != null) return@launch
+            _state.value = loaded.copy(refreshing = false)
         }
     }
 
@@ -191,10 +244,11 @@ class VolleyViewModelFactory(
     private val dao: VolleyDao,
     private val today: () -> LocalDate = { LocalDate.now() },
     private val refreshRepo: RefreshRepository? = null,
+    private val now: () -> Instant = { Instant.now() },
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         require(modelClass.isAssignableFrom(VolleyViewModel::class.java))
-        return VolleyViewModel(dao, today, refreshRepo = refreshRepo) as T
+        return VolleyViewModel(dao, today, refreshRepo = refreshRepo, now = now) as T
     }
 }

@@ -130,7 +130,7 @@ with a local keystore for distribution (keep `*.jks` gitignored).
   (neutral-`0.5` vs 1st/13 vs 12th/14).
 * **Commit:** `session-6: show probabilities and forma`
 
-### Session 7 — Aggiorna + release APK
+### Session 7 — Aggiorna + release APK ✅
 
 * "Aggiorna dati" button per campionato + timestamp + error banner,
   `./gradlew assembleRelease`, sideload test on API-29 emulator +
@@ -138,6 +138,52 @@ with a local keystore for distribution (keep `*.jks` gitignored).
 * **Accept:** release APK installs on Android 10 device; full flow
   install → offline view → switch → giornata → Aggiorna works.
 * **Commit:** `session-7: refresh flow and release APK`
+
+### Session 8 — Auto-refresh on open
+
+* `VolleyViewModel.autoRefreshOnStart()` + `ON_START` hook in
+  `ui/VolleyScreens.kt` (`VolleyApp`): cache shows first, then
+  background refresh of stale campionati only (threshold 6h on
+  `last_refresh:<chiave>`/global fallback, missing stamp = stale).
+  Silent outcome: no success/error flash on auto (manual button keeps
+  its flash); offline keeps cache. Guard concurrent refresh via
+  `refreshing`.
+* Pure helpers `parseRefreshInstant` / `isRefreshStale` in
+  `ui/VolleyUiState.kt` (testable on JVM, same stamp formats as
+  `formatLastUpdate`).
+* Tests: `ui/VolleyAutoRefreshTest.kt` (stale → refreshes all 3 +
+  reloads view silently; fresh → no-op; failure → cache kept, no
+  flash; skips while `refreshing`) + `isRefreshStale` unit cases.
+* **Accept:** `./gradlew test` green; emulator cold start online
+  updates stamp, airplane mode shows cache with no crash.
+* **Commit:** `session-8: auto-refresh on open`
+
+### Session 9 — Venue parser + storage (palestra address)
+
+* Extend `data/FipavParser.kt parseVenue()`: return full tooltip
+  address (`PALAZZETTO DELLO SPORT, OSTELLATO FE, VIA MARCAVALLO 35-B`,
+  skipping `designazione` referee paragraphs) instead of `<b>`-only.
+  No Room migration (`matches.venue` already stored + selected).
+* Regenerate `assets/seed.db` via `python tools/build_seed.py` after
+  `../volley/data/volley.db` refresh.
+* Tests: update `data/FipavParserTest.kt` full-address assertions
+  (PD/Serie C/17FC fixtures).
+* **Accept:** `./gradlew test` green; refreshed DB rows contain the
+  full address.
+* **Commit:** `session-9: full venue address parsing`
+
+### Session 10 — Venue UI + Maps navigation
+
+* `ui/VolleyScreens.kt MatchCard`: venue line + `Naviga` button per
+  match (all matches; Ostellato-home highlighted). Pure helper
+  `venueQuery`/`mapsUri` (`geo:0,0?q=` + Google-Maps-https fallback),
+  `ACTION_VIEW` via `Context`, try/catch + toast when no Maps app.
+  No location permission.
+* Tests: JVM URI-encoding test; manual emulator + phone check
+  (17FC gara 3012 → Maps `VIA MARCAVALLO 35-B, OSTELLATO FE`).
+* **Accept:** `./gradlew test` green; tap Naviga opens Maps, missing
+  venue hides the button, offline venue still shown.
+* **Commit:** `session-10: palestra navigation`
 
 (If a session grows too big, split it — never merge two steps into one commit.)
 
@@ -154,5 +200,6 @@ with a local keystore for distribution (keep `*.jks` gitignored).
 
 ## 5. Out of scope
 
-Formula retune, playoffs/playouts, auto-refresh/scheduler, calendar
+Formula retune, playoffs/playouts, background scheduler/WorkManager
+(Session 8 covers foreground auto-refresh on open only), calendar
 export, Play Store signing/upload.
