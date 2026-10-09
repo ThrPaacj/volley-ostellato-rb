@@ -26,6 +26,7 @@ import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
@@ -33,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -69,6 +71,11 @@ import it.volley.ostellato.data.TeamEntity
  * Session 8: `VolleyApp` auto-refreshes stale campionati on `ON_START`
  * (silent, throttled at 6h) so opening the app updates the data without
  * tapping the button.
+ *
+ * Session 10: each match shows its palestra address (`matches.venue`,
+ * offline from Room) with a `Naviga` button opening Maps via
+ * `ACTION_VIEW` (`geo:0,0?q=` + Google-Maps-https fallback); the venue
+ * line is bold when Ostellato plays at home, hidden when unknown.
  */
 @Composable
 fun VolleyApp(
@@ -288,8 +295,10 @@ private fun MatchCard(
     probs: Map<Long, Pair<Int, Int>>,
     forma: Map<Long, FormaDisplay>,
 ) {
+    val context = LocalContext.current
     val ostellato = row.home.isOstellato || row.away.isOstellato
     val (homePct, awayPct) = probs[row.match.id] ?: (null to null)
+    val venue = venueQuery(row.match.venue)
     Card(
         colors = if (ostellato) {
             CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
@@ -331,6 +340,23 @@ private fun MatchCard(
             row.match.setsDetail?.let { detail ->
                 Spacer(Modifier.height(4.dp))
                 Text(detail, style = MaterialTheme.typography.bodySmall)
+            }
+            if (venue != null) {
+                Spacer(Modifier.height(4.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = venue,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = if (row.home.isOstellato) FontWeight.Bold else FontWeight.Normal,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(onClick = { openVenueInMaps(context, venue) }) {
+                        Text("Naviga")
+                    }
+                }
             }
         }
     }
@@ -495,6 +521,7 @@ private fun previewState(): VolleyUiState {
                     kickoffAt = "2026-10-15T21:15:00",
                     homeTeamId = 1, awayTeamId = 2, result = "3 - 0",
                     setsDetail = "25-20, 25-18, 25-22",
+                    venue = "PALAZZETTO DELLO SPORT, OSTELLATO FE, VIA MARCAVALLO 35-B",
                 ),
                 home = home,
                 away = away,
