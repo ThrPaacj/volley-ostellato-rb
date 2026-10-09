@@ -72,6 +72,10 @@ import it.volley.ostellato.data.TeamEntity
  * (silent, throttled at 6h) so opening the app updates the data without
  * tapping the button.
  *
+ * Session 11: the `Aggiorna dati` button is additionally gated on manual
+ * staleness (`canManualRefresh`, 15 min per campionato): continuous taps
+ * stay disabled and a blocked tap shows an info flash instead of fetching.
+ *
  * Session 10: each match shows its palestra address (`matches.venue`,
  * offline from Room) with a `Naviga` button opening Maps via
  * `ACTION_VIEW` (`geo:0,0?q=` + Google-Maps-https fallback); the venue
@@ -133,7 +137,7 @@ fun VolleyScreen(
                 Spacer(Modifier.width(8.dp))
                 Button(
                     onClick = onRefresh,
-                    enabled = !state.refreshing && !state.loading,
+                    enabled = !state.refreshing && !state.loading && state.canManualRefresh,
                 ) {
                     Text(if (state.refreshing) "Aggiornamento…" else "Aggiorna dati")
                 }

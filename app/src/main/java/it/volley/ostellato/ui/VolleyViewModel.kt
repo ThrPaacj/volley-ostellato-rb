@@ -36,6 +36,10 @@ import java.time.LocalDate
  * - [refreshData] re-scrapes only the current season of the visible
  *   campionato; network failures keep the cached data and show the
  *   `"Aggiornamento non riuscito. ..."` flash (airplane mode).
+ *   Session 11 throttles manual taps: only when the per-campionato stamp
+ *   is missing or older than [MANUAL_REFRESH_THRESHOLD_MINUTES]; a blocked
+ *   tap shows [MANUAL_REFRESH_COOLDOWN_FLASH] as info flash with no fetch,
+ *   and the button is disabled via [VolleyUiState.canManualRefresh].
  * - [autoRefreshOnStart] re-scrapes every stale campionato (missing stamp
  *   or older than [AUTO_REFRESH_THRESHOLD_HOURS], per-campionato stamp
  *   first, global fallback) when the app returns to the foreground.
@@ -81,16 +85,51 @@ class VolleyViewModel(
      * (pure-offline previews/tests). Success reloads the view and shows
      * `"Dati aggiornati con successo."`; failure keeps the cache and shows
      * the error flash.
+     *
+     * Session 11 throttle: when the per-campionato stamp (global fallback)
+     * is fresher than [MANUAL_REFRESH_THRESHOLD_MINUTES], the fetch is
+     * skipped and [MANUAL_REFRESH_COOLDOWN_FLASH] is shown as info flash
+     * instead, so continuous taps never hit the network.
      */
     fun refreshData() {
         val repo = refreshRepo ?: return
+        if (_state.value.refreshing) return
         val key = currentKey
+        // Fast-path from the last load so a disabled button's programmatic
+        // call answers instantly without touching the DB.
+        if (!_state.value.canManualRefresh) {
+            _state.value = _state.value.copy(
+                flash = MANUAL_REFRESH_COOLDOWN_FLASH,
+                flashIsError = false,
+            )
+            return
+        }
         _state.value = _state.value.copy(refreshing = true, flash = null, flashIsError = false)
         viewModelScope.launch {
+            // Authoritative stamp check (covers a just-finished auto-refresh).
+            val blocked = withContext(io) {
+                val entry = Campionati.get(key)
+                val stamp = dao.getMeta("last_refresh:${entry.key}")
+                    ?: dao.getMeta("last_refresh")
+                !isManualRefreshAllowed(stamp, now())
+            }
+            if (blocked) {
+                if (key == currentKey) {
+                    _state.value = _state.value.copy(
+                        refreshing = false,
+                        flash = MANUAL_REFRESH_COOLDOWN_FLASH,
+                        flashIsError = false,
+                        canManualRefresh = false,
+                    )
+                }
+                return@launch
+            }
             try {
                 withContext(io) { repo.refreshCurrent(key) }
             } catch (_: Exception) {
                 if (key == currentKey) {
+                    // Keep the throttle state from the last load: the stamp
+                    // did not move, so a stale campionato stays tappable.
                     _state.value = _state.value.copy(
                         refreshing = false,
                         flash = refreshFlash(updated = false, error = true),
@@ -100,7 +139,8 @@ class VolleyViewModel(
                 return@launch
             }
             val selected = memory.restore(key)
-            val loaded = withContext(io) { load(key, selected) }
+            val at = now()
+            val loaded = withContext(io) { load(key, selected, at) }
             if (key == currentKey) {
                 _state.value = loaded.copy(
                     refreshing = false,
@@ -146,7 +186,8 @@ class VolleyViewModel(
             }
             val current = currentKey
             val selected = memory.restore(current)
-            val loaded = withContext(io) { load(current, selected) }
+            val at = now()
+            val loaded = withContext(io) { load(current, selected, at) }
             if (current != currentKey) return@launch
             // A manual refresh owns its banner: don't clobber its flash
             // (its data is already fresh).
@@ -163,12 +204,13 @@ class VolleyViewModel(
         // clears it, so a campionato/giornata switch drops flash/refreshing.
         _state.value = _state.value.copy(loading = true)
         viewModelScope.launch {
-            val loaded = withContext(io) { load(key, selected) }
+            val at = now()
+            val loaded = withContext(io) { load(key, selected, at) }
             if (key == currentKey) _state.value = loaded
         }
     }
 
-    private fun load(campionatoKey: String, selected: Int?): VolleyUiState {
+    private fun load(campionatoKey: String, selected: Int?, nowInstant: Instant): VolleyUiState {
         val entry = Campionati.get(campionatoKey)
         val campionatoId = entry.currentCampionatoId
         val storedGiornate = dao.listGiornate(campionatoId)
@@ -213,9 +255,9 @@ class VolleyViewModel(
         val probs = probsFor(matches, strengths, trends)
 
         // Session 7: header stamp (web `last_update`, per-campionato first).
-        val lastUpdate = formatLastUpdate(
-            dao.getMeta("last_refresh:${entry.key}") ?: dao.getMeta("last_refresh"),
-        )
+        // Session 11 reuses the same stamp for the manual 15-min throttle.
+        val stamp = dao.getMeta("last_refresh:${entry.key}") ?: dao.getMeta("last_refresh")
+        val lastUpdate = formatLastUpdate(stamp)
 
         return VolleyUiState(
             campionatoKey = entry.key,
@@ -235,6 +277,7 @@ class VolleyViewModel(
             refreshing = false,
             flash = null,
             flashIsError = false,
+            canManualRefresh = isManualRefreshAllowed(stamp, nowInstant),
         )
     }
 }

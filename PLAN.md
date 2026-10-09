@@ -185,6 +185,26 @@ with a local keystore for distribution (keep `*.jks` gitignored).
   venue hides the button, offline venue still shown.
 * **Commit:** `session-10: palestra navigation`
 
+### Session 11 — Manual refresh throttle (15 min)
+
+* Gate `VolleyViewModel.refreshData()` on staleness: allow network refresh
+  only when per-campionato `last_refresh:<chiave>` (global `last_refresh`
+  fallback) is missing/unparseable or older than
+  `MANUAL_REFRESH_THRESHOLD_MINUTES = 15` (same stamp formats as
+  `formatLastUpdate`/`parseRefreshInstant`).
+* `VolleyUiState`: `canManualRefresh: Boolean` (computed in `load()`),
+  `MANUAL_REFRESH_COOLDOWN_FLASH = "Dati già aggiornati. Riprova tra qualche minuto."`
+  (info flash, `flashIsError=false`). `isRefreshStale()` gains a
+  `Duration` overload so the 6h auto-refresh keeps exact semantics while
+  manual uses 15 min; `isManualRefreshAllowed()` helper.
+* `VolleyScreens.kt`: `Aggiorna dati` button `enabled = !refreshing && !loading && canManualRefresh`.
+  Blocked tap (programmatic, button is disabled) shows the info flash, no network call.
+  Success reload sets `canManualRefresh=false`; navigation clears flash.
+* Tests: `VolleyManualRefreshThrottleTest.kt` (blocked when fresh, allowed when stale/missing,
+  boundary 14:59/15:00, per-campionato vs global, no repo call when blocked, success then blocked).
+* **Accept:** `./gradlew test` green; emulator: tap Aggiorna twice → second shows info flash, no second fetch.
+* **Commit:** `session-11: throttle manual refresh to 15 min`
+
 (If a session grows too big, split it — never merge two steps into one commit.)
 
 ---

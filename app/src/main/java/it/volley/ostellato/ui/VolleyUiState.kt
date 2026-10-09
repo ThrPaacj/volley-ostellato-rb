@@ -25,6 +25,10 @@ data class CampionatoOption(val key: String, val label: String)
  * - [flash]/[flashIsError]: transient outcome of `POST /aggiorna`
  *   (`_refresh_flash`): success or `"Aggiornamento non riuscito. ..."`
  *   error, cleared on the next campionato/giornata navigation.
+ * - [canManualRefresh]: false while the visible campionato was refreshed
+ *   less than [MANUAL_REFRESH_THRESHOLD_MINUTES] ago (Session 11 throttle
+ *   against continuous taps; button disabled, blocked tap shows
+ *   [MANUAL_REFRESH_COOLDOWN_FLASH] as info flash).
  */
 data class VolleyUiState(
     val campionatoKey: String = Campionati.DEFAULT_KEY,
@@ -51,6 +55,8 @@ data class VolleyUiState(
     val flash: String? = null,
     /** True when [flash] is the network-error text (error styling). */
     val flashIsError: Boolean = false,
+    /** False while the manual 15-min throttle blocks `Aggiorna dati`. */
+    val canManualRefresh: Boolean = true,
 )
 
 /**
@@ -171,6 +177,12 @@ fun formatResult(result: String?): String = result ?: "-"
 /** Hours after which `autoRefreshOnStart` treats a campionato as stale. */
 const val AUTO_REFRESH_THRESHOLD_HOURS = 6L
 
+/** Minutes after which a manual `Aggiorna dati` is allowed again (Session 11). */
+const val MANUAL_REFRESH_THRESHOLD_MINUTES = 15L
+
+/** Info flash when a manual refresh is tapped inside the 15-min throttle. */
+const val MANUAL_REFRESH_COOLDOWN_FLASH = "Dati già aggiornati. Riprova tra qualche minuto."
+
 /**
  * Parse a refresh stamp written by `db.py _now_iso` (`...+00:00`), by
  * [it.volley.ostellato.data.RefreshRepository] (`Instant ...Z`), or as a bare
@@ -203,10 +215,29 @@ fun isRefreshStale(
     stamp: String?,
     now: java.time.Instant,
     thresholdHours: Long = AUTO_REFRESH_THRESHOLD_HOURS,
+): Boolean = isRefreshStale(stamp, now, java.time.Duration.ofHours(thresholdHours))
+
+/**
+ * True when [stamp] is missing/unparseable or older than [threshold]
+ * relative to [now]. Future stamps (clock skew) count as fresh.
+ */
+fun isRefreshStale(
+    stamp: String?,
+    now: java.time.Instant,
+    threshold: java.time.Duration,
 ): Boolean {
     val at = parseRefreshInstant(stamp) ?: return true
     val age = java.time.Duration.between(at, now)
     // Future stamps (clock skew) count as fresh.
     if (age.isNegative()) return false
-    return age.toHours() >= thresholdHours
+    return age.compareTo(threshold) >= 0
 }
+
+/**
+ * True when a manual refresh is allowed: per-campionato stamp missing or
+ * older than [MANUAL_REFRESH_THRESHOLD_MINUTES] relative to [now].
+ */
+fun isManualRefreshAllowed(
+    stamp: String?,
+    now: java.time.Instant,
+): Boolean = isRefreshStale(stamp, now, java.time.Duration.ofMinutes(MANUAL_REFRESH_THRESHOLD_MINUTES))
