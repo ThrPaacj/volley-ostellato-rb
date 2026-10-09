@@ -69,7 +69,34 @@ class FipavParserTest {
     fun venue_parsedFromInfoTooltip() {
         val page = FipavParser.parsePage(fixture("current_2026_2027.html"), 2451, 93377)
         val venue = page.matches[0].venue
-        assertTrue(venue != null && "Gonelli" in venue)
+        assertEquals(
+            "Scuola Media Statale \" Capitano Giorgio Gonelli\" -, MIRABELLO FE, VIA GIOVECCA 34",
+            venue,
+        )
+    }
+
+    @Test
+    fun venue_skipsDesignazioneParagraph() {
+        // Past fixtures carry `<p class="designazione">` referee paragraphs
+        // after the address — they must not leak into the venue.
+        val pdPast = FipavParser.parsePage(fixture("past_2025_2026.html"), 2333, 85911)
+        assertEquals(
+            "IST. TECNICO MONTI 1, FERRARA FE, VIA AZZO NOVELLO",
+            pdPast.matches[0].venue,
+        )
+        val serieCPast = FipavParser.parsePage(fixture("serie_c_past_2025_2026.html"), 2297, 84901)
+        assertEquals(
+            "Palasport nuovo Pederzini, CALDERARA DI RENO BO, Via Garibaldi, 8",
+            serieCPast.matches[0].venue,
+        )
+        val fc17Past = FipavParser.parsePage(fixture("u17fc_past_2025_2026.html"), 2297, 86104)
+        assertEquals(
+            "Pal.Kennedy, SAN LAZZARO DI SAVENA BO, Via Kennedy 63",
+            fc17Past.matches[0].venue,
+        )
+        for (venue in listOf(pdPast.matches[0].venue, serieCPast.matches[0].venue, fc17Past.matches[0].venue)) {
+            assertTrue(venue != null && "Designazioni" !in venue && "arbitro" !in venue.lowercase())
+        }
     }
 
     @Test
@@ -164,7 +191,7 @@ class FipavParserTest {
         assertEquals(4732, m.home.societaId)
         assertEquals(131626051L, m.sourceMatchId)
         assertEquals("da disputare", m.status)
-        assertEquals("Pal.Alberghiero", m.venue)
+        assertEquals("Pal.Alberghiero, CASTEL SAN PIETRO TERME BO, Viale delle Terme 1054", m.venue)
     }
 
     @Test
@@ -199,7 +226,7 @@ class FipavParserTest {
         assertEquals(4010, m.home.societaId)
         assertEquals("ASD VOLLEY OSTELLATO", m.home.nameSocieta)
         assertEquals(131658359L, m.sourceMatchId)
-        assertEquals("PALAZZETTO DELLO SPORT", m.venue)
+        assertEquals("PALAZZETTO DELLO SPORT, OSTELLATO FE, VIA MARCAVALLO 35-B", m.venue)
     }
 
     @Test

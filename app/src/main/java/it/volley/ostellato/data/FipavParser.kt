@@ -2,6 +2,7 @@ package it.volley.ostellato.data
 
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
+import org.jsoup.nodes.TextNode
 import org.jsoup.parser.Parser
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -18,7 +19,10 @@ import java.time.format.DateTimeParseException
  *   cells carry no `title` attribute;
  * - standings decimals use the Italian comma (`4,18` -> `4.18`);
  * - kickoff dates are `dd/MM/yy HH:mm` (or 4-digit year);
- * - venue comes from the HTML-encoded `info` tooltip (`<b>` fragment).
+ * - venue comes from the HTML-encoded `info` tooltip: the first
+ *   `<p>` (non-`designazione`) holds `NAME<br/>CITY<br/>ADDRESS`,
+ *   joined as `NAME, CITY, ADDRESS`; referee `<p class="designazione">`
+ *   paragraphs are skipped.
  */
 object FipavParser {
     private val LOGO_ID_RE = Regex("""/Societa/img/(\d+)/""")
@@ -174,13 +178,46 @@ object FipavParser {
             ?: return null
         // Jsoup already decodes entities in attribute values; handle both
         // the decoded fragment and a still-encoded fallback.
-        val fragment = Jsoup.parseBodyFragment(title).selectFirst("b")?.text()?.trim()
-        if (!fragment.isNullOrEmpty()) return fragment
-        if ("&lt;" in title) {
-            val unescaped = Parser.unescapeEntities(title, false)
-            return Jsoup.parseBodyFragment(unescaped).selectFirst("b")?.text()?.trim()
-                ?.takeIf { it.isNotEmpty() }
+        val candidates = listOf(
+            title,
+            Parser.unescapeEntities(title, false),
+        ).distinct()
+        for (fragmentHtml in candidates) {
+            val body = Jsoup.parseBodyFragment(fragmentHtml)
+            val venueP = body.select("p").firstOrNull { !it.hasClass("designazione") }
+            if (venueP != null) {
+                val parts = venueParts(venueP)
+                if (parts.isNotEmpty()) return parts.joinToString(", ")
+            }
+            // Fallback for tooltips without a <p> wrapper: old <b>-only.
+            val bold = body.selectFirst("b")?.text()?.trim()?.takeIf { it.isNotEmpty() }
+            if (bold != null) return bold
         }
         return null
+    }
+
+    /** Split a venue `<p>` on `<br/>` into `NAME, CITY, ADDRESS` parts. */
+    internal fun venueParts(paragraph: Element): List<String> {
+        val parts = mutableListOf<String>()
+        val current = StringBuilder()
+        fun flush() {
+            val cleaned = current.toString().trim().replace(Regex("\\s+"), " ")
+            if (cleaned.isNotEmpty()) parts.add(cleaned)
+            current.clear()
+        }
+        for (node in paragraph.childNodes()) {
+            when (node) {
+                is Element ->
+                    if (node.tagName() == "br") {
+                        flush()
+                    } else {
+                        current.append(node.text()).append(' ')
+                    }
+                is TextNode -> current.append(node.text())
+                else -> current.append(node.outerHtml())
+            }
+        }
+        flush()
+        return parts
     }
 }

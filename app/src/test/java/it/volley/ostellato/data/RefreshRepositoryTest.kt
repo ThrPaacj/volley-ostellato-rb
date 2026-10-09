@@ -168,6 +168,22 @@ class RefreshRepositoryTest {
         assertEquals(182, dao.countMatchesIn(93377))
     }
 
+    @Test
+    fun applyPage_persistsFullVenueAddress() {
+        // Session 9: refreshed DB rows contain the full palestra address,
+        // not the old <b>-only fragment, with no referee paragraphs.
+        val repo = RefreshRepository(db, failingClient())
+        val page = FipavParser.parsePage(
+            fixture("u17fc_current_2026_2027.html"), 2415, 93822,
+        )
+        repo.applyPage(page, "17fc", "2026/2027")
+        val row = dao.matchBySourceId(131658359L)!!
+        assertEquals(
+            "PALAZZETTO DELLO SPORT, OSTELLATO FE, VIA MARCAVALLO 35-B",
+            row.venue,
+        )
+    }
+
     // --- fakes ---
 
     private fun failingClient(): FipavClient = object : FipavClient() {
