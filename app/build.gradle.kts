@@ -110,6 +110,9 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.jsoup:jsoup:1.17.2")
 
+    // Session 12: team logos (40px FIPAV thumbnails, Coil disk cache for offline).
+    implementation("io.coil-kt:coil-compose:2.6.0")
+
     testImplementation("junit:junit:4.13.2")
     // DAO tests run on the JVM via Robolectric (no emulator needed).
     testImplementation("androidx.room:room-testing:2.6.1")

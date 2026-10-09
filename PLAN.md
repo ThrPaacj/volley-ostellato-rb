@@ -205,6 +205,30 @@ with a local keystore for distribution (keep `*.jks` gitignored).
 * **Accept:** `./gradlew test` green; emulator: tap Aggiorna twice → second shows info flash, no second fetch.
 * **Commit:** `session-11: throttle manual refresh to 15 min`
 
+### Session 12 — Team logos near names (lightweight)
+
+* `ui/TeamLogos.kt` (new): pure `resolveLogoUrl(logoPath, campionatoKey)`
+  + `TeamLogo` composable. Stored `logo_url` values are relative
+  (`/mngArea/Societa/img/<id>/Loghi/...`, 40px thumbnails in source);
+  resolver joins them onto the per-campionato host from `Campionati`
+  (`ferrara.` for PD, `crer.` for Serie C/17FC), passes absolute URLs
+  through, null/blank → null (placeholder). No Room migration, no seed
+  rebuild (`logo_url` already persisted + refreshed in place).
+* Image loading via Coil 2.x `coil-compose` (`AsyncImage`, disk cache so
+  offline keeps showing cached logos, placeholder = team initial on
+  `secondaryContainer`, failure → placeholder, never crash). APK cost
+  ~150-300KB; runtime 24-28dp thumbnails; lists are small (giornata ~7
+  matches, classifica 6-14 rows).
+* `VolleyScreens.kt`: `TeamLine` gains `logoUrl`/`campionatoKey` and rows
+  `logo + name + prob`; classifica `Squadra` cell gains 24dp logo.
+  Missing logo hides nothing — placeholder shows.
+* Tests: `ui/TeamLogosTest.kt` (null/blank→null, absolute passthrough,
+  PD→ferrara host, Serie C/17FC→crer host, unknown key→default host).
+  No live FIPAV from unit tests.
+* **Accept:** `./gradlew test` green; API-29 AVD boots, logos show online,
+  placeholders offline; tap Naviga/refresh flows unchanged.
+* **Commit:** `session-12: show team logos near names`
+
 (If a session grows too big, split it — never merge two steps into one commit.)
 
 ---

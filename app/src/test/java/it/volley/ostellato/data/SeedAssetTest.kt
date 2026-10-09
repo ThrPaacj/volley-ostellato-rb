@@ -2,6 +2,7 @@ package it.volley.ostellato.data
 
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import it.volley.ostellato.ui.resolveLogoUrl
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -89,5 +90,18 @@ class SeedAssetTest {
     fun seed_metaHasRefreshStamps() {
         assertNotNull(dao.getMeta("last_refresh"))
         assertNotNull(dao.getMeta("last_refresh:17fc"))
+    }
+
+    @Test
+    fun seed_teamsCarryLogoUrls() {
+        // Session 12: every seeded team resolves a logo (relative FIPAV path
+        // joined onto the per-campionato host); Ostellato included.
+        val rows = dao.ostellatoTeams()
+        assertEquals(3, rows.size)
+        for (team in rows) {
+            val resolved = resolveLogoUrl(team.logoUrl, team.campionato)
+            assertNotNull("missing logo for ${team.campionato}/${team.nameDisplay}", resolved)
+            assertTrue(resolved!!.startsWith("https://"))
+        }
     }
 }

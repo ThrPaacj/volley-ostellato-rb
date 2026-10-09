@@ -80,6 +80,11 @@ import it.volley.ostellato.data.TeamEntity
  * offline from Room) with a `Naviga` button opening Maps via
  * `ACTION_VIEW` (`geo:0,0?q=` + Google-Maps-https fallback); the venue
  * line is bold when Ostellato plays at home, hidden when unknown.
+ *
+ * Session 12: team logos near names (`teams.logo_url` resolved per
+ * campionato host via `resolveLogoUrl`, Coil `AsyncImage` with
+ * initial-letter placeholder; offline shows cache/placeholder, never
+ * crashes).
  */
 @Composable
 fun VolleyApp(
@@ -331,12 +336,16 @@ private fun MatchCard(
             Spacer(Modifier.height(4.dp))
             TeamLine(
                 name = row.home.nameDisplay,
+                logoUrl = row.home.logoUrl,
+                campionatoKey = row.home.campionato,
                 probPct = homePct,
                 forma = forma[row.home.id],
                 isOstellato = row.home.isOstellato,
             )
             TeamLine(
                 name = row.away.nameDisplay,
+                logoUrl = row.away.logoUrl,
+                campionatoKey = row.away.campionato,
                 probPct = awayPct,
                 forma = forma[row.away.id],
                 isOstellato = row.away.isOstellato,
@@ -367,12 +376,25 @@ private fun MatchCard(
 }
 
 @Composable
-private fun TeamLine(name: String, probPct: Int?, forma: FormaDisplay?, isOstellato: Boolean) {
+private fun TeamLine(
+    name: String,
+    logoUrl: String?,
+    campionatoKey: String?,
+    probPct: Int?,
+    forma: FormaDisplay?,
+    isOstellato: Boolean,
+) {
     Column(Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            TeamLogo(
+                logoUrl = logoUrl,
+                campionatoKey = campionatoKey,
+                teamName = name,
+            )
+            Spacer(Modifier.width(8.dp))
             Text(
                 text = name,
                 style = MaterialTheme.typography.bodyLarge,
@@ -456,7 +478,7 @@ private fun StandingsTable(rows: List<StandingWithTeam>) {
                     ),
                 ) {
                     BodyCell(row.standing.pos?.toString() ?: "-", PosWidth, highlight)
-                    BodyCell(row.team.nameDisplay, TeamWidth, highlight, alignStart = true)
+                    StandingTeamCell(row.team, highlight)
                     BodyCell(row.standing.points?.toString() ?: "-", NumWidth, highlight)
                     BodyCell(row.standing.pg?.toString() ?: "-", NumWidth, highlight)
                     BodyCell(row.standing.pv?.toString() ?: "-", NumWidth, highlight)
@@ -500,6 +522,30 @@ private fun BodyCell(
         maxLines = 1,
         modifier = Modifier.width(width).padding(vertical = 4.dp),
     )
+}
+
+@Composable
+private fun StandingTeamCell(team: TeamEntity, highlight: Boolean) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.width(TeamWidth).padding(vertical = 4.dp),
+    ) {
+        TeamLogo(
+            logoUrl = team.logoUrl,
+            campionatoKey = team.campionato,
+            teamName = team.nameDisplay,
+            size = 24.dp,
+        )
+        Spacer(Modifier.width(6.dp))
+        Text(
+            text = team.nameDisplay,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = if (highlight) FontWeight.Bold else FontWeight.Normal,
+            textAlign = TextAlign.Start,
+            maxLines = 1,
+            modifier = Modifier.weight(1f),
+        )
+    }
 }
 
 private fun previewState(): VolleyUiState {
