@@ -57,6 +57,11 @@ data class VolleyUiState(
     val flashIsError: Boolean = false,
     /** False while the manual 15-min throttle blocks `Aggiorna dati`. */
     val canManualRefresh: Boolean = true,
+    /**
+     * All Ostellato matches across the 3 campionati (current seasons),
+     * ordered by kickoff date. Backs the "Calendario Ostellato" page.
+     */
+    val ostellatoSchedule: List<MatchWithTeams> = emptyList(),
 )
 
 /**
@@ -173,6 +178,14 @@ fun formatItNum(value: Double?, digits: Int = 2): String {
 
 /** Result cell: the stored result, or `"-"` when the match is unplayed. */
 fun formatResult(result: String?): String = result ?: "-"
+
+/**
+ * Campionato label for an Ostellato scheduler row. The match belongs to one
+ * league: both teams share the same `campionato` slug, so the home side is
+ * enough (falls back to the registry default for unknown slugs).
+ */
+fun scheduleCampionatoLabel(row: MatchWithTeams): String =
+    Campionati.get(row.home.campionato).label
 
 /** Hours after which `autoRefreshOnStart` treats a campionato as stale. */
 const val AUTO_REFRESH_THRESHOLD_HOURS = 6L

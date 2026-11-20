@@ -30,7 +30,9 @@ import java.time.LocalDate
  *
  * - `null` giornata means "Oggi": today's matches, else the next giornata
  *   with its "Nessuna gara oggi — prossima giornata: N" banner (mirrors
- *   `volley/app/main.py _select_view`).
+ *   `volley/app/main.py _select_view`). The fallback giornata stays anchored
+ *   to Ostellato: it advances only once Ostellato's own kickoff is over
+ *   (`nextOstellatoGiornata`, other teams' earlier dates must not advance it).
  * - Each campionato keeps its own giornata selection ([GiornataMemory]), so
  *   switching campionato and back restores the previous view.
  * - [refreshData] re-scrapes only the current season of the visible
@@ -236,7 +238,12 @@ class VolleyViewModel(
                 hasToday = true
                 upcoming = null
             } else {
-                val next = dao.nextGiornata(campionatoId, "${dayIso}T00:00:00")
+                // Ostellato-anchored fallback: stay on Ostellato's giornata
+                // until Ostellato's own match is over. Other teams playing
+                // earlier in the same giornata must not push the view ahead.
+                val afterIso = "${dayIso}T00:00:00"
+                val next = dao.nextOstellatoGiornata(campionatoId, afterIso)
+                    ?: dao.nextGiornata(campionatoId, afterIso)
                 matches = if (next != null) dao.matchesByGiornata(campionatoId, next) else emptyList()
                 effective = next
                 hasToday = false
@@ -253,6 +260,11 @@ class VolleyViewModel(
         val trends = trendsFor(history)
         val forma = formaFor(history)
         val probs = probsFor(matches, strengths, trends)
+
+        // Calendario Ostellato: all current-season Ostellato matches across
+        // the 3 leagues, ordered by kickoff date (DAO sorts nulls last).
+        val scheduleIds = Campionati.list().map { it.currentCampionatoId }
+        val schedule = dao.ostellatoMatches(scheduleIds)
 
         // Session 7: header stamp (web `last_update`, per-campionato first).
         // Session 11 reuses the same stamp for the manual 15-min throttle.
@@ -278,6 +290,7 @@ class VolleyViewModel(
             flash = null,
             flashIsError = false,
             canManualRefresh = isManualRefreshAllowed(stamp, nowInstant),
+            ostellatoSchedule = schedule,
         )
     }
 }

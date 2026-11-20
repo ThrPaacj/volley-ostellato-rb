@@ -32,11 +32,13 @@ class MatchExtrasTest {
         pos: Int?,
         points: Int = 0,
         pg: Int = 0,
+        qs: Double? = null,
+        qp: Double? = null,
     ): StandingWithTeam =
         StandingWithTeam(
             standing = StandingEntity(
                 campionatoId = campionatoId, teamId = team.id,
-                pos = pos, points = points, pg = pg,
+                pos = pos, points = points, pg = pg, qs = qs, qp = qp,
             ),
             team = team,
         )
@@ -157,6 +159,29 @@ class MatchExtrasTest {
         val probs = probsFor(listOf(matchRow(home, away)), emptyMap(), emptyMap())
         // Neutral vs neutral -> home edge only -> 59/41.
         assertEquals(59 to 41, probs[1L])
+    }
+
+    @Test
+    fun strengths_carryQsQpFromStandings() {
+        val ost = team(1, "OST")
+        val avv = team(2, "AVV")
+        val current = listOf(
+            standingRow(ost, 93377, pos = 1, points = 9, pg = 3, qs = 4.18, qp = 1.25),
+            standingRow(avv, 93377, pos = 2, points = 0, pg = 3, qs = 0.2, qp = 0.8),
+        )
+        val strengths = buildTeamStrengths(current, emptyList(), pastTeamCount = 13)
+        assertEquals(4.18, strengths[1L]!!.qs!!, 0.0)
+        assertEquals(1.25, strengths[1L]!!.qp!!, 0.0)
+        assertEquals(0.2, strengths[2L]!!.qs!!, 0.0)
+        // Quotients nudge the favourite further than points alone.
+        val row = matchRow(ost, avv)
+        val withRatios = probsFor(listOf(row), strengths, emptyMap())[row.match.id]!!.first
+        val noRatios = probsFor(
+            listOf(row),
+            strengths.mapValues { (_, s) -> s.copy(qs = null, qp = null) },
+            emptyMap(),
+        )[row.match.id]!!.first
+        assertTrue("expected $withRatios > $noRatios", withRatios > noRatios)
     }
 
     @Test

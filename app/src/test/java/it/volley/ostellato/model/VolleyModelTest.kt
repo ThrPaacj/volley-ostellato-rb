@@ -239,4 +239,58 @@ class VolleyModelTest {
         )
         assertApprox(0.948, pHome, 0.005)
     }
+
+    // --- QS / QP quotients ---
+
+    @Test
+    fun quotientScore_mapping() {
+        assertEquals(0.0, quotientScore(null), 0.0)
+        assertEquals(0.0, quotientScore(Double.NaN), 0.0)
+        assertEquals(0.0, quotientScore(-1.0), 0.0)
+        assertEquals(0.0, quotientScore(1.0), 0.0)
+        assertEquals(-1.0, quotientScore(0.0), 0.0)
+        assertEquals(1.0, quotientScore(Double.POSITIVE_INFINITY), 0.0)
+        assertApprox(0.25 / 2.25, quotientScore(1.25))
+        assertApprox(-0.2 / 1.8, quotientScore(0.8))
+    }
+
+    @Test
+    fun winProbability_missingQuotientsKeepOldValues() {
+        // Null QS/QP (e.g. season start) must not move pre-ratio values.
+        val (pHome, _) = winProbabilities(
+            TeamStrength(pastPos = 4),
+            TeamStrength(pastPos = 5),
+        )
+        assertApprox(0.644, pHome, 0.005)
+    }
+
+    @Test
+    fun winProbability_dominantQuotientsFavourTeam() {
+        val evenHome = TeamStrength(pastPos = 7)
+        val evenAway = TeamStrength(pastPos = 7)
+        val (base, _) = winProbabilities(evenHome, evenAway)
+        val (boosted, _) = winProbabilities(
+            evenHome.copy(qs = 4.18, qp = 1.25),
+            evenAway.copy(qs = 0.5, qp = 0.8),
+        )
+        assertTrue("expected boosted ($boosted) > base ($base)", boosted > base)
+        // QS 4.18 -> 0.614, 0.5 -> -1/3; QP 1.25 -> 1/9, 0.8 -> -1/9.
+        // edge = 0.12 + 0.2 * 0.947 + 0.1 * 0.222 ~= 0.332 -> p ~= 0.730.
+        assertApprox(0.730, boosted, 0.005)
+        val (penalized, _) = winProbabilities(
+            evenHome.copy(qs = 0.0, qp = 0.0),
+            evenAway,
+        )
+        assertTrue(penalized < base)
+    }
+
+    @Test
+    fun winProbability_equalQuotientsCancelOut() {
+        val (base, _) = winProbabilities(TeamStrength(pastPos = 7), TeamStrength(pastPos = 7))
+        val (same, _) = winProbabilities(
+            TeamStrength(pastPos = 7, qs = 2.0, qp = 1.1),
+            TeamStrength(pastPos = 7, qs = 2.0, qp = 1.1),
+        )
+        assertApprox(base, same)
+    }
 }

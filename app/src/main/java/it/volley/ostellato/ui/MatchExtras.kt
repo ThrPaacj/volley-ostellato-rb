@@ -21,6 +21,8 @@ import it.volley.ostellato.model.trendArrow
  *   campionato;
  * - `pastN` is the past standings size when available, else the registry
  *   `pastTeamCount` (13 PD / 14 Serie C / 6 17FC);
+ * - current-season `QS`/`QP` quotients ride along into [TeamStrength] so
+ *   dominant set/point ratios nudge the probability (missing -> neutral);
  * - missing strengths (team without a standings row) fall back to neutral
  *   [TeamStrength], missing trends to `0.0` — probabilities are always
  *   defined.
@@ -55,6 +57,8 @@ fun buildTeamStrengths(
             pg = row.standing.pg ?: 0,
             pastPos = pastPosById[teamId],
             pastN = pastN,
+            qs = row.standing.qs,
+            qp = row.standing.qp,
         )
     }
 }

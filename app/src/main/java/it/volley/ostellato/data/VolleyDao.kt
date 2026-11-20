@@ -115,6 +115,34 @@ interface VolleyDao {
     )
     fun nextGiornata(campionatoId: Int, afterIso: String): Int?
 
+    /**
+     * Giornata of Ostellato's next match strictly after [afterIso].
+     * The default "Oggi" view stays on Ostellato's giornata until Ostellato's
+     * own match is over; other teams' earlier kickoffs must not advance it.
+     * Null when Ostellato has no future kickoff (bye / season over / unknown).
+     */
+    @Query(
+        """SELECT m.giornata FROM matches m
+        JOIN teams h ON h.id = m.home_team_id
+        JOIN teams a ON a.id = m.away_team_id
+        WHERE m.campionato_id = :campionatoId AND m.kickoff_at IS NOT NULL
+          AND m.kickoff_at > :afterIso AND (h.is_ostellato = 1 OR a.is_ostellato = 1)
+        ORDER BY m.kickoff_at LIMIT 1"""
+    )
+    fun nextOstellatoGiornata(campionatoId: Int, afterIso: String): Int?
+
+    /**
+     * All Ostellato matches across the given campionati (current seasons),
+     * ordered by kickoff date (null kickoffs last). Backs the
+     * "Calendario Ostellato" page: one scheduler over the 3 leagues.
+     */
+    @Query(
+        "$MATCH_WITH_TEAMS WHERE (h.is_ostellato = 1 OR a.is_ostellato = 1) " +
+            "AND m.campionato_id IN (:campionatoIds) " +
+            "ORDER BY CASE WHEN m.kickoff_at IS NULL THEN 1 ELSE 0 END, m.kickoff_at, m.gara"
+    )
+    fun ostellatoMatches(campionatoIds: List<Int>): List<MatchWithTeams>
+
     // --- standings (mirrors db.get_standings; giornata 0 = latest) ---
 
     @Query("$STANDING_WITH_TEAM WHERE s.campionato_id = :campionatoId AND s.giornata = :giornata ORDER BY s.pos")

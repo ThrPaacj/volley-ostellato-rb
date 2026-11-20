@@ -13,9 +13,13 @@ import kotlin.math.exp
  * - `past = (N - pos + 1) / N` (absent -> neutral `0.5`);
  * - `w = PG / (PG + 5)`; `s = w * cur + (1 - w) * past`.
  *
- * Probability is logistic with home advantage + trend adjustment:
- * `p_home = 1 / (1 + exp(-k * ((s_h - s_a) + h + t * (trend_h - trend_a))))`
- * clamped to `[0.05, 0.95]`.
+ * Probability is logistic with home advantage + trend + set/point-quotient
+ * adjustment:
+ * `p_home = 1 / (1 + exp(-k * ((s_h - s_a) + h + t * (trend_h - trend_a) +`
+ * `qsW * (qsScore_h - qsScore_a) + qpW * (qpScore_h - qpScore_a))))`
+ * clamped to `[0.05, 0.95]`. Each quotient maps via
+ * `score(q) = (q - 1) / (q + 1)` (1.0 -> 0, dominant -> ~+1, winless -> -1;
+ * missing/invalid -> 0 = no effect).
  */
 object Model {
     const val HOME_ADVANTAGE = 0.12
@@ -26,6 +30,8 @@ object Model {
     const val PAST_TEAM_COUNT = 13.0
     const val NEUTRAL_PAST = 0.5
     const val TREND_WEIGHT = 0.3
+    const val QS_WEIGHT = 0.2
+    const val QP_WEIGHT = 0.1
     const val FORM_MATCHES = 5
     const val TREND_ARROW_THRESHOLD = 0.05
 }
@@ -37,6 +43,10 @@ object Model {
  *   (null when the team was not in that season, e.g. 17FC first year).
  * @param pastN that campionato's past standings size (`N`); null falls back
  *   to [Model.PAST_TEAM_COUNT] (13, Prima Divisione size).
+ * @param qs current-season set quotient (`QS = SF / SS`); null when unknown
+ *   (e.g. season start) -> no effect on the probability.
+ * @param qp current-season points quotient (`QP = PF / PS`); null when
+ *   unknown -> no effect on the probability.
  */
 data class TeamStrength(
     val teamId: Int? = null,
@@ -45,6 +55,8 @@ data class TeamStrength(
     val pg: Int = 0,
     val pastPos: Int? = null,
     val pastN: Double? = null,
+    val qs: Double? = null,
+    val qp: Double? = null,
 ) {
     /** Current-season strength `points / (3 * PG)`, or null when no games played. */
     val current: Double?
@@ -115,10 +127,24 @@ fun trendArrow(trend: Double): String {
 }
 
 /**
+ * Current-season quotient mapped to a centered edge term in `[-1, 1]`.
+ *
+ * `1.0` (even sets/points) -> `0.0`; dominant (`q -> +inf`) -> `+1.0`;
+ * winless (`q = 0`) -> `-1.0`. Missing, `NaN` or negative input means the
+ * quotient is unknown -> `0.0` (no effect, keeps pre-ratio values stable).
+ */
+fun quotientScore(q: Double?): Double {
+    if (q == null || q.isNaN() || q < 0.0) return 0.0
+    if (q.isInfinite()) return 1.0
+    return (q - 1.0) / (q + 1.0)
+}
+
+/**
  * Probability that the **home** team wins, clamped to `[0.05, 0.95]`.
  *
  * @param trendHome / @param trendAway recent-trend values (see [formAndTrend]);
- *   default `0.0` (no adjustment).
+ *   default `0.0` (no adjustment). Current-season `QS`/`QP` quotients ride
+ *   along inside [TeamStrength] (see [quotientScore]); null -> no effect.
  */
 fun winProbability(
     home: TeamStrength,
@@ -128,7 +154,9 @@ fun winProbability(
 ): Double {
     val edge = (home.strength - away.strength) +
         Model.HOME_ADVANTAGE +
-        Model.TREND_WEIGHT * (trendHome - trendAway)
+        Model.TREND_WEIGHT * (trendHome - trendAway) +
+        Model.QS_WEIGHT * (quotientScore(home.qs) - quotientScore(away.qs)) +
+        Model.QP_WEIGHT * (quotientScore(home.qp) - quotientScore(away.qp))
     val pHome = 1.0 / (1.0 + exp(-Model.SCALE * edge))
     return pHome.coerceIn(Model.PROB_MIN, Model.PROB_MAX)
 }

@@ -3,6 +3,7 @@ package it.volley.ostellato.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -25,6 +27,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -117,6 +121,7 @@ fun VolleyScreen(
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var showSchedule by remember { mutableStateOf(false) }
     Scaffold(modifier = modifier) { innerPadding ->
         Column(
             modifier = Modifier
@@ -125,7 +130,45 @@ fun VolleyScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
         ) {
-            Text("Volley Ostellato", style = MaterialTheme.typography.headlineSmall)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color(0xFF0D47A1))
+                    .padding(12.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    OstellatoLogo(modifier = Modifier.size(44.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        "Volley Ostellato",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFFFEB00),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+            TabRow(selectedTabIndex = if (showSchedule) 1 else 0) {
+                Tab(
+                    selected = !showSchedule,
+                    onClick = { showSchedule = false },
+                    text = { Text("Campionati") },
+                )
+                Tab(
+                    selected = showSchedule,
+                    onClick = { showSchedule = true },
+                    text = { Text("Ostellato") },
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            if (showSchedule) {
+                OstellatoSchedule(state.ostellatoSchedule)
+                return@Column
+            }
             Text(state.title, style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(8.dp))
 
@@ -222,6 +265,113 @@ private fun Flash(text: String, isError: Boolean) {
             )
             .padding(8.dp),
     )
+}
+
+/**
+ * "Ostellato" page: simple scheduler with all Ostellato matches across the
+ * 3 leagues (current seasons), ordered by kickoff date (DAO order, nulls
+ * last). Each row shows date, campionato, teams, result and palestra.
+ */
+@Composable
+private fun OstellatoSchedule(schedule: List<MatchWithTeams>) {
+    Text("Calendario Ostellato", style = MaterialTheme.typography.titleMedium)
+    Spacer(Modifier.height(4.dp))
+    Text(
+        if (schedule.isEmpty()) {
+            "Nessuna gara dell'Ostellato in programma."
+        } else {
+            "${schedule.size} gare — Prima Divisione, Serie C, 17FC"
+        },
+        style = MaterialTheme.typography.bodyMedium,
+    )
+    Spacer(Modifier.height(8.dp))
+    if (schedule.isEmpty()) {
+        Text("Nessuna gara da mostrare.", style = MaterialTheme.typography.bodyMedium)
+    } else {
+        schedule.forEach { row -> OstellatoScheduleCard(row) }
+    }
+}
+
+@Composable
+private fun OstellatoScheduleCard(row: MatchWithTeams) {
+    val context = LocalContext.current
+    val venue = venueQuery(row.match.venue)
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+    ) {
+        Column(Modifier.padding(12.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    formatKickoff(row.match.kickoffAt),
+                    style = MaterialTheme.typography.labelMedium,
+                )
+                Text(
+                    scheduleCampionatoLabel(row),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            Text(
+                "${row.match.giornata}ª giornata · ${formatResult(row.match.result)}",
+                style = MaterialTheme.typography.labelMedium,
+            )
+            Spacer(Modifier.height(4.dp))
+            ScheduleTeamRow(row.home)
+            ScheduleTeamRow(row.away)
+            row.match.setsDetail?.let { detail ->
+                Spacer(Modifier.height(4.dp))
+                Text(detail, style = MaterialTheme.typography.bodySmall)
+            }
+            if (venue != null) {
+                Spacer(Modifier.height(4.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = venue,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = if (row.home.isOstellato) FontWeight.Bold else FontWeight.Normal,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(onClick = { openVenueInMaps(context, venue) }) {
+                        Text("Naviga")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ScheduleTeamRow(team: it.volley.ostellato.data.TeamEntity) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        TeamLogo(
+            logoUrl = team.logoUrl,
+            campionatoKey = team.campionato,
+            teamName = team.nameDisplay,
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = team.nameDisplay,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = if (team.isOstellato) FontWeight.Bold else FontWeight.Normal,
+            color = if (team.isOstellato) {
+                MaterialTheme.colorScheme.onPrimaryContainer
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            },
+            modifier = Modifier.weight(1f),
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
