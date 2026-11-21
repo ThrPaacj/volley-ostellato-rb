@@ -40,8 +40,9 @@ Il banner è transitorio: sparisce alla prossima navigazione
 
 All'apertura l'app si auto-aggiorna in silenzio (`ON_START`):
 mostra subito la cache, poi riscarica in background i soli campionati
-con timbro mancante o più vecchio di 6 ore (`last_refresh:<chiave>` con
-fallback globale). L'esito è silenzioso — nessun banner di successo o
+con timbro mancante o più vecchio di 6 ore (`last_refresh:<chiave>`
+per-campionato, senza fallback globale: un timbro mancante significa
+"mai scaricato" ed è sempre da aggiornare). L'esito è silenzioso — nessun banner di successo o
 errore; offline restano i dati in cache. Il pulsante **Aggiorna dati**
 resta per il refresh manuale immediato del campionato visibile.
 
@@ -66,7 +67,7 @@ resta per il refresh manuale immediato del campionato visibile.
    (USB/Drive), consenti "Installa app sconosciute", oppure
    `adb install app-release.apk`. APK debug: trascinalo sull'emulatore.
 4. Collaudo completo (su emulatore API 29 + telefono fisico): installazione
-   fresca → dati offline visibili → cambio dei 3 campionati → scelta
+   fresca → dati offline visibili → cambio dei 5 campionati → scelta
    giornata → **Aggiorna dati** (online aggiorna, offline mostra l'errore e
    tiene la cache).
 

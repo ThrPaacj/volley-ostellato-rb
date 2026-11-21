@@ -132,10 +132,12 @@ class VolleyRefreshTest {
     }
 
     @Test
-    fun initialState_fallsBackToGlobalStamp() {
+    fun initialState_withoutPerCampionatoStamp_showsDatiNonAncoraCaricati() {
+        // serie-c has no per-campionato stamp in setup: no fallback to the
+        // global stamp (it reflects another league's refresh, not this one).
         val vm = viewModel()
         vm.selectCampionato("serie-c")
-        assertEquals("07/10/2026 08:00", vm.state.value.lastUpdate)
+        assertEquals("dati non ancora caricati", vm.state.value.lastUpdate)
     }
 
     @Test

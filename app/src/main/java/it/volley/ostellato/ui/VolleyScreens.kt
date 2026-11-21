@@ -269,7 +269,7 @@ private fun Flash(text: String, isError: Boolean) {
 
 /**
  * "Ostellato" page: simple scheduler with all Ostellato matches across the
- * 3 leagues (current seasons), ordered by kickoff date (DAO order, nulls
+ * 5 leagues (current seasons), ordered by kickoff date (DAO order, nulls
  * last). Each row shows date, campionato, teams, result and palestra.
  */
 @Composable
@@ -280,7 +280,7 @@ private fun OstellatoSchedule(schedule: List<MatchWithTeams>) {
         if (schedule.isEmpty()) {
             "Nessuna gara dell'Ostellato in programma."
         } else {
-            "${schedule.size} gare — Prima Divisione, Serie C, 17FC"
+            "${schedule.size} gare — Prima Divisione, Serie C, 17FC, U15F, U13F"
         },
         style = MaterialTheme.typography.bodyMedium,
     )

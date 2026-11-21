@@ -134,7 +134,7 @@ interface VolleyDao {
     /**
      * All Ostellato matches across the given campionati (current seasons),
      * ordered by kickoff date (null kickoffs last). Backs the
-     * "Calendario Ostellato" page: one scheduler over the 3 leagues.
+     * "Calendario Ostellato" page: one scheduler over the 5 leagues.
      */
     @Query(
         "$MATCH_WITH_TEAMS WHERE (h.is_ostellato = 1 OR a.is_ostellato = 1) " +

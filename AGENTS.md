@@ -71,9 +71,13 @@ Emulator/phone: API 29 AVD (min-compat proof) + API 35 AVD; physical phone via
 
 ## Refresh rules (do not break)
 
-- Stamps: per-campionato `last_refresh:<key>` first, global `last_refresh`
-  fallback. Missing/blank/unparseable = stale = refresh allowed.
-  Future stamps (clock skew) = fresh = blocked.
+- Stamps: per-campionato `last_refresh:<key>` is authoritative — never fall
+  back to global `last_refresh` (it reflects other leagues' refreshes and
+  starved never-fetched leagues: fresh global + no own stamp skipped them in
+  auto-refresh, blocked manual refresh, and showed a wrong stamp in the
+  header). Missing/blank/unparseable = never fetched = stale = refresh
+  allowed. Future stamps (clock skew) = fresh = blocked. Header shows
+  `dati non ancora caricati` until a league's own first refresh.
 - Formats accepted everywhere: `Instant "...Z"`, `OffsetDateTime "+00:00"`,
   bare `LocalDateTime` (system zone) — see `parseRefreshInstant`.
 - Auto-refresh (`autoRefreshOnStart`, `ON_START`): silent, throttled at

@@ -11,6 +11,14 @@ package it.volley.ostellato.model
  * - `serie-c`: CRER source, current StId=2415/CId=92491, past N=14.
  * - `17fc`: CRER source, current StId=2415/CId=93822, past N=6
  *   (Ostellato absent from past season — first year -> neutral 0.5).
+ * - `u15f`: Ferrara source, current StId=2451/CId=93454 (U15F GIRONE C),
+ *   past UNDER 14 FEMMINILE GIRONE B StId=2333/CId=86312, N=7.
+ * - `u13f`: Ferrara source, current StId=2451/CId=94544 (U13F GIRONE C),
+ *   past U12 6vs6 GIRONE B StId=2333/CId=87871, N=5.
+ *   Youth IDs verified 2026-11-20 against the Ferrara portal; each youth
+ *   league fields its own Ostellato squad (U15F "VOLLEY OSTELLATO",
+ *   U13F "QUIETOVIVERE VOLLEY OSTELLATO"), so probabilities/forma are
+ *   per-squad like the senior teams.
  */
 data class Campionato(
     val key: String,
@@ -81,14 +89,46 @@ object Campionati {
         pastTeamCount = 6,
     )
 
+    val U15F = Campionato(
+        key = "u15f",
+        label = "U15F Femminile Gir. C",
+        baseUrl = "https://ferrara.portalefipav.net/risultati-classifiche.aspx",
+        pageId = 10133,
+        comitatoId = 71,
+        currentSeasonId = 2451,
+        currentCampionatoId = 93454,
+        currentSeasonName = "2026/2027",
+        pastSeasonId = 2333,
+        pastCampionatoId = 86312,
+        pastSeasonName = "2025/2026",
+        pastTeamCount = 7,
+    )
+
+    val U13F = Campionato(
+        key = "u13f",
+        label = "U13F Femminile Gir. C",
+        baseUrl = "https://ferrara.portalefipav.net/risultati-classifiche.aspx",
+        pageId = 10133,
+        comitatoId = 71,
+        currentSeasonId = 2451,
+        currentCampionatoId = 94544,
+        currentSeasonName = "2026/2027",
+        pastSeasonId = 2333,
+        pastCampionatoId = 87871,
+        pastSeasonName = "2025/2026",
+        pastTeamCount = 5,
+    )
+
     val ALL: Map<String, Campionato> = mapOf(
         PRIMA_DIVISIONE.key to PRIMA_DIVISIONE,
         SERIE_C.key to SERIE_C,
         FC17.key to FC17,
+        U15F.key to U15F,
+        U13F.key to U13F,
     )
 
     /** All known campionati in display order. */
-    fun list(): List<Campionato> = listOf(PRIMA_DIVISIONE, SERIE_C, FC17)
+    fun list(): List<Campionato> = listOf(PRIMA_DIVISIONE, SERIE_C, FC17, U15F, U13F)
 
     /** Entry for [key], falling back to the default (PD). */
     fun get(key: String?): Campionato = ALL[key] ?: ALL.getValue(DEFAULT_KEY)

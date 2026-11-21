@@ -158,18 +158,26 @@ class VolleyManualRefreshThrottleTest {
     }
 
     @Test
-    fun initialState_fallsBackToGlobalStamp() {
-        // serie-c has no per-campionato stamp in setup: falls back to the
-        // old global stamp -> stale -> allowed.
+    fun initialState_ignoresGlobalStamp() {
+        // serie-c has no per-campionato stamp in setup: the old global stamp
+        // (another league's refresh) neither allows nor blocks — a missing
+        // own stamp always means "never fetched" -> allowed.
         val vm = viewModel()
         vm.selectCampionato("serie-c")
         assertTrue(vm.state.value.canManualRefresh)
 
-        // Fresh global blocks campionati without their own stamp.
+        // A fresh global stamp must NOT block a league without its own
+        // stamp (regression: fresh global starved never-fetched leagues).
         db.volleyDao().setMeta(MetaEntity("last_refresh", "2026-10-09T09:55:00Z"))
         val vm2 = viewModel()
         vm2.selectCampionato("serie-c")
-        assertFalse(vm2.state.value.canManualRefresh)
+        assertTrue(vm2.state.value.canManualRefresh)
+
+        // Only a fresh per-campionato stamp blocks.
+        db.volleyDao().setMeta(MetaEntity("last_refresh:serie-c", "2026-10-09T09:55:00Z"))
+        val vm3 = viewModel()
+        vm3.selectCampionato("serie-c")
+        assertFalse(vm3.state.value.canManualRefresh)
     }
 
     @Test

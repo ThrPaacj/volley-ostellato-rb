@@ -22,8 +22,10 @@ import org.robolectric.RobolectricTestRunner
 import java.time.LocalDate
 
 /**
- * Ostellato scheduler page: all Ostellato matches across the 3 leagues
- * (current seasons), ordered by kickoff date.
+ * Ostellato scheduler page: all Ostellato matches across the 5 leagues
+ * (current seasons), ordered by kickoff date. The youth squads are distinct
+ * teams (U15F "VOLLEY OSTELLATO", U13F "QUIETOVIVERE VOLLEY OSTELLATO")
+ * with their own stats.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -34,6 +36,8 @@ class OstellatoScheduleTest {
     private val pd = Campionati.PRIMA_DIVISIONE
     private val sc = Campionati.SERIE_C
     private val fc = Campionati.FC17
+    private val u15 = Campionati.U15F
+    private val u13 = Campionati.U13F
 
     private var ostPd = 0L
     private var oppPd = 0L
@@ -41,6 +45,10 @@ class OstellatoScheduleTest {
     private var oppSc = 0L
     private var ostFc = 0L
     private var oppFc = 0L
+    private var ostU15 = 0L
+    private var oppU15 = 0L
+    private var ostU13 = 0L
+    private var oppU13 = 0L
 
     @Before
     fun setUp() {
@@ -52,6 +60,8 @@ class OstellatoScheduleTest {
         dao.insertCampionato(CampionatoEntity(pd.currentCampionatoId, 2451, "PD"))
         dao.insertCampionato(CampionatoEntity(sc.currentCampionatoId, 2415, "SC"))
         dao.insertCampionato(CampionatoEntity(fc.currentCampionatoId, 2415, "17FC"))
+        dao.insertCampionato(CampionatoEntity(u15.currentCampionatoId, 2451, "U15F"))
+        dao.insertCampionato(CampionatoEntity(u13.currentCampionatoId, 2451, "U13F"))
 
         dao.insertTeams(
             listOf(
@@ -61,6 +71,10 @@ class OstellatoScheduleTest {
                 TeamEntity(societaId = 5021, campionato = "serie-c", nameDisplay = "AVVERSARIA SC"),
                 TeamEntity(societaId = 4010, campionato = "17fc", nameDisplay = "OSTELLATO 17FC", isOstellato = true),
                 TeamEntity(societaId = 5031, campionato = "17fc", nameDisplay = "AVVERSARIA 17FC"),
+                TeamEntity(societaId = 4010, campionato = "u15f", nameDisplay = "VOLLEY OSTELLATO", isOstellato = true),
+                TeamEntity(societaId = 5041, campionato = "u15f", nameDisplay = "AVVERSARIA U15"),
+                TeamEntity(societaId = 4010, campionato = "u13f", nameDisplay = "QUIETOVIVERE VOLLEY OSTELLATO", isOstellato = true),
+                TeamEntity(societaId = 5051, campionato = "u13f", nameDisplay = "AVVERSARIA U13"),
             ),
         )
         ostPd = dao.teamBySocieta(4010, "prima-divisione")!!.id
@@ -69,6 +83,10 @@ class OstellatoScheduleTest {
         oppSc = dao.teamBySocieta(5021, "serie-c")!!.id
         ostFc = dao.teamBySocieta(4010, "17fc")!!.id
         oppFc = dao.teamBySocieta(5031, "17fc")!!.id
+        ostU15 = dao.teamBySocieta(4010, "u15f")!!.id
+        oppU15 = dao.teamBySocieta(5041, "u15f")!!.id
+        ostU13 = dao.teamBySocieta(4010, "u13f")!!.id
+        oppU13 = dao.teamBySocieta(5051, "u13f")!!.id
 
         dao.insertMatches(
             listOf(
@@ -76,6 +94,9 @@ class OstellatoScheduleTest {
                 MatchEntity(campionatoId = sc.currentCampionatoId, giornata = 2, gara = 1, kickoffAt = "2026-10-25T18:00:00", homeTeamId = oppSc, awayTeamId = ostSc),
                 MatchEntity(campionatoId = pd.currentCampionatoId, giornata = 1, gara = 1, kickoffAt = "2026-10-15T21:15:00", homeTeamId = oppPd, awayTeamId = ostPd, result = "3 - 0"),
                 MatchEntity(campionatoId = fc.currentCampionatoId, giornata = 1, gara = 1, kickoffAt = "2026-10-18T18:00:00", homeTeamId = ostFc, awayTeamId = oppFc),
+                // Youth squads: distinct teams with their own fixtures.
+                MatchEntity(campionatoId = u15.currentCampionatoId, giornata = 3, gara = 1, kickoffAt = "2026-10-22T19:30:00", homeTeamId = ostU15, awayTeamId = oppU15),
+                MatchEntity(campionatoId = u13.currentCampionatoId, giornata = 2, gara = 1, kickoffAt = "2026-10-19T15:30:00", homeTeamId = oppU13, awayTeamId = ostU13),
                 // No Ostellato: excluded from the scheduler.
                 MatchEntity(campionatoId = pd.currentCampionatoId, giornata = 1, gara = 2, kickoffAt = "2026-10-14T21:00:00", homeTeamId = oppPd, awayTeamId = oppPd),
                 // Unknown date goes last.
@@ -92,11 +113,18 @@ class OstellatoScheduleTest {
 
     @Test
     fun dao_ostellatoMatches_ordersByDateAcrossLeagues() {
-        val ids = listOf(pd.currentCampionatoId, sc.currentCampionatoId, fc.currentCampionatoId)
+        val ids = Campionati.list().map { it.currentCampionatoId }
         val rows = db.volleyDao().ostellatoMatches(ids)
-        assertEquals(4, rows.size)
+        assertEquals(6, rows.size)
         assertEquals(
-            listOf("2026-10-15T21:15:00", "2026-10-18T18:00:00", "2026-10-25T18:00:00", null),
+            listOf(
+                "2026-10-15T21:15:00",
+                "2026-10-18T18:00:00",
+                "2026-10-19T15:30:00",
+                "2026-10-22T19:30:00",
+                "2026-10-25T18:00:00",
+                null,
+            ),
             rows.map { it.match.kickoffAt },
         )
         assertTrue(rows.all { it.home.isOstellato || it.away.isOstellato })
@@ -110,20 +138,29 @@ class OstellatoScheduleTest {
             io = testDispatcher,
         )
         val schedule = vm.state.value.ostellatoSchedule
-        assertEquals(4, schedule.size)
+        assertEquals(6, schedule.size)
         assertEquals(
-            listOf("2026-10-15T21:15:00", "2026-10-18T18:00:00", "2026-10-25T18:00:00", null),
+            listOf(
+                "2026-10-15T21:15:00",
+                "2026-10-18T18:00:00",
+                "2026-10-19T15:30:00",
+                "2026-10-22T19:30:00",
+                "2026-10-25T18:00:00",
+                null,
+            ),
             schedule.map { it.match.kickoffAt },
         )
     }
 
     @Test
     fun scheduleCampionatoLabel_usesHomeCampionato() {
-        val ids = listOf(pd.currentCampionatoId, sc.currentCampionatoId, fc.currentCampionatoId)
+        val ids = Campionati.list().map { it.currentCampionatoId }
         val rows = db.volleyDao().ostellatoMatches(ids)
         val byKickoff = rows.associateBy { it.match.kickoffAt }
         assertEquals(pd.label, scheduleCampionatoLabel(byKickoff["2026-10-15T21:15:00"]!!))
         assertEquals(fc.label, scheduleCampionatoLabel(byKickoff["2026-10-18T18:00:00"]!!))
+        assertEquals(u13.label, scheduleCampionatoLabel(byKickoff["2026-10-19T15:30:00"]!!))
+        assertEquals(u15.label, scheduleCampionatoLabel(byKickoff["2026-10-22T19:30:00"]!!))
         assertEquals(sc.label, scheduleCampionatoLabel(byKickoff["2026-10-25T18:00:00"]!!))
     }
 }

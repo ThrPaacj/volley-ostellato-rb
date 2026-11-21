@@ -32,6 +32,14 @@ class FipavUrlsTest {
         assertTrue(FipavUrls.sourceFor(2297, 84901).first.startsWith("https://crer."))
         assertEquals(
             Triple("https://ferrara.portalefipav.net/risultati-classifiche.aspx", 10133, 71),
+            FipavUrls.sourceFor(2451, 93454),
+        )
+        assertEquals(
+            Triple("https://ferrara.portalefipav.net/risultati-classifiche.aspx", 10133, 71),
+            FipavUrls.sourceFor(2451, 94544),
+        )
+        assertEquals(
+            Triple("https://ferrara.portalefipav.net/risultati-classifiche.aspx", 10133, 71),
             FipavUrls.sourceFor(1, 2),
         )
     }
@@ -49,6 +57,19 @@ class FipavUrlsTest {
         assertTrue("StId=2415" in fc17 && "CId=93822" in fc17)
         val fc17past = FipavUrls.buildUrlFor("17fc", "past")
         assertTrue("StId=2297" in fc17past && "CId=86104" in fc17past)
+
+        val u15f = FipavUrls.buildUrlFor("u15f", "current")
+        assertTrue("PId=10133" in u15f && "ComitatoId=71" in u15f)
+        assertTrue("StId=2451" in u15f && "CId=93454" in u15f)
+        assertTrue("ferrara.portalefipav.net" in u15f)
+        val u15fPast = FipavUrls.buildUrlFor("u15f", "past")
+        assertTrue("StId=2333" in u15fPast && "CId=86312" in u15fPast)
+
+        val u13f = FipavUrls.buildUrlFor("u13f", "current")
+        assertTrue("StId=2451" in u13f && "CId=94544" in u13f)
+        assertTrue("ferrara.portalefipav.net" in u13f)
+        val u13fPast = FipavUrls.buildUrlFor("u13f", "past")
+        assertTrue("StId=2333" in u13fPast && "CId=87871" in u13fPast)
     }
 
     @Test

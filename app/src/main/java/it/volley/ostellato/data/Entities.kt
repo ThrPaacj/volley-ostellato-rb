@@ -11,7 +11,7 @@ import androidx.room.PrimaryKey
  * Table/column names match the Python SQLite schema exactly so that
  * `volley/data/volley.db` can ship as `assets/seed.db` via
  * `Room.createFromAsset()`. Identity is `(societa_id, campionato)`:
- * societa 4010 fields three squads (PD / Serie C / 17FC).
+ * societa 4010 fields five squads (PD / Serie C / 17FC / U15F / U13F).
  *
  * No `@ForeignKey`s: the Python schema only has inline `REFERENCES`
  * (no-ops in SQLite), so Room must expect no foreign keys either —

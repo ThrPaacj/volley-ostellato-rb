@@ -49,6 +49,17 @@ class TeamLogosTest {
     }
 
     @Test
+    fun relativeYouth_resolveToFerraraHost() {
+        assertEquals(
+            "https://ferrara.portalefipav.net/mngArea/Societa/img/4010/Loghi/LogoS4010.png",
+            resolveLogoUrl("/mngArea/Societa/img/4010/Loghi/LogoS4010.png", "u15f"),
+        )
+        assertEquals(
+            "https://ferrara.portalefipav.net/mngArea/Societa/img/4010/Loghi/LogoS4010.png",
+            resolveLogoUrl("/mngArea/Societa/img/4010/Loghi/LogoS4010.png", "u13f"),
+        )
+    }
+
     fun unknownKey_fallsBackToDefaultHost() {
         assertEquals(
             "https://ferrara.portalefipav.net/mngArea/Societa/img/4010/Loghi/LogoS4010.png",

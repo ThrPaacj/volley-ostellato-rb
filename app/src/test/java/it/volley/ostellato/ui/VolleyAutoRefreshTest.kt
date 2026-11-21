@@ -36,7 +36,8 @@ import java.time.LocalDate
  *
  * Seed mirrors [VolleyRefreshTest]: PD giornata 1 (2026-10-15) + giornata 2,
  * one Serie C giornata, standings for both, old per-campionato PD stamp +
- * old global fallback stamp (17FC/Serie C fall back to global).
+ * old global stamp. Freshness is per-campionato only: leagues without their
+ * own stamp are always stale, regardless of the global stamp.
  *
  * Main is [UnconfinedTestDispatcher], so `viewModelScope` + `io` run eagerly.
  */
@@ -89,8 +90,9 @@ class VolleyAutoRefreshTest {
                 StandingEntity(campionatoId = sc.currentCampionatoId, teamId = avvSc, pos = 2, points = 0, pg = 0),
             ),
         )
-        // Old stamps: PD per-campionato + global fallback (SC/17FC use it).
-        // Both are >24h before `now`, stale in every real timezone.
+        // Old stamps: PD per-campionato + global (SC/17FC/U15F/U13F have no
+        // stamp yet -> always stale). Both are >24h before `now`, stale in
+        // every real timezone.
         dao.setMeta(MetaEntity("last_refresh:prima-divisione", "2026-10-08T09:30:00"))
         dao.setMeta(MetaEntity("last_refresh", "2026-10-07T08:00:00"))
     }
@@ -160,12 +162,15 @@ class VolleyAutoRefreshTest {
     // --- autoRefreshOnStart ---
 
     @Test
-    fun autoRefresh_staleKeys_refreshesAllThreeSilently() {
+    fun autoRefresh_staleKeys_refreshesAllFiveSilently() {
         val vm = viewModel(trackingRepo())
 
         vm.autoRefreshOnStart()
 
-        assertEquals(listOf("prima-divisione", "serie-c", "17fc"), requested)
+        assertEquals(
+            listOf("prima-divisione", "serie-c", "17fc", "u15f", "u13f"),
+            requested,
+        )
         val s = vm.state.value
         assertFalse(s.refreshing)
         assertFalse(s.loading)
@@ -182,7 +187,7 @@ class VolleyAutoRefreshTest {
     fun autoRefresh_secondCallIsThrottled() {
         val vm = viewModel(trackingRepo())
         vm.autoRefreshOnStart()
-        assertEquals(3, requested.size)
+        assertEquals(5, requested.size)
 
         requested.clear()
         vm.autoRefreshOnStart()
@@ -193,12 +198,32 @@ class VolleyAutoRefreshTest {
     }
 
     @Test
+    fun autoRefresh_freshGlobal_missingPerKeyStamps_stillRefreshes() {
+        // Regression: a fresh global stamp (written by another league's
+        // refresh) must not starve never-fetched leagues. Only PD has its
+        // own (old) stamp here; SC/17FC/U15F/U13F have none -> all five
+        // are stale and get refreshed.
+        db.volleyDao().setMeta(MetaEntity("last_refresh", "2026-10-09T09:55:00Z"))
+        val vm = viewModel(trackingRepo())
+
+        vm.autoRefreshOnStart()
+
+        assertEquals(
+            listOf("prima-divisione", "serie-c", "17fc", "u15f", "u13f"),
+            requested,
+        )
+        assertNull(vm.state.value.flash)
+    }
+
+    @Test
     fun autoRefresh_freshStamps_isNoOp() {
         val dao = db.volleyDao()
         val freshStamp = "2026-10-09T09:30:00Z"
         dao.setMeta(MetaEntity("last_refresh:prima-divisione", freshStamp))
         dao.setMeta(MetaEntity("last_refresh:serie-c", freshStamp))
         dao.setMeta(MetaEntity("last_refresh:17fc", freshStamp))
+        dao.setMeta(MetaEntity("last_refresh:u15f", freshStamp))
+        dao.setMeta(MetaEntity("last_refresh:u13f", freshStamp))
         dao.setMeta(MetaEntity("last_refresh", freshStamp))
         val vm = viewModel(trackingRepo())
 

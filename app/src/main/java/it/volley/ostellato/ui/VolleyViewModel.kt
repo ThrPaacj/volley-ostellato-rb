@@ -109,10 +109,12 @@ class VolleyViewModel(
         _state.value = _state.value.copy(refreshing = true, flash = null, flashIsError = false)
         viewModelScope.launch {
             // Authoritative stamp check (covers a just-finished auto-refresh).
+            // Per-campionato stamp only: a missing stamp means "never
+            // fetched" and must stay tappable even when the global stamp
+            // (written by another league's refresh) is fresh.
             val blocked = withContext(io) {
                 val entry = Campionati.get(key)
                 val stamp = dao.getMeta("last_refresh:${entry.key}")
-                    ?: dao.getMeta("last_refresh")
                 !isManualRefreshAllowed(stamp, now())
             }
             if (blocked) {
@@ -169,10 +171,13 @@ class VolleyViewModel(
         if (_state.value.refreshing) return
         viewModelScope.launch {
             val staleKeys = withContext(io) {
+                // Per-campionato stamps only: a missing stamp means "never
+                // fetched" and is always stale. Never fall back to the global
+                // stamp here — it reflects other leagues' refreshes and would
+                // let a fresh global starve a never-fetched league forever.
                 Campionati.list().map { it.key }.filter { key ->
                     val entry = Campionati.get(key)
                     val stamp = dao.getMeta("last_refresh:${entry.key}")
-                        ?: dao.getMeta("last_refresh")
                     isRefreshStale(stamp, now())
                 }
             }
@@ -262,13 +267,16 @@ class VolleyViewModel(
         val probs = probsFor(matches, strengths, trends)
 
         // Calendario Ostellato: all current-season Ostellato matches across
-        // the 3 leagues, ordered by kickoff date (DAO sorts nulls last).
+        // the 5 leagues, ordered by kickoff date (DAO sorts nulls last).
         val scheduleIds = Campionati.list().map { it.currentCampionatoId }
         val schedule = dao.ostellatoMatches(scheduleIds)
 
-        // Session 7: header stamp (web `last_update`, per-campionato first).
-        // Session 11 reuses the same stamp for the manual 15-min throttle.
-        val stamp = dao.getMeta("last_refresh:${entry.key}") ?: dao.getMeta("last_refresh")
+        // Session 7: header stamp (web `last_update`, per-campionato only).
+        // Never fall back to the global stamp: it would show another
+        // league's refresh time on a league with no data of its own.
+        // Session 11 reuses the same stamp for the manual 15-min throttle
+        // (missing stamp = never fetched = always allowed).
+        val stamp = dao.getMeta("last_refresh:${entry.key}")
         val lastUpdate = formatLastUpdate(stamp)
 
         return VolleyUiState(

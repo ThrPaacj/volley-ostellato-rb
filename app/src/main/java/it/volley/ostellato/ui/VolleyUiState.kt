@@ -58,7 +58,7 @@ data class VolleyUiState(
     /** False while the manual 15-min throttle blocks `Aggiorna dati`. */
     val canManualRefresh: Boolean = true,
     /**
-     * All Ostellato matches across the 3 campionati (current seasons),
+     * All Ostellato matches across the 5 campionati (current seasons),
      * ordered by kickoff date. Backs the "Calendario Ostellato" page.
      */
     val ostellatoSchedule: List<MatchWithTeams> = emptyList(),
