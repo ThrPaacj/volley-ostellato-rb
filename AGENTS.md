@@ -37,11 +37,14 @@ Sideload via APK, no Play Store.
 
 ## Tools & commands (Windows, PowerShell)
 
-JDK (verified): `C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot`
-(`winget install Microsoft.OpenJDK.17` also works). Always set before Gradle:
+JDK (verified): `%LOCALAPPDATA%\Microsoft\jdk-17.0.21.1-hotspot`
+(portable .zip install, 17.0.21.1+2 — fixes CVE-2026-114938/Java4Shell;
+the old `C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot` MSI is in
+the affected range and its winget uninstall fails without elevation).
+Always set before Gradle:
 
 ```powershell
-$env:JAVA_HOME='C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot'
+$env:JAVA_HOME="$env:LOCALAPPDATA\Microsoft\jdk-17.0.21.1-hotspot"
 $env:PATH="$env:JAVA_HOME\bin;$env:PATH"
 ./gradlew :app:testDebugUnitTest
 ./gradlew assembleDebug      # app/build/outputs/apk/debug/
