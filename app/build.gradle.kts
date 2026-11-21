@@ -108,7 +108,7 @@ dependencies {
 
     // FIPAV refresh (Session 4): OkHttp fetch + Jsoup parse, mirrors volley/app/scrape.py.
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("org.jsoup:jsoup:1.17.2")
+    implementation("org.jsoup:jsoup:1.24.1")
 
     // Session 12: team logos (40px FIPAV thumbnails, Coil disk cache for offline).
     implementation("io.coil-kt:coil-compose:2.6.0")
