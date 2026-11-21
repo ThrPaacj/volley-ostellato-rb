@@ -225,7 +225,8 @@ class VolleyViewModel(
         val giornate = storedGiornate.ifEmpty { (1..26).toList() }
         val standings = dao.standings(campionatoId)
 
-        val dayIso = today().toString()
+        val day = today()
+        val dayIso = day.toString()
         val matches: List<MatchWithTeams>
         val effective: Int?
         val hasToday: Boolean
@@ -299,6 +300,7 @@ class VolleyViewModel(
             flashIsError = false,
             canManualRefresh = isManualRefreshAllowed(stamp, nowInstant),
             ostellatoSchedule = schedule,
+            today = day,
         )
     }
 }

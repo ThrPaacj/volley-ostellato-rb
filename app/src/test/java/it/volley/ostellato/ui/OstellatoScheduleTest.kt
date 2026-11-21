@@ -3,6 +3,7 @@ package it.volley.ostellato.ui
 import androidx.test.core.app.ApplicationProvider
 import it.volley.ostellato.data.CampionatoEntity
 import it.volley.ostellato.data.MatchEntity
+import it.volley.ostellato.data.MatchWithTeams
 import it.volley.ostellato.data.SeasonEntity
 import it.volley.ostellato.data.TeamEntity
 import it.volley.ostellato.data.VolleyDatabase
@@ -150,6 +151,53 @@ class OstellatoScheduleTest {
             ),
             schedule.map { it.match.kickoffAt },
         )
+    }
+
+    @Test
+    fun viewModel_exposesInjectedToday() {
+        val vm = VolleyViewModel(
+            db.volleyDao(),
+            today = { LocalDate.parse("2026-10-20") },
+            io = testDispatcher,
+        )
+        assertEquals(LocalDate.parse("2026-10-20"), vm.state.value.today)
+    }
+
+    @Test
+    fun firstUpcomingIndex_pointsAtTodayOrLater() {
+        val rows = scheduleRows(
+            listOf(
+                "2026-10-15T21:15:00",
+                "2026-10-19T15:30:00",
+                "2026-10-20T19:30:00",
+                "2026-10-25T18:00:00",
+                null,
+            ),
+        )
+        assertEquals(2, firstUpcomingIndex(rows, LocalDate.parse("2026-10-20")))
+        assertEquals(3, firstUpcomingIndex(rows, LocalDate.parse("2026-10-21")))
+    }
+
+    @Test
+    fun firstUpcomingIndex_allPastOrDateless_returnsMinusOne() {
+        val rows = scheduleRows(listOf("2026-10-15T21:15:00", null))
+        assertEquals(-1, firstUpcomingIndex(rows, LocalDate.parse("2026-10-20")))
+        assertEquals(-1, firstUpcomingIndex(emptyList(), LocalDate.parse("2026-10-20")))
+    }
+
+    private fun scheduleRows(kickoffs: List<String?>): List<MatchWithTeams> {
+        val home = TeamEntity(societaId = 4010, campionato = "prima-divisione", nameDisplay = "OSTELLATO", isOstellato = true)
+        val away = TeamEntity(societaId = 5011, campionato = "prima-divisione", nameDisplay = "AVVERSARIA")
+        return kickoffs.mapIndexed { i, kickoff ->
+            MatchWithTeams(
+                match = MatchEntity(
+                    campionatoId = pd.currentCampionatoId, giornata = 1, gara = i + 1,
+                    kickoffAt = kickoff, homeTeamId = 1, awayTeamId = 2,
+                ),
+                home = home,
+                away = away,
+            )
+        }
     }
 
     @Test

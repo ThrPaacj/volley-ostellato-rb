@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -33,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +57,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import java.time.LocalDate
 import it.volley.ostellato.data.MatchEntity
 import it.volley.ostellato.data.MatchWithTeams
 import it.volley.ostellato.data.StandingEntity
@@ -123,11 +128,14 @@ fun VolleyScreen(
 ) {
     var showSchedule by remember { mutableStateOf(false) }
     Scaffold(modifier = modifier) { innerPadding ->
+        // The Calendario tab owns its scroll (LazyColumn auto-scrolls to
+        // the first upcoming match), so the outer Column scrolls only for
+        // the Campionati tab.
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
+                .then(if (showSchedule) Modifier else Modifier.verticalScroll(rememberScrollState()))
                 .padding(16.dp),
         ) {
             Box(
@@ -161,12 +169,16 @@ fun VolleyScreen(
                 Tab(
                     selected = showSchedule,
                     onClick = { showSchedule = true },
-                    text = { Text("Ostellato") },
+                    text = { Text("Calendario") },
                 )
             }
             Spacer(Modifier.height(8.dp))
             if (showSchedule) {
-                OstellatoSchedule(state.ostellatoSchedule)
+                OstellatoSchedule(
+                    schedule = state.ostellatoSchedule,
+                    today = state.today,
+                    modifier = Modifier.weight(1f),
+                )
                 return@Column
             }
             Text(state.title, style = MaterialTheme.typography.titleMedium)
@@ -268,27 +280,41 @@ private fun Flash(text: String, isError: Boolean) {
 }
 
 /**
- * "Ostellato" page: simple scheduler with all Ostellato matches across the
- * 5 leagues (current seasons), ordered by kickoff date (DAO order, nulls
- * last). Each row shows date, campionato, teams, result and palestra.
+ * "Calendario" tab: all Ostellato matches across the 5 leagues (current
+ * seasons), ordered by kickoff date (DAO order, nulls last). Each row shows
+ * date, campionato, teams, result and palestra. On open (and when the data
+ * arrives) the list jumps to the first row with kickoff date >= [today].
  */
 @Composable
-private fun OstellatoSchedule(schedule: List<MatchWithTeams>) {
-    Text("Calendario Ostellato", style = MaterialTheme.typography.titleMedium)
-    Spacer(Modifier.height(4.dp))
-    Text(
-        if (schedule.isEmpty()) {
-            "Nessuna gara dell'Ostellato in programma."
-        } else {
-            "${schedule.size} gare — Prima Divisione, Serie C, 17FC, U15F, U13F"
-        },
-        style = MaterialTheme.typography.bodyMedium,
-    )
-    Spacer(Modifier.height(8.dp))
-    if (schedule.isEmpty()) {
-        Text("Nessuna gara da mostrare.", style = MaterialTheme.typography.bodyMedium)
-    } else {
-        schedule.forEach { row -> OstellatoScheduleCard(row) }
+private fun OstellatoSchedule(
+    schedule: List<MatchWithTeams>,
+    today: LocalDate,
+    modifier: Modifier = Modifier,
+) {
+    val targetIndex = remember(schedule, today) { firstUpcomingIndex(schedule, today) }
+    val listState = rememberLazyListState()
+    LaunchedEffect(schedule, today) {
+        // +1: the header occupies item 0.
+        if (targetIndex >= 0) listState.scrollToItem(targetIndex + 1)
+    }
+    LazyColumn(state = listState, modifier = modifier.fillMaxSize()) {
+        item {
+            Text("Calendario Ostellato", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                if (schedule.isEmpty()) {
+                    "Nessuna gara dell'Ostellato in programma."
+                } else {
+                    "${schedule.size} gare — Prima Divisione, Serie C, 17FC, U15F, U13F"
+                },
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(Modifier.height(8.dp))
+            if (schedule.isEmpty()) {
+                Text("Nessuna gara da mostrare.", style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        items(schedule, key = { it.match.id }) { row -> OstellatoScheduleCard(row) }
     }
 }
 

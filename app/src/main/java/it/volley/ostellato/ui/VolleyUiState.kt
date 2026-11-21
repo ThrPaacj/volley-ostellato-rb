@@ -59,9 +59,14 @@ data class VolleyUiState(
     val canManualRefresh: Boolean = true,
     /**
      * All Ostellato matches across the 5 campionati (current seasons),
-     * ordered by kickoff date. Backs the "Calendario Ostellato" page.
+     * ordered by kickoff date. Backs the "Calendario" tab.
      */
     val ostellatoSchedule: List<MatchWithTeams> = emptyList(),
+    /**
+     * The day the state was loaded (ViewModel `today`, injected clock in
+     * tests). The Calendario tab scrolls to the first row on/after it.
+     */
+    val today: java.time.LocalDate = java.time.LocalDate.now(),
 )
 
 /**
@@ -186,6 +191,21 @@ fun formatResult(result: String?): String = result ?: "-"
  */
 fun scheduleCampionatoLabel(row: MatchWithTeams): String =
     Campionati.get(row.home.campionato).label
+
+/**
+ * Index of the first schedule row whose kickoff date is [today] or later
+ * (schedule is date-ordered, nulls/unparseable last). -1 when every row is
+ * in the past or dateless. Backs the Calendario auto-scroll.
+ */
+fun firstUpcomingIndex(
+    schedule: List<MatchWithTeams>,
+    today: java.time.LocalDate,
+): Int = schedule.indexOfFirst { row ->
+    val date = runCatching {
+        java.time.LocalDate.parse(row.match.kickoffAt?.trim()?.take(10))
+    }.getOrNull()
+    date != null && !date.isBefore(today)
+}
 
 /** Hours after which `autoRefreshOnStart` treats a campionato as stale. */
 const val AUTO_REFRESH_THRESHOLD_HOURS = 6L
