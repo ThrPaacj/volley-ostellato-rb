@@ -168,6 +168,46 @@ class VolleyViewModelTest {
     }
 
     @Test
+    fun selectTeam_showsCurrentSeasonMatchesOfThatTeam() {
+        val vm = viewModel("2026-10-04")
+
+        vm.selectTeam(worbas)
+        val s = vm.state.value
+        assertEquals(worbas, s.selectedTeam!!.id)
+        assertEquals("ARREDO UNO WORBAS", s.selectedTeam!!.nameDisplay)
+        // Both giornata-1 and giornata-2 matches involving WORBAS.
+        assertEquals(2, s.teamMatches.size)
+        assertEquals(listOf(1, 2), s.teamMatches.map { it.match.giornata })
+        assertTrue(s.teamMatches.all { it.home.id == worbas || it.away.id == worbas })
+    }
+
+    @Test
+    fun selectTeam_unknownIdIgnoredAndClearCloses() {
+        val vm = viewModel("2026-10-04")
+
+        vm.selectTeam(999999L)
+        assertNull(vm.state.value.selectedTeam)
+        assertTrue(vm.state.value.teamMatches.isEmpty())
+
+        vm.selectTeam(ostPd)
+        assertEquals(ostPd, vm.state.value.selectedTeam!!.id)
+        vm.clearSelectedTeam()
+        assertNull(vm.state.value.selectedTeam)
+        assertTrue(vm.state.value.teamMatches.isEmpty())
+    }
+
+    @Test
+    fun selectTeam_clearedOnCampionatoSwitch() {
+        val vm = viewModel("2026-10-04")
+
+        vm.selectTeam(ostPd)
+        assertEquals(ostPd, vm.state.value.selectedTeam!!.id)
+        vm.selectCampionato("serie-c")
+        assertNull(vm.state.value.selectedTeam)
+        assertTrue(vm.state.value.teamMatches.isEmpty())
+    }
+
+    @Test
     fun unknownCampionato_fallsBackToDefault() {
         val vm = viewModel("2026-10-04")
 

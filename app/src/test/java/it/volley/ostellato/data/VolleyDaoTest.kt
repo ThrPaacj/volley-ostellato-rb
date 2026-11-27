@@ -171,6 +171,31 @@ class VolleyDaoTest {
     }
 
     @Test
+    fun teamById_resolvesRow() {
+        assertEquals("MAZZANTI VOLLEY OSTELLATO", dao.teamById(ostPd)!!.nameDisplay)
+        assertNull(dao.teamById(999999L))
+    }
+
+    @Test
+    fun teamMatches_onlyThatTeamCurrentSeasonOrdered() {
+        // Ostellato PD: 2 current-season matches (giornata 1 x2), the past-season
+        // match (campionato 85911) is excluded.
+        val ost = dao.teamMatches(93377, ostPd)
+        assertEquals(2, ost.size)
+        assertEquals(listOf(1, 1), ost.map { it.match.giornata })
+        assertEquals(listOf(1, 2), ost.map { it.match.gara })
+        assertTrue(ost.all { it.home.id == ostPd || it.away.id == ostPd })
+        // Mosca only plays giornata 1 (home) + giornata 2 (away).
+        val moscaRows = dao.teamMatches(93377, mosca)
+        assertEquals(2, moscaRows.size)
+        assertEquals(listOf(1, 2), moscaRows.map { it.match.giornata })
+        // Cross-league isolation: PD team id finds nothing in the past-season id.
+        assertTrue(dao.teamMatches(85911, mosca).isEmpty())
+        // Unknown team id finds nothing.
+        assertTrue(dao.teamMatches(93377, 999999L).isEmpty())
+    }
+
+    @Test
     fun meta_roundtrip() {
         assertEquals("2026-10-04T19:49:36+00:00", dao.getMeta("last_refresh:prima-divisione"))
         assertNull(dao.getMeta("missing"))

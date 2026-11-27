@@ -82,6 +82,30 @@ class VolleyViewModel(
     }
 
     /**
+     * Show all current-season matches of [teamId] in the visible campionato
+     * (tap on a team name). Unknown ids and teams from another campionato
+     * are ignored; the view is closed via [clearSelectedTeam] and cleared
+     * on the next campionato/giornata navigation (fresh [load] state).
+     */
+    fun selectTeam(teamId: Long) {
+        val key = currentKey
+        viewModelScope.launch {
+            val entry = Campionati.get(key)
+            val team = withContext(io) { dao.teamById(teamId) } ?: return@launch
+            if (team.campionato != entry.key) return@launch
+            val rows = withContext(io) { dao.teamMatches(entry.currentCampionatoId, teamId) }
+            if (key == currentKey) {
+                _state.value = _state.value.copy(selectedTeam = team, teamMatches = rows)
+            }
+        }
+    }
+
+    /** Close the team detail view opened by [selectTeam]. */
+    fun clearSelectedTeam() {
+        _state.value = _state.value.copy(selectedTeam = null, teamMatches = emptyList())
+    }
+
+    /**
      * Re-scrape the visible campionato's current season (web
      * `POST /aggiorna`). No-op when no [RefreshRepository] was injected
      * (pure-offline previews/tests). Success reloads the view and shows

@@ -2,6 +2,7 @@ package it.volley.ostellato.ui
 
 import it.volley.ostellato.data.MatchWithTeams
 import it.volley.ostellato.data.StandingWithTeam
+import it.volley.ostellato.data.TeamEntity
 import it.volley.ostellato.model.Campionati
 
 /** One selectable campionato in the dropdown (key + label, display order). */
@@ -67,6 +68,13 @@ data class VolleyUiState(
      * tests). The Calendario tab scrolls to the first row on/after it.
      */
     val today: java.time.LocalDate = java.time.LocalDate.now(),
+    /**
+     * Team picked by tapping its name (matches/standings tabs) plus all of
+     * its current-season matches in the visible campionato. Null when no
+     * team detail is open; cleared on campionato/giornata navigation.
+     */
+    val selectedTeam: TeamEntity? = null,
+    val teamMatches: List<MatchWithTeams> = emptyList(),
 )
 
 /**

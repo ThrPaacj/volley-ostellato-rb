@@ -1,6 +1,7 @@
 package it.volley.ostellato.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,6 +19,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Button
@@ -114,6 +116,8 @@ fun VolleyApp(
         onCampionato = viewModel::selectCampionato,
         onGiornata = viewModel::selectGiornata,
         onRefresh = viewModel::refreshData,
+        onTeamClick = viewModel::selectTeam,
+        onDismissTeam = viewModel::clearSelectedTeam,
         modifier = modifier,
     )
 }
@@ -124,6 +128,8 @@ fun VolleyScreen(
     onCampionato: (String) -> Unit,
     onGiornata: (Int?) -> Unit,
     onRefresh: () -> Unit,
+    onTeamClick: (Long) -> Unit = {},
+    onDismissTeam: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var showSchedule by remember { mutableStateOf(false) }
@@ -222,7 +228,7 @@ fun VolleyScreen(
             if (state.matches.isEmpty()) {
                 Text("Nessuna gara da mostrare.", style = MaterialTheme.typography.bodyMedium)
             } else {
-                state.matches.forEach { row -> MatchCard(row, state.probs, state.forma) }
+                state.matches.forEach { row -> MatchCard(row, state.probs, state.forma, onTeamClick) }
             }
 
             Spacer(Modifier.height(16.dp))
@@ -234,7 +240,17 @@ fun VolleyScreen(
             if (state.standings.isEmpty()) {
                 Text("Classifica non ancora disponibile.", style = MaterialTheme.typography.bodyMedium)
             } else {
-                StandingsTable(state.standings)
+                StandingsTable(state.standings, onTeamClick)
+            }
+            state.selectedTeam?.let { team ->
+                TeamMatchesDialog(
+                    teamName = team.nameDisplay,
+                    campionatoLabel = state.campionati.firstOrNull { it.key == state.campionatoKey }?.label
+                        ?: state.title,
+                    matches = state.teamMatches,
+                    selectedTeamId = team.id,
+                    onDismiss = onDismissTeam,
+                )
             }
         }
     }
@@ -479,6 +495,7 @@ private fun MatchCard(
     row: MatchWithTeams,
     probs: Map<Long, Pair<Int, Int>>,
     forma: Map<Long, FormaDisplay>,
+    onTeamClick: (Long) -> Unit = {},
 ) {
     val context = LocalContext.current
     val ostellato = row.home.isOstellato || row.away.isOstellato
@@ -511,20 +528,24 @@ private fun MatchCard(
             }
             Spacer(Modifier.height(4.dp))
             TeamLine(
+                teamId = row.home.id,
                 name = row.home.nameDisplay,
                 logoUrl = row.home.logoUrl,
                 campionatoKey = row.home.campionato,
                 probPct = homePct,
                 forma = forma[row.home.id],
                 isOstellato = row.home.isOstellato,
+                onTeamClick = onTeamClick,
             )
             TeamLine(
+                teamId = row.away.id,
                 name = row.away.nameDisplay,
                 logoUrl = row.away.logoUrl,
                 campionatoKey = row.away.campionato,
                 probPct = awayPct,
                 forma = forma[row.away.id],
                 isOstellato = row.away.isOstellato,
+                onTeamClick = onTeamClick,
             )
             row.match.setsDetail?.let { detail ->
                 Spacer(Modifier.height(4.dp))
@@ -553,12 +574,14 @@ private fun MatchCard(
 
 @Composable
 private fun TeamLine(
+    teamId: Long,
     name: String,
     logoUrl: String?,
     campionatoKey: String?,
     probPct: Int?,
     forma: FormaDisplay?,
     isOstellato: Boolean,
+    onTeamClick: (Long) -> Unit = {},
 ) {
     Column(Modifier.fillMaxWidth()) {
         Row(
@@ -580,7 +603,9 @@ private fun TeamLine(
                 } else {
                     MaterialTheme.colorScheme.onSurface
                 },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable { onTeamClick(teamId) },
             )
             Spacer(Modifier.width(8.dp))
             Text(
@@ -626,7 +651,10 @@ private val TeamWidth = 190.dp
 private val NumWidth = 52.dp
 
 @Composable
-private fun StandingsTable(rows: List<StandingWithTeam>) {
+private fun StandingsTable(
+    rows: List<StandingWithTeam>,
+    onTeamClick: (Long) -> Unit = {},
+) {
     Row(Modifier.horizontalScroll(rememberScrollState())) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -654,7 +682,7 @@ private fun StandingsTable(rows: List<StandingWithTeam>) {
                     ),
                 ) {
                     BodyCell(row.standing.pos?.toString() ?: "-", PosWidth, highlight)
-                    StandingTeamCell(row.team, highlight)
+                    StandingTeamCell(row.team, highlight, onTeamClick)
                     BodyCell(row.standing.points?.toString() ?: "-", NumWidth, highlight)
                     BodyCell(row.standing.pg?.toString() ?: "-", NumWidth, highlight)
                     BodyCell(row.standing.pv?.toString() ?: "-", NumWidth, highlight)
@@ -669,6 +697,84 @@ private fun StandingsTable(rows: List<StandingWithTeam>) {
                 }
             }
         }
+    }
+}
+
+/**
+ * Tap-on-team detail: every current-season match of [teamName] in this
+ * campionato, ordered by giornata. Played matches show the result,
+ * upcoming ones show `-`.
+ */
+@Composable
+private fun TeamMatchesDialog(
+    teamName: String,
+    campionatoLabel: String,
+    matches: List<MatchWithTeams>,
+    selectedTeamId: Long,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Chiudi")
+            }
+        },
+        title = { Text(teamName) },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+            ) {
+                Text(
+                    text = if (matches.isEmpty()) {
+                        campionatoLabel
+                    } else {
+                        "$campionatoLabel · ${matches.size} gare"
+                    },
+                    style = MaterialTheme.typography.labelMedium,
+                )
+                Spacer(Modifier.height(8.dp))
+                if (matches.isEmpty()) {
+                    Text(
+                        "Nessuna gara da mostrare.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                } else {
+                    matches.forEach { row ->
+                        TeamMatchRow(
+                            row = row,
+                            highlightHome = row.home.id == selectedTeamId,
+                            highlightAway = row.away.id == selectedTeamId,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                    }
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun TeamMatchRow(
+    row: MatchWithTeams,
+    highlightHome: Boolean,
+    highlightAway: Boolean,
+) {
+    Column(Modifier.fillMaxWidth()) {
+        Text(
+            "${formatKickoff(row.match.kickoffAt)} · ${row.match.giornata}ª giornata · ${formatResult(row.match.result)}",
+            style = MaterialTheme.typography.labelMedium,
+        )
+        Text(
+            text = row.home.nameDisplay,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = if (highlightHome) FontWeight.Bold else FontWeight.Normal,
+        )
+        Text(
+            text = row.away.nameDisplay,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = if (highlightAway) FontWeight.Bold else FontWeight.Normal,
+        )
     }
 }
 
@@ -701,7 +807,11 @@ private fun BodyCell(
 }
 
 @Composable
-private fun StandingTeamCell(team: TeamEntity, highlight: Boolean) {
+private fun StandingTeamCell(
+    team: TeamEntity,
+    highlight: Boolean,
+    onTeamClick: (Long) -> Unit = {},
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.width(TeamWidth).padding(vertical = 4.dp),
@@ -719,7 +829,9 @@ private fun StandingTeamCell(team: TeamEntity, highlight: Boolean) {
             fontWeight = if (highlight) FontWeight.Bold else FontWeight.Normal,
             textAlign = TextAlign.Start,
             maxLines = 1,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .clickable { onTeamClick(team.id) },
         )
     }
 }

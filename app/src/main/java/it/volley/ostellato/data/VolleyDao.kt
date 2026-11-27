@@ -164,6 +164,16 @@ interface VolleyDao {
     @Query("SELECT * FROM teams WHERE is_ostellato = 1 ORDER BY campionato")
     fun ostellatoTeams(): List<TeamEntity>
 
+    @Query("SELECT * FROM teams WHERE id = :teamId LIMIT 1")
+    fun teamById(teamId: Long): TeamEntity?
+
+    /**
+     * All matches of one team in one campionato (current season), ordered
+     * by giornata/gara. Backs the tap-on-team-name detail view.
+     */
+    @Query("$MATCH_WITH_TEAMS WHERE m.campionato_id = :campionatoId AND (m.home_team_id = :teamId OR m.away_team_id = :teamId) ORDER BY m.giornata, m.gara")
+    fun teamMatches(campionatoId: Int, teamId: Long): List<MatchWithTeams>
+
     @Query("SELECT * FROM teams WHERE societa_id = :societaId AND campionato = :campionatoKey LIMIT 1")
     fun teamBySocieta(societaId: Int, campionatoKey: String): TeamEntity?
 
