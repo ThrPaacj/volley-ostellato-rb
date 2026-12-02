@@ -2,7 +2,9 @@ package it.volley.ostellato.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -15,31 +17,38 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import it.volley.ostellato.R
+import it.volley.ostellato.ui.theme.VoGold
 
 /**
- * Club crest in the header banner: the real ASD Volley Ostellato 2008
- * logo (`res/drawable/logo_ostellato.jpg`), circled so it sits cleanly on
- * the blue banner next to the "Volley Ostellato" script. Offline-safe
- * (bundled resource, no network).
+ * Club crest in the header banner and about dialog: the official
+ * ASD Volley Ostellato 2008 crest (`res/drawable-nodpi/logo_ostellato.webp`,
+ * high-res transparent asset from volleyostellato.com), framed cleanly with
+ * an optional Gialloblù gold ring. Offline-safe (bundled resource).
  */
 @Composable
 fun OstellatoLogo(
     modifier: Modifier = Modifier,
-    size: Dp = 44.dp,
+    size: Dp = 48.dp,
+    showGoldRing: Boolean = true,
 ) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(size)
             .clip(CircleShape)
-            .background(Color.White),
+            .background(Color.White)
+            .then(
+                if (showGoldRing) Modifier.border(1.5.dp, VoGold, CircleShape)
+                else Modifier,
+            )
+            .padding(2.dp),
     ) {
         Image(
             painter = painterResource(R.drawable.logo_ostellato),
             contentDescription = "Logo ASD Volley Ostellato 2008",
-            contentScale = ContentScale.Crop,
+            contentScale = ContentScale.Fit,
             modifier = Modifier
-                .size(size)
+                .size(size - 4.dp)
                 .clip(CircleShape),
         )
     }
