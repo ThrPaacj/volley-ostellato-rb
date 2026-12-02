@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Launcher background: pure white to blend with logo_ostellato.jpg. -->
-    <color name="ic_launcher_background">#FFFFFF</color>
+    <!-- Deep Gialloblù navy window background (splash/edge-to-edge) and adaptive icon background. -->
+    <color name="vo_navy_deep">#061527</color>
+    <color name="ic_launcher_background">#0A2540</color>
 </resources>

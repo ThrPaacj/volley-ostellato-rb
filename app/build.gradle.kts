@@ -7,23 +7,26 @@ plugins {
 
 import java.util.Properties
 
-// Optional release signing (Session 7): keep the keystore + passwords out of
-// git (`*.jks`/`*.keystore`/`local.properties` are gitignored). Create once
-// with keytool (see README), then add to local.properties:
-//   volley.keystore.path=C\:\\Users\\you\\volley-release.jks
+// Release / Play App Signing upload keystore configuration: keep keystore +
+// passwords out of git (`*.jks`/`*.keystore`/`local.properties` are gitignored).
+// Add to local.properties or pass via VOLLEY_KEYSTORE_* env vars:
+//   volley.keystore.path=/path/to/volley-upload.jks
 //   volley.keystore.password=...
 //   volley.key.alias=volley
 //   volley.key.password=...
-// (env VOLLEY_KEYSTORE_PATH/PASSWORD, VOLLEY_KEY_ALIAS/PASSWORD work too).
-// Without it, assembleRelease stays unsigned.
+// Without it, assembleRelease / bundleRelease stay unsigned.
 val volleyLocalProps = Properties()
 run {
     val propsFile = rootProject.file("local.properties")
     if (propsFile.exists()) propsFile.inputStream().use { stream -> volleyLocalProps.load(stream) }
 }
 fun volleySecret(prop: String, env: String): String? =
-    volleyLocalProps.getProperty(prop)?.takeIf { value: String -> value.isNotBlank() }
-        ?: System.getenv(env)?.takeIf { value: String -> value.isNotBlank() }
+    project.findProperty(prop)?.toString()?.takeIf { it.isNotBlank() }
+        ?: volleyLocalProps.getProperty(prop)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(env)?.takeIf { it.isNotBlank() }
+
+val appVersionCode = volleySecret("volley.versionCode", "VOLLEY_VERSION_CODE")?.toIntOrNull() ?: 1
+val appVersionName = volleySecret("volley.versionName", "VOLLEY_VERSION_NAME") ?: "1.0.0"
 
 android {
     namespace = "it.volley.ostellato"
@@ -45,8 +48,8 @@ android {
         applicationId = "it.volley.ostellato"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -58,22 +61,46 @@ android {
     }
 
     ksp {
-        // Export the Room schema JSON (committed) so Sessions 4+ can diff
-        // schema changes; also silences Room's missing-schemaLocation warning.
+        // Export the Room schema JSON (committed) so schema changes stay diffable.
         arg("room.schemaLocation", "$projectDir/schemas")
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // Google Play Store production optimizations (R8 shrink + resource shrinking).
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Signed when volleyRelease is configured above, else unsigned.
+            ndk {
+                debugSymbolLevel = "SYMBOL_TABLE"
+            }
+            // Signed with upload key when volleyRelease is configured above, else unsigned.
             signingConfigs.findByName("volleyRelease")?.let { signingConfig = it }
         }
     }
+
+    // Android App Bundle (.aab) split configuration for Google Play distribution.
+    bundle {
+        language {
+            enableSplit = false
+        }
+        density {
+            enableSplit = true
+        }
+        abi {
+            enableSplit = true
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -83,6 +110,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -106,11 +134,11 @@ dependencies {
     implementation("androidx.room:room-ktx:2.6.1")
     ksp("androidx.room:room-compiler:2.6.1")
 
-    // FIPAV refresh (Session 4): OkHttp fetch + Jsoup parse, mirrors volley/app/scrape.py.
+    // FIPAV refresh: OkHttp fetch + Jsoup parse, mirrors volley/app/scrape.py.
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.jsoup:jsoup:1.24.1")
 
-    // Session 12: team logos (40px FIPAV thumbnails, Coil disk cache for offline).
+    // Team logos (FIPAV thumbnails, Coil disk cache for offline).
     implementation("io.coil-kt:coil-compose:2.6.0")
 
     testImplementation("junit:junit:4.13.2")

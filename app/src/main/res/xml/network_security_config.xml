@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Enforce HTTPS for all FIPAV and club network traffic (Play Store best practice). -->
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>
