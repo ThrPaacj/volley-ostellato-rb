@@ -1,15 +1,18 @@
 # AGENTS.md — volley-mobile
 
-Native Android port of `volley` (FastAPI local site: matches, standings, win
-probabilities for Prima Divisione / Serie C / 17FC, Ostellato highlighted).
-Sideload via APK, no Play Store.
+Native Android port of `volley` (matches, standings, win probabilities for
+Prima Divisione / Serie C / 17FC / U15F / U13F, Ostellato highlighted),
+styled after `https://volleyostellato.com` (Gialloblù palette + Poppins)
+and configured for **Google Play Store** distribution via Android App Bundle
+(`.aab`, R8 minification, Play App Signing upload key).
 
 ## Stack
 
-- Kotlin + Jetpack Compose (Material3) + Room + OkHttp/Jsoup.
+- Kotlin + Jetpack Compose (Material3) + Room + OkHttp/Jsoup + Coil.
 - `minSdk=29` (Android 10), `targetSdk=35`, `compileSdk=35`, JDK 17, AGP 8.5.2,
   Kotlin 2.0.20, KSP (Room compiler).
-- Modules mirror `volley`: `model` (pure) / `data` (Room + scraper) / `ui` (Compose).
+- Modules mirror `volley`: `model` (pure) / `data` (Room + scraper) / `ui`
+  (Compose + `ui/theme/` Gialloblù design system).
 - UI language Italian, code/tests/comments in English.
 
 ## Layout
@@ -47,7 +50,9 @@ Always set before Gradle:
 $env:JAVA_HOME="$env:LOCALAPPDATA\Microsoft\jdk-17.0.21.1-hotspot"
 $env:PATH="$env:JAVA_HOME\bin;$env:PATH"
 ./gradlew :app:testDebugUnitTest
+./gradlew :app:lintDebug
 ./gradlew assembleDebug      # app/build/outputs/apk/debug/
+./gradlew bundleRelease      # app/build/outputs/bundle/release/ (Google Play AAB)
 ./gradlew assembleRelease    # app/build/outputs/apk/release/
 ```
 
@@ -107,9 +112,9 @@ Emulator/phone: API 29 AVD (min-compat proof) + API 35 AVD; physical phone via
 - No live FIPAV from unit tests. No location permission (Maps via
   `ACTION_VIEW` `geo:` + https fallback, try/catch + toast).
 - Out of scope: formula retune, playoffs/playouts, WorkManager/background
-  scheduler (foreground `ON_START` only), calendar export, Play Store.
-- Secrets: never commit `*.jks`, `*.keystore`, `local.properties`, `*.apk`
-  (all gitignored). Keystore lives at `%USERPROFILE%\volley-release.jks`.
+  scheduler (foreground `ON_START` only), calendar export.
+- Secrets: never commit `*.jks`, `*.keystore`, `local.properties`, `*.apk`,
+  `*.aab` (all gitignored). Upload keystore stays outside git.
 - Commits: one PLAN session per commit (`session-N: ...`), `./gradlew test`
   green + boot API-29 AVD before committing; assert rendered values, not
   just exit codes.
