@@ -48,8 +48,9 @@ Dati ufficiali dai portali pubblici FIPAV Ferrara e FIPAV Emilia-Romagna. Nessun
 |---|---|---|
 | Icona dell'app (Hi-Res) | `playstore/ic_launcher-playstore.png` | `512 × 512 px` PNG (32-bit, opaco) |
 | Immagine in primo piano (Feature Graphic) | `playstore/feature_graphic.png` | `1024 × 500 px` PNG |
-
-> **Screenshot telefono (minimo 2):** catturare almeno 2–4 schermate reali (tab *Campionati*, *Classifica*, tab *Calendario*, dettaglio squadra) da emulatore Pixel API 35 o dispositivo fisico (`1080 × 1920` o `1080 × 2400`) e caricarle nella scheda dello store.
+| Screenshot telefono 1 (Campionati — Serie C) | `docs/screenshots/01_campionati.png` | `1080 × 2340 px` PNG |
+| Screenshot telefono 2 (Classifica) | `docs/screenshots/02_classifica.png` | `1080 × 2340 px` PNG |
+| Screenshot telefono 3 (Calendario Ostellato) | `docs/screenshots/03_calendario.png` | `1080 × 2340 px` PNG |
 
 ## Note di rilascio (v1.0.0)
 

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="playstore/feature_graphic.png" alt="Volley Ostellato — Calendario, Risultati e Classifiche" width="100%" />
+</p>
+
 # Volley Ostellato — Android App
 
 Applicazione Android nativa ufficiale nello stile Gialloblù di [**volleyostellato.com**](https://volleyostellato.com), progettata per la pubblicazione su **Google Play Store** (Android App Bundle `.aab`).
@@ -8,6 +12,12 @@ Mostra calendario, risultati, classifiche, forma (ultime 5 gare) e probabilità 
 - 17FC Femminile
 - U15F Femminile Gir. C
 - U13F Femminile Gir. C
+
+## Anteprima dell'app
+
+| Campionati (Serie C) | Classifica | Calendario Ostellato |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/01_campionati.png" alt="Schermata Campionati Serie C" width="260" /> | <img src="docs/screenshots/02_classifica.png" alt="Schermata Classifica Serie C" width="260" /> | <img src="docs/screenshots/03_calendario.png" alt="Schermata Calendario Ostellato" width="260" /> |
 
 ## Caratteristiche principali
 
@@ -41,7 +51,7 @@ Tutta la documentazione e le risorse grafiche richieste da Google Play Console s
 - Guida passo-passo (Upload Keystore, `bundleRelease`, Play App Signing, GitHub Actions): [`playstore/PLAY_STORE_GUIDE.md`](playstore/PLAY_STORE_GUIDE.md)
 - Testi scheda store, Data Safety e note di rilascio: [`playstore/STORE_LISTING_IT.md`](playstore/STORE_LISTING_IT.md)
 - Informativa sulla privacy: [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md)
-- Risorse grafiche: [`playstore/ic_launcher-playstore.png`](playstore/ic_launcher-playstore.png) (`512×512`) e [`playstore/feature_graphic.png`](playstore/feature_graphic.png) (`1024×500`)
+- Risorse grafiche: [`playstore/ic_launcher-playstore.png`](playstore/ic_launcher-playstore.png) (`512×512`), [`playstore/feature_graphic.png`](playstore/feature_graphic.png) (`1024×500`) e screenshot smartphone (`1080×2340`) in [`docs/screenshots/`](docs/screenshots/)
 
 ## Aggiorna dati (refresh FIPAV)
 
