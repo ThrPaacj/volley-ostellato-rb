@@ -43,8 +43,8 @@ class VolleyViewModelTest {
     private val pd = Campionati.PRIMA_DIVISIONE
     private val sc = Campionati.SERIE_C
 
-    private var ostPd = 0L
-    private var worbas = 0L
+    private var ostSc = 0L
+    private var avvSc = 0L
 
     @Before
     fun setUp() {
@@ -64,16 +64,16 @@ class VolleyViewModelTest {
                 TeamEntity(societaId = 4020, campionato = "serie-c", nameDisplay = "AVVERSARIE SC"),
             ),
         )
-        ostPd = dao.teamBySocieta(4010, "prima-divisione")!!.id
-        worbas = dao.teamBySocieta(4016, "prima-divisione")!!.id
-        val ostSc = dao.teamBySocieta(4010, "serie-c")!!.id
-        val avvSc = dao.teamBySocieta(4020, "serie-c")!!.id
+        val ostPd = dao.teamBySocieta(4010, "prima-divisione")!!.id
+        val worbas = dao.teamBySocieta(4016, "prima-divisione")!!.id
+        ostSc = dao.teamBySocieta(4010, "serie-c")!!.id
+        avvSc = dao.teamBySocieta(4020, "serie-c")!!.id
 
         dao.insertMatches(
             listOf(
-                MatchEntity(campionatoId = pd.currentCampionatoId, giornata = 1, gara = 1, kickoffAt = "2026-10-15T21:15:00", homeTeamId = worbas, awayTeamId = ostPd),
-                MatchEntity(campionatoId = pd.currentCampionatoId, giornata = 2, gara = 1, kickoffAt = "2026-10-23T21:00:00", homeTeamId = ostPd, awayTeamId = worbas),
-                MatchEntity(campionatoId = sc.currentCampionatoId, giornata = 1, gara = 1, kickoffAt = "2026-10-18T18:00:00", homeTeamId = ostSc, awayTeamId = avvSc),
+                MatchEntity(campionatoId = sc.currentCampionatoId, giornata = 1, gara = 1, kickoffAt = "2026-10-15T21:15:00", homeTeamId = avvSc, awayTeamId = ostSc),
+                MatchEntity(campionatoId = sc.currentCampionatoId, giornata = 2, gara = 1, kickoffAt = "2026-10-23T21:00:00", homeTeamId = ostSc, awayTeamId = avvSc),
+                MatchEntity(campionatoId = pd.currentCampionatoId, giornata = 1, gara = 1, kickoffAt = "2026-10-18T18:00:00", homeTeamId = ostPd, awayTeamId = worbas),
             ),
         )
         dao.insertStandings(
@@ -104,16 +104,16 @@ class VolleyViewModelTest {
         val vm = viewModel("2026-10-04")
 
         val s = vm.state.value
-        assertEquals("prima-divisione", s.campionatoKey)
+        assertEquals("serie-c", s.campionatoKey)
         assertEquals(listOf(1, 2), s.giornate)
         assertNull(s.selectedGiornata)
         assertEquals("Gare — 1ª giornata", s.matchesHeading)
         assertEquals("Nessuna gara oggi — prossima giornata: 1", s.banner)
         assertEquals(1, s.matches.size)
-        assertEquals("ARREDO UNO WORBAS", s.matches[0].home.nameDisplay)
+        assertEquals("AVVERSARIE SC", s.matches[0].home.nameDisplay)
         assertTrue(s.matches[0].away.isOstellato)
         assertEquals(2, s.standings.size)
-        assertEquals("MAZZANTI VOLLEY OSTELLATO", s.standings[0].team.nameDisplay)
+        assertEquals("VOLLEY OSTELLATO FE", s.standings[0].team.nameDisplay)
     }
 
     @Test
@@ -134,17 +134,17 @@ class VolleyViewModelTest {
         assertEquals(2, vm.state.value.selectedGiornata)
         assertEquals("Gare — 2ª giornata", vm.state.value.matchesHeading)
         assertNull(vm.state.value.banner)
-        assertEquals(ostPd, vm.state.value.matches[0].home.id)
+        assertEquals(ostSc, vm.state.value.matches[0].home.id)
 
-        // Switch to Serie C: its own (default Oggi) view, PD's giornata kept.
-        vm.selectCampionato("serie-c")
-        val switched = vm.state.value
-        assertEquals("serie-c", switched.campionatoKey)
-        assertNull(switched.selectedGiornata)
-        assertEquals("VOLLEY OSTELLATO FE", switched.matches[0].home.nameDisplay)
-
-        // Back to PD: giornata 2 restored.
+        // Switch to Prima Divisione: its own (default Oggi) view, Serie C's giornata kept.
         vm.selectCampionato("prima-divisione")
+        val switched = vm.state.value
+        assertEquals("prima-divisione", switched.campionatoKey)
+        assertNull(switched.selectedGiornata)
+        assertEquals("MAZZANTI VOLLEY OSTELLATO", switched.matches[0].home.nameDisplay)
+
+        // Back to Serie C: giornata 2 restored.
+        vm.selectCampionato("serie-c")
         val back = vm.state.value
         assertEquals(2, back.selectedGiornata)
         assertEquals("Gare — 2ª giornata", back.matchesHeading)
@@ -171,14 +171,14 @@ class VolleyViewModelTest {
     fun selectTeam_showsCurrentSeasonMatchesOfThatTeam() {
         val vm = viewModel("2026-10-04")
 
-        vm.selectTeam(worbas)
+        vm.selectTeam(avvSc)
         val s = vm.state.value
-        assertEquals(worbas, s.selectedTeam!!.id)
-        assertEquals("ARREDO UNO WORBAS", s.selectedTeam!!.nameDisplay)
-        // Both giornata-1 and giornata-2 matches involving WORBAS.
+        assertEquals(avvSc, s.selectedTeam!!.id)
+        assertEquals("AVVERSARIE SC", s.selectedTeam!!.nameDisplay)
+        // Both giornata-1 and giornata-2 matches involving AVVERSARIE SC.
         assertEquals(2, s.teamMatches.size)
         assertEquals(listOf(1, 2), s.teamMatches.map { it.match.giornata })
-        assertTrue(s.teamMatches.all { it.home.id == worbas || it.away.id == worbas })
+        assertTrue(s.teamMatches.all { it.home.id == avvSc || it.away.id == avvSc })
     }
 
     @Test
@@ -189,8 +189,8 @@ class VolleyViewModelTest {
         assertNull(vm.state.value.selectedTeam)
         assertTrue(vm.state.value.teamMatches.isEmpty())
 
-        vm.selectTeam(ostPd)
-        assertEquals(ostPd, vm.state.value.selectedTeam!!.id)
+        vm.selectTeam(ostSc)
+        assertEquals(ostSc, vm.state.value.selectedTeam!!.id)
         vm.clearSelectedTeam()
         assertNull(vm.state.value.selectedTeam)
         assertTrue(vm.state.value.teamMatches.isEmpty())
@@ -200,9 +200,9 @@ class VolleyViewModelTest {
     fun selectTeam_clearedOnCampionatoSwitch() {
         val vm = viewModel("2026-10-04")
 
-        vm.selectTeam(ostPd)
-        assertEquals(ostPd, vm.state.value.selectedTeam!!.id)
-        vm.selectCampionato("serie-c")
+        vm.selectTeam(ostSc)
+        assertEquals(ostSc, vm.state.value.selectedTeam!!.id)
+        vm.selectCampionato("prima-divisione")
         assertNull(vm.state.value.selectedTeam)
         assertTrue(vm.state.value.teamMatches.isEmpty())
     }

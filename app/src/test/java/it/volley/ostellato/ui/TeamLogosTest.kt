@@ -60,13 +60,14 @@ class TeamLogosTest {
         )
     }
 
+    @Test
     fun unknownKey_fallsBackToDefaultHost() {
         assertEquals(
-            "https://ferrara.portalefipav.net/mngArea/Societa/img/4010/Loghi/LogoS4010.png",
+            "https://crer.portalefipav.net/mngArea/Societa/img/4010/Loghi/LogoS4010.png",
             resolveLogoUrl("/mngArea/Societa/img/4010/Loghi/LogoS4010.png", "unknown-key"),
         )
         assertEquals(
-            "https://ferrara.portalefipav.net/mngArea/Societa/img/4010/Loghi/LogoS4010.png",
+            "https://crer.portalefipav.net/mngArea/Societa/img/4010/Loghi/LogoS4010.png",
             resolveLogoUrl("/mngArea/Societa/img/4010/Loghi/LogoS4010.png", null),
         )
     }

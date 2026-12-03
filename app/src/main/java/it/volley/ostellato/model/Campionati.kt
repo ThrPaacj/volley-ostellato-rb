@@ -40,7 +40,7 @@ data class Campionato(
 }
 
 object Campionati {
-    const val DEFAULT_KEY = "prima-divisione"
+    const val DEFAULT_KEY = "serie-c"
 
     const val OSTELLATO_SOCIETA_ID = 4010
 
@@ -120,17 +120,17 @@ object Campionati {
     )
 
     val ALL: Map<String, Campionato> = mapOf(
-        PRIMA_DIVISIONE.key to PRIMA_DIVISIONE,
         SERIE_C.key to SERIE_C,
+        PRIMA_DIVISIONE.key to PRIMA_DIVISIONE,
         FC17.key to FC17,
         U15F.key to U15F,
         U13F.key to U13F,
     )
 
-    /** All known campionati in display order. */
-    fun list(): List<Campionato> = listOf(PRIMA_DIVISIONE, SERIE_C, FC17, U15F, U13F)
+    /** All known campionati in display order (Serie C first as default). */
+    fun list(): List<Campionato> = listOf(SERIE_C, PRIMA_DIVISIONE, FC17, U15F, U13F)
 
-    /** Entry for [key], falling back to the default (PD). */
+    /** Entry for [key], falling back to the default (Serie C). */
     fun get(key: String?): Campionato = ALL[key] ?: ALL.getValue(DEFAULT_KEY)
 
     /** Entry owning a numeric season-specific `CId` (or null). */

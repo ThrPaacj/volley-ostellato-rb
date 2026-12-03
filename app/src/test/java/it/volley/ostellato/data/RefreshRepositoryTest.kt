@@ -161,11 +161,11 @@ class RefreshRepositoryTest {
 
     @Test
     fun refreshCurrent_unknownKeyFallsBackToDefault() {
-        val pdPage = FipavParser.parsePage(fixture("current_2026_2027.html"), 2451, 93377)
-        val repo = RefreshRepository(db, fakeClient(pdPage, Campionati.DEFAULT_KEY))
+        val scPage = FipavParser.parsePage(fixture("serie_c_current_2026_2027.html"), 2415, 92491)
+        val repo = RefreshRepository(db, fakeClient(scPage, Campionati.DEFAULT_KEY))
         val summary = repo.refreshCurrent("unknown-key")
         assertEquals(Campionati.DEFAULT_KEY, summary.campionato)
-        assertEquals(182, dao.countMatchesIn(93377))
+        assertEquals(182, dao.countMatchesIn(92491))
     }
 
     @Test

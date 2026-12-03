@@ -181,6 +181,7 @@ class VolleyProbabilitiesTest {
     @Test
     fun forma_showsLastFiveLettersAndArrow() {
         val vm = viewModel("2026-10-04")
+        vm.selectCampionato("prima-divisione")
         val s = vm.state.value
         assertEquals("prima-divisione", s.campionatoKey)
         val ostId = s.matches[0].home.id

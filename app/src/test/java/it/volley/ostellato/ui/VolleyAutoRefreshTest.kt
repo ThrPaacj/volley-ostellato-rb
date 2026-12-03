@@ -90,10 +90,10 @@ class VolleyAutoRefreshTest {
                 StandingEntity(campionatoId = sc.currentCampionatoId, teamId = avvSc, pos = 2, points = 0, pg = 0),
             ),
         )
-        // Old stamps: PD per-campionato + global (SC/17FC/U15F/U13F have no
+        // Old stamps: Serie C per-campionato + global (PD/17FC/U15F/U13F have no
         // stamp yet -> always stale). Both are >24h before `now`, stale in
         // every real timezone.
-        dao.setMeta(MetaEntity("last_refresh:prima-divisione", "2026-10-08T09:30:00"))
+        dao.setMeta(MetaEntity("last_refresh:serie-c", "2026-10-08T09:30:00"))
         dao.setMeta(MetaEntity("last_refresh", "2026-10-07T08:00:00"))
     }
 
@@ -168,7 +168,7 @@ class VolleyAutoRefreshTest {
         vm.autoRefreshOnStart()
 
         assertEquals(
-            listOf("prima-divisione", "serie-c", "17fc", "u15f", "u13f"),
+            listOf("serie-c", "prima-divisione", "17fc", "u15f", "u13f"),
             requested,
         )
         val s = vm.state.value
@@ -209,7 +209,7 @@ class VolleyAutoRefreshTest {
         vm.autoRefreshOnStart()
 
         assertEquals(
-            listOf("prima-divisione", "serie-c", "17fc", "u15f", "u13f"),
+            listOf("serie-c", "prima-divisione", "17fc", "u15f", "u13f"),
             requested,
         )
         assertNull(vm.state.value.flash)

@@ -73,9 +73,9 @@ class VolleyRefreshTest {
         val avvSc = dao.teamBySocieta(4020, "serie-c")!!.id
         dao.insertMatches(
             listOf(
-                MatchEntity(campionatoId = pd.currentCampionatoId, giornata = 1, gara = 1, kickoffAt = "2026-10-15T21:15:00", homeTeamId = worbas, awayTeamId = ostPd),
-                MatchEntity(campionatoId = pd.currentCampionatoId, giornata = 2, gara = 1, kickoffAt = "2026-10-23T21:00:00", homeTeamId = ostPd, awayTeamId = worbas),
-                MatchEntity(campionatoId = sc.currentCampionatoId, giornata = 1, gara = 1, kickoffAt = "2026-10-18T18:00:00", homeTeamId = ostSc, awayTeamId = avvSc),
+                MatchEntity(campionatoId = sc.currentCampionatoId, giornata = 1, gara = 1, kickoffAt = "2026-10-15T21:15:00", homeTeamId = avvSc, awayTeamId = ostSc),
+                MatchEntity(campionatoId = sc.currentCampionatoId, giornata = 2, gara = 1, kickoffAt = "2026-10-23T21:00:00", homeTeamId = ostSc, awayTeamId = avvSc),
+                MatchEntity(campionatoId = pd.currentCampionatoId, giornata = 1, gara = 1, kickoffAt = "2026-10-18T18:00:00", homeTeamId = ostPd, awayTeamId = worbas),
             ),
         )
         dao.insertStandings(
@@ -87,7 +87,7 @@ class VolleyRefreshTest {
             ),
         )
         // LocalDateTime stamps (no zone): exact rendering, TZ-independent.
-        dao.setMeta(MetaEntity("last_refresh:prima-divisione", "2026-10-08T09:30:00"))
+        dao.setMeta(MetaEntity("last_refresh:serie-c", "2026-10-08T09:30:00"))
         dao.setMeta(MetaEntity("last_refresh", "2026-10-07T08:00:00"))
     }
 
@@ -133,10 +133,10 @@ class VolleyRefreshTest {
 
     @Test
     fun initialState_withoutPerCampionatoStamp_showsDatiNonAncoraCaricati() {
-        // serie-c has no per-campionato stamp in setup: no fallback to the
-        // global stamp (it reflects another league's refresh, not this one).
+        // prima-divisione has no per-campionato stamp in setup: no fallback to
+        // the global stamp (it reflects another league's refresh, not this one).
         val vm = viewModel()
-        vm.selectCampionato("serie-c")
+        vm.selectCampionato("prima-divisione")
         assertEquals("dati non ancora caricati", vm.state.value.lastUpdate)
     }
 
@@ -161,7 +161,7 @@ class VolleyRefreshTest {
         vm.refreshData()
 
         val s = vm.state.value
-        assertEquals("prima-divisione", requestedKey)
+        assertEquals("serie-c", requestedKey)
         assertFalse(s.refreshing)
         assertFalse(s.loading)
         assertEquals("Dati aggiornati con successo.", s.flash)

@@ -2,9 +2,9 @@
 
 Applicazione Android nativa ufficiale nello stile Gialloblù di [**volleyostellato.com**](https://volleyostellato.com), progettata per la pubblicazione su **Google Play Store** (Android App Bundle `.aab`).
 
-Mostra calendario, risultati, classifiche, forma (ultime 5 gare) e probabilità di vittoria per le 5 squadre di **ASD Volley Ostellato 2008**:
+Mostra calendario, risultati, classifiche, forma (ultime 5 gare) e probabilità di vittoria per le 5 squadre di **ASD Volley Ostellato 2008** (con **Serie C** selezionata di default):
+- Serie C Femminile Gir. C *(predefinita)*
 - Prima Divisione Femminile
-- Serie C Femminile Gir. C
 - 17FC Femminile
 - U15F Femminile Gir. C
 - U13F Femminile Gir. C

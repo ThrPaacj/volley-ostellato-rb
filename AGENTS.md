@@ -1,7 +1,7 @@
 # AGENTS.md — volley-mobile
 
 Native Android port of `volley` (matches, standings, win probabilities for
-Prima Divisione / Serie C / 17FC / U15F / U13F, Ostellato highlighted),
+Serie C / Prima Divisione / 17FC / U15F / U13F — Serie C default, Ostellato highlighted),
 styled after `https://volleyostellato.com` (Gialloblù palette + Poppins)
 and configured for **Google Play Store** distribution via Android App Bundle
 (`.aab`, R8 minification, Play App Signing upload key).

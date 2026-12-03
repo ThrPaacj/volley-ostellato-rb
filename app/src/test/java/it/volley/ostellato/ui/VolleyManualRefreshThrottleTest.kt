@@ -83,7 +83,7 @@ class VolleyManualRefreshThrottleTest {
             ),
         )
         // Stale by default: old per-campionato + global stamps.
-        dao.setMeta(MetaEntity("last_refresh:prima-divisione", "2026-10-08T09:30:00"))
+        dao.setMeta(MetaEntity("last_refresh:serie-c", "2026-10-08T09:30:00"))
         dao.setMeta(MetaEntity("last_refresh", "2026-10-07T08:00:00"))
     }
 
@@ -152,37 +152,37 @@ class VolleyManualRefreshThrottleTest {
 
     @Test
     fun initialState_freshStamp_cannotRefresh() {
-        db.volleyDao().setMeta(MetaEntity("last_refresh:prima-divisione", "2026-10-09T09:55:00Z"))
+        db.volleyDao().setMeta(MetaEntity("last_refresh:serie-c", "2026-10-09T09:55:00Z"))
         val vm = viewModel()
         assertFalse(vm.state.value.canManualRefresh)
     }
 
     @Test
     fun initialState_ignoresGlobalStamp() {
-        // serie-c has no per-campionato stamp in setup: the old global stamp
-        // (another league's refresh) neither allows nor blocks — a missing
+        // prima-divisione has no per-campionato stamp in setup: the old global
+        // stamp (another league's refresh) neither allows nor blocks — a missing
         // own stamp always means "never fetched" -> allowed.
         val vm = viewModel()
-        vm.selectCampionato("serie-c")
+        vm.selectCampionato("prima-divisione")
         assertTrue(vm.state.value.canManualRefresh)
 
         // A fresh global stamp must NOT block a league without its own
         // stamp (regression: fresh global starved never-fetched leagues).
         db.volleyDao().setMeta(MetaEntity("last_refresh", "2026-10-09T09:55:00Z"))
         val vm2 = viewModel()
-        vm2.selectCampionato("serie-c")
+        vm2.selectCampionato("prima-divisione")
         assertTrue(vm2.state.value.canManualRefresh)
 
         // Only a fresh per-campionato stamp blocks.
-        db.volleyDao().setMeta(MetaEntity("last_refresh:serie-c", "2026-10-09T09:55:00Z"))
+        db.volleyDao().setMeta(MetaEntity("last_refresh:prima-divisione", "2026-10-09T09:55:00Z"))
         val vm3 = viewModel()
-        vm3.selectCampionato("serie-c")
+        vm3.selectCampionato("prima-divisione")
         assertFalse(vm3.state.value.canManualRefresh)
     }
 
     @Test
     fun refreshData_freshStamp_blockedWithInfoFlashAndNoFetch() {
-        db.volleyDao().setMeta(MetaEntity("last_refresh:prima-divisione", "2026-10-09T09:55:00Z"))
+        db.volleyDao().setMeta(MetaEntity("last_refresh:serie-c", "2026-10-09T09:55:00Z"))
         val vm = viewModel(trackingRepo())
         vm.refreshData()
 
@@ -199,14 +199,14 @@ class VolleyManualRefreshThrottleTest {
         val vm = viewModel(trackingRepo())
         vm.refreshData()
 
-        assertEquals(listOf("prima-divisione"), requested)
+        assertEquals(listOf("serie-c"), requested)
         var s = vm.state.value
         assertEquals("Dati aggiornati con successo.", s.flash)
         assertFalse(s.canManualRefresh)
 
         // Continuous second tap: no second fetch, info flash instead.
         vm.refreshData()
-        assertEquals(listOf("prima-divisione"), requested)
+        assertEquals(listOf("serie-c"), requested)
         s = vm.state.value
         assertEquals(MANUAL_REFRESH_COOLDOWN_FLASH, s.flash)
         assertFalse(s.flashIsError)

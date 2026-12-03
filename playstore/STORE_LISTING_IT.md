@@ -17,7 +17,7 @@ Testi e metadati pronti per la compilazione su **Google Play Console**.
 Segui tutte le squadre gialloblù di **ASD Volley Ostellato 2008** in un'unica app leggera, veloce e utilizzabile anche offline!
 
 **Cosa puoi fare con Volley Ostellato:**
-- **Campionati:** consulta giornate, risultati, parziali dei set e classifiche complete di Prima Divisione Femminile, Serie C Femminile Gir. C, 17FC Femminile, U15F Gir. C e U13F Gir. C.
+- **Campionati:** consulta giornate, risultati, parziali dei set e classifiche complete di Serie C Femminile Gir. C, Prima Divisione Femminile, 17FC Femminile, U15F Gir. C e U13F Gir. C.
 - **Calendario Gialloblù:** tutte le partite delle formazioni di Ostellato ordinate per data, con salto automatico alla prossima gara in programma.
 - **Probabilità e forma:** stima di vittoria e andamento delle ultime 5 partite (V/S e trend) per ogni squadra.
 - **Dettaglio squadra:** tocca il nome di qualsiasi squadra per vedere il suo intero calendario stagionale.

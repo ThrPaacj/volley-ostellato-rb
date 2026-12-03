@@ -635,7 +635,7 @@ private fun OstellatoSchedule(
                         text = if (schedule.isEmpty()) {
                             "Nessuna gara dell'Ostellato in programma."
                         } else {
-                            "${schedule.size} gare — Prima Divisione, Serie C, 17FC, U15F, U13F"
+                            "${schedule.size} gare — Serie C, Prima Divisione, 17FC, U15F, U13F"
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = VoTextMuted,
@@ -1447,15 +1447,15 @@ private fun StandingTeamCell(
 
 private fun previewState(): VolleyUiState {
     val home = TeamEntity(
-        id = 1, societaId = 4016, campionato = "prima-divisione", nameDisplay = "ARREDO UNO WORBAS",
+        id = 1, societaId = 4020, campionato = "serie-c", nameDisplay = "AVVERSARIE SERIE C",
     )
     val away = TeamEntity(
-        id = 2, societaId = 4010, campionato = "prima-divisione",
-        nameDisplay = "MAZZANTI VOLLEY OSTELLATO", isOstellato = true,
+        id = 2, societaId = 4010, campionato = "serie-c",
+        nameDisplay = "VOLLEY OSTELLATO FE", isOstellato = true,
     )
     return VolleyUiState(
-        campionatoKey = "prima-divisione",
-        title = "Prima Divisione Femminile — Stagione 2026/2027",
+        campionatoKey = "serie-c",
+        title = "Serie C Femminile CF Gir. C — Stagione 2026/2027",
         seasonName = "2026/2027",
         giornate = listOf(1, 2),
         selectedGiornata = null,
@@ -1464,7 +1464,7 @@ private fun previewState(): VolleyUiState {
         matches = listOf(
             MatchWithTeams(
                 match = MatchEntity(
-                    id = 10, campionatoId = 93377, giornata = 1, gara = 1,
+                    id = 10, campionatoId = 92491, giornata = 1, gara = 1,
                     kickoffAt = "2026-10-15T21:15:00",
                     homeTeamId = 1, awayTeamId = 2, result = "3 - 0",
                     setsDetail = "25-20, 25-18, 25-22",
@@ -1482,7 +1482,7 @@ private fun previewState(): VolleyUiState {
         standings = listOf(
             StandingWithTeam(
                 standing = StandingEntity(
-                    campionatoId = 93377, teamId = 2, pos = 1, points = 3, pg = 1,
+                    campionatoId = 92491, teamId = 2, pos = 1, points = 3, pg = 1,
                     pv = 1, pp = 0, sf = 3, ss = 0, qs = 4.18, pf = 75, ps = 60,
                     qp = 1.25, penalty = 0,
                 ),
@@ -1490,7 +1490,7 @@ private fun previewState(): VolleyUiState {
             ),
             StandingWithTeam(
                 standing = StandingEntity(
-                    campionatoId = 93377, teamId = 1, pos = 2, points = 0, pg = 1,
+                    campionatoId = 92491, teamId = 1, pos = 2, points = 0, pg = 1,
                     pv = 0, pp = 1, sf = 0, ss = 3, qs = 0.0, pf = 60, ps = 75,
                     qp = 0.8, penalty = 0,
                 ),

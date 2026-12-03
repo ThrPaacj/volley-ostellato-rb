@@ -11,7 +11,7 @@ class CampionatiTest {
     fun hasFiveCampionatiInDisplayOrder() {
         val list = Campionati.list()
         assertEquals(
-            listOf("prima-divisione", "serie-c", "17fc", "u15f", "u13f"),
+            listOf("serie-c", "prima-divisione", "17fc", "u15f", "u13f"),
             list.map { it.key },
         )
     }
@@ -50,8 +50,8 @@ class CampionatiTest {
         assertEquals(Campionati.FC17, Campionati.get("17fc"))
         assertEquals(Campionati.U15F, Campionati.get("u15f"))
         assertEquals(Campionati.U13F, Campionati.get("u13f"))
-        assertEquals(Campionati.PRIMA_DIVISIONE, Campionati.get("unknown"))
-        assertEquals(Campionati.PRIMA_DIVISIONE, Campionati.get(null))
+        assertEquals(Campionati.SERIE_C, Campionati.get("unknown"))
+        assertEquals(Campionati.SERIE_C, Campionati.get(null))
     }
 
     @Test
