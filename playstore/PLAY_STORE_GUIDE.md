@@ -65,20 +65,21 @@ jarsigner -verify -verbose -certs app/build/outputs/bundle/release/app-release.a
 
 ---
 
-## 3. Build automatica tramite GitHub Actions
+## 3. Build automatica e GitHub Releases tramite GitHub Actions
 
-Il workflow `.github/workflows/android.yml` esegue automaticamente a ogni push/PR:
-1. Unit test (`:app:testDebugUnitTest`)
-2. Controlli Android Lint (`:app:lintDebug`)
-3. Build dell'Android App Bundle release (`:app:bundleRelease`)
+Il repository include due workflow GitHub Actions:
+- `.github/workflows/android.yml` — esegue a ogni push/PR unit test (`:app:testDebugUnitTest`), Android Lint (`:app:lintDebug`) e build dell'Android App Bundle (`:app:bundleRelease`).
+- `.github/workflows/release.yml` — a ogni push di un tag `v*` (o avvio manuale via *Actions → Run workflow*) esegue test e lint, compila e firma sia **APK** che **AAB**, verifica le firme (`apksigner` + `jarsigner`), genera `SHA256SUMS.txt` + mappa R8 e pubblica automaticamente la **GitHub Release** con le note estratte da `CHANGELOG.md`.
 
-Per firmare l'`.aab` direttamente su GitHub Actions, aggiungi nei **Repository Secrets** di GitHub:
+Per firmare APK e AAB direttamente su GitHub Actions, aggiungi nei **Repository Secrets** di GitHub (*Settings → Secrets and variables → Actions*):
 - `VOLLEY_KEYSTORE_BASE64` (output di `base64 -w 0 ~/volley-ostellato-upload.jks`)
 - `VOLLEY_KEYSTORE_PASSWORD`
 - `VOLLEY_KEY_ALIAS`
 - `VOLLEY_KEY_PASSWORD`
 
-Potrai poi scaricare l'artefatto `volley-ostellato-release-aab` direttamente dalla scheda **Actions** di GitHub.
+Una volta configurati i 4 secrets:
+- Per una release ufficiale su GitHub: crea e fai push del tag (es. `git tag -a v1.0.0 -m "Release v1.0.0" && git push origin v1.0.0`).
+- Per le build di CI: scarica l'artefatto `volley-ostellato-release-aab` dalla scheda **Actions** di GitHub.
 
 ---
 

@@ -1,0 +1,27 @@
+# Configuration for GitHub auto-generated release notes.
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+    authors:
+      - dependabot
+  categories:
+    - title: Novità
+      labels:
+        - enhancement
+        - feature
+    - title: Correzioni
+      labels:
+        - bug
+        - fix
+    - title: Documentazione
+      labels:
+        - documentation
+    - title: Manutenzione
+      labels:
+        - dependencies
+        - chore
+        - ci
+    - title: Altre modifiche
+      labels:
+        - "*"

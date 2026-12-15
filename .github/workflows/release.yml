@@ -1,0 +1,377 @@
+name: Release Android App (GitHub Release)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag di versione da rilasciare (es. v1.0.0)"
+        required: true
+        type: string
+      version_code:
+        description: "Override opzionale di versionCode (se vuoto viene calcolato da SemVer)"
+        required: false
+        type: string
+        default: ""
+      prerelease:
+        description: "Segna come Pre-release"
+        required: false
+        type: boolean
+        default: false
+      draft:
+        description: "Crea la release come Bozza (Draft)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, verify & publish GitHub Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Resolve release tag and version metadata
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_VERSION_CODE: ${{ inputs.version_code }}
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
+          INPUT_DRAFT: ${{ inputs.draft }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="$REF_NAME"
+          fi
+
+          if [[ ! "$TAG" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)(-([0-9A-Za-z.-]+))?$ ]]; then
+            echo "::error::Tag '$TAG' non valido. Usa il formato Semantic Versioning: vMAJOR.MINOR.PATCH (es. v1.0.0 o v1.1.0-beta.1)."
+            exit 1
+          fi
+
+          MAJOR="${BASH_REMATCH[1]}"
+          MINOR="${BASH_REMATCH[2]}"
+          PATCH="${BASH_REMATCH[3]}"
+          PRERELEASE_SUFFIX="${BASH_REMATCH[5]:-}"
+          VERSION_NAME="${TAG#v}"
+
+          if [ -n "$INPUT_VERSION_CODE" ]; then
+            if [[ ! "$INPUT_VERSION_CODE" =~ ^[1-9][0-9]*$ ]]; then
+              echo "::error::version_code '$INPUT_VERSION_CODE' deve essere un intero positivo."
+              exit 1
+            fi
+            VERSION_CODE="$INPUT_VERSION_CODE"
+          else
+            VERSION_CODE="$(( 10#$MAJOR * 10000 + 10#$MINOR * 100 + 10#$PATCH ))"
+          fi
+
+          IS_PRERELEASE="false"
+          if [ "$INPUT_PRERELEASE" = "true" ] || [ -n "$PRERELEASE_SUFFIX" ]; then
+            IS_PRERELEASE="true"
+          fi
+
+          IS_DRAFT="false"
+          if [ "$INPUT_DRAFT" = "true" ]; then
+            IS_DRAFT="true"
+          fi
+
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=${IS_PRERELEASE}" >> "$GITHUB_OUTPUT"
+          echo "is_draft=${IS_DRAFT}" >> "$GITHUB_OUTPUT"
+
+          echo "Release: ${TAG} (versionName=${VERSION_NAME}, versionCode=${VERSION_CODE}, prerelease=${IS_PRERELEASE}, draft=${IS_DRAFT})"
+
+      - name: Validate release signing secrets
+        env:
+          VOLLEY_KEYSTORE_BASE64: ${{ secrets.VOLLEY_KEYSTORE_BASE64 }}
+          VOLLEY_KEYSTORE_PASSWORD: ${{ secrets.VOLLEY_KEYSTORE_PASSWORD }}
+          VOLLEY_KEY_ALIAS: ${{ secrets.VOLLEY_KEY_ALIAS }}
+          VOLLEY_KEY_PASSWORD: ${{ secrets.VOLLEY_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          missing=()
+          [ -z "$VOLLEY_KEYSTORE_BASE64" ] && missing+=("VOLLEY_KEYSTORE_BASE64")
+          [ -z "$VOLLEY_KEYSTORE_PASSWORD" ] && missing+=("VOLLEY_KEYSTORE_PASSWORD")
+          [ -z "$VOLLEY_KEY_ALIAS" ] && missing+=("VOLLEY_KEY_ALIAS")
+          [ -z "$VOLLEY_KEY_PASSWORD" ] && missing+=("VOLLEY_KEY_PASSWORD")
+
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::error::Impossibile firmare la release: mancano i GitHub Secrets (${missing[*]}). Configurali in Settings -> Secrets and variables -> Actions prima di pubblicare una release."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run JVM unit tests
+        run: ./gradlew :app:testDebugUnitTest
+
+      - name: Run Android Lint
+        run: ./gradlew :app:lintDebug
+
+      - name: Decode release keystore
+        env:
+          VOLLEY_KEYSTORE_BASE64: ${{ secrets.VOLLEY_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          KEYSTORE_FILE="${{ runner.temp }}/volley-upload.jks"
+          printf '%s' "$VOLLEY_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > "$KEYSTORE_FILE"
+          chmod 600 "$KEYSTORE_FILE"
+          echo "VOLLEY_KEYSTORE_PATH=${KEYSTORE_FILE}" >> "$GITHUB_ENV"
+
+      - name: Build signed Release APK and Play Store AAB
+        env:
+          VOLLEY_KEYSTORE_PASSWORD: ${{ secrets.VOLLEY_KEYSTORE_PASSWORD }}
+          VOLLEY_KEY_ALIAS: ${{ secrets.VOLLEY_KEY_ALIAS }}
+          VOLLEY_KEY_PASSWORD: ${{ secrets.VOLLEY_KEY_PASSWORD }}
+          VOLLEY_VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          VOLLEY_VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+        run: ./gradlew :app:assembleRelease :app:bundleRelease
+
+      - name: Verify APK and AAB signatures
+        id: verify
+        run: |
+          set -euo pipefail
+          APK_PATH="app/build/outputs/apk/release/app-release.apk"
+          AAB_PATH="app/build/outputs/bundle/release/app-release.aab"
+          MAPPING_PATH="app/build/outputs/mapping/release/mapping.txt"
+
+          test -f "$APK_PATH" || { echo "::error::APK firmato non trovato in $APK_PATH"; exit 1; }
+          test -f "$AAB_PATH" || { echo "::error::AAB firmato non trovato in $AAB_PATH"; exit 1; }
+          test -f "$MAPPING_PATH" || { echo "::error::Mapping R8 non trovato in $MAPPING_PATH"; exit 1; }
+
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          APKSIGNER="$(find "$SDK_DIR/build-tools" -name apksigner | sort -V | tail -n 1)"
+          if [ -z "$APKSIGNER" ]; then
+            echo "::error::apksigner non trovato in $SDK_DIR/build-tools"
+            exit 1
+          fi
+
+          VERIFY_OUT="$("$APKSIGNER" verify --verbose --print-certs "$APK_PATH")"
+          echo "$VERIFY_OUT"
+
+          RAW_SHA256="$(printf '%s\n' "$VERIFY_OUT" | grep -m1 'Signer #1 certificate SHA-256 digest:' | awk '{print $NF}')"
+          if [ -z "$RAW_SHA256" ]; then
+            echo "::error::Impossibile estrarre lo SHA-256 del certificato di firma APK."
+            exit 1
+          fi
+          CERT_SHA256="$(RAW_SHA256="$RAW_SHA256" python3 -c 'import os; s = os.environ["RAW_SHA256"].upper(); print(":".join(s[i:i+2] for i in range(0, len(s), 2)))')"
+          echo "cert_sha256=${CERT_SHA256}" >> "$GITHUB_OUTPUT"
+
+          JARSIGNER_OUT="$(jarsigner -verify "$AAB_PATH")"
+          echo "$JARSIGNER_OUT"
+          if ! printf '%s\n' "$JARSIGNER_OUT" | grep -q "jar verified."; then
+            echo "::error::Verifica firma AAB fallita (atteso 'jar verified.')."
+            exit 1
+          fi
+
+      - name: Stage release assets and generate SHA-256 checksums
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          rm -rf release-assets
+          mkdir -p release-assets
+
+          APK_NAME="volley-ostellato-${TAG}.apk"
+          AAB_NAME="volley-ostellato-${TAG}.aab"
+          MAPPING_NAME="volley-ostellato-${TAG}-mapping.txt"
+
+          cp "app/build/outputs/apk/release/app-release.apk" "release-assets/${APK_NAME}"
+          cp "app/build/outputs/bundle/release/app-release.aab" "release-assets/${AAB_NAME}"
+          cp "app/build/outputs/mapping/release/mapping.txt" "release-assets/${MAPPING_NAME}"
+
+          (
+            cd release-assets
+            sha256sum "$APK_NAME" "$AAB_NAME" "$MAPPING_NAME" > SHA256SUMS.txt
+          )
+
+          ls -lh release-assets/
+          cat release-assets/SHA256SUMS.txt
+
+      - name: Build GitHub Release notes
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+          CERT_SHA256: ${{ steps.verify.outputs.cert_sha256 }}
+          REPO: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          tag = os.environ["TAG"]
+          version_name = os.environ["VERSION_NAME"]
+          version_code = os.environ["VERSION_CODE"]
+          cert_sha256 = os.environ["CERT_SHA256"]
+          repo = os.environ["REPO"]
+          commit_short = os.environ["COMMIT_SHA"][:7]
+
+          assets_dir = Path("release-assets")
+          apk_name = f"volley-ostellato-{tag}.apk"
+          aab_name = f"volley-ostellato-{tag}.aab"
+          mapping_name = f"volley-ostellato-{tag}-mapping.txt"
+          sums_name = "SHA256SUMS.txt"
+
+          def human_size(path: Path) -> str:
+              size = path.stat().st_size
+              for unit in ("B", "KB", "MB", "GB"):
+                  if size < 1024 or unit == "GB":
+                      return f"{size:.2f} {unit}" if unit != "B" else f"{size} B"
+                  size /= 1024
+
+          changelog_section = ""
+          changelog_path = Path("CHANGELOG.md")
+          if changelog_path.exists():
+              text = changelog_path.read_text(encoding="utf-8")
+              pattern = re.compile(
+                  rf"^##\s+\[{re.escape(version_name)}\][^\n]*\n(.*?)(?=^##\s+\[|\Z|^\[[^\]]+\]:\s+http)",
+                  re.MULTILINE | re.DOTALL,
+              )
+              m = pattern.search(text)
+              if m:
+                  changelog_section = m.group(1).strip()
+
+          if not changelog_section:
+              changelog_section = (
+                  f"Release `{tag}` dell'app Android nativa **Volley Ostellato**.\n\n"
+                  f"Consulta i commit completi su GitHub per i dettagli delle modifiche."
+              )
+
+          notes = f"""Applicazione Android nativa ufficiale di **ASD Volley Ostellato 2008** (calendario, risultati, classifiche, forma e probabilità di vittoria per Serie C, Prima Divisione, 17FC, U15F e U13F).
+
+          | Informazione | Dettaglio |
+          |---|---|
+          | **Versione** | `{version_name}` (`versionCode: {version_code}`) |
+          | **Package ID** | `it.volley.ostellato` |
+          | **Requisiti** | Android 10 o superiore (`minSdk 29` / `targetSdk 35`) |
+          | **Commit** | [`{commit_short}`](https://github.com/{repo}/commit/{os.environ["COMMIT_SHA"]}) |
+
+          ---
+
+          ## Novità in questa versione
+
+          {changelog_section}
+
+          ---
+
+          ## File inclusi in questa release
+
+          | File | Descrizione | Dimensione |
+          |---|---|---|
+          | **`{apk_name}`** | **APK Android firmato** — scarica questo file per installare l'app direttamente sullo smartphone | {human_size(assets_dir / apk_name)} |
+          | `{aab_name}` | Android App Bundle firmato (per Google Play Console) | {human_size(assets_dir / aab_name)} |
+          | `{mapping_name}` | Tabella di deoffuscamento R8 / ProGuard (per analisi crash) | {human_size(assets_dir / mapping_name)} |
+          | `{sums_name}` | Checksum SHA-256 di tutti gli artefatti | {human_size(assets_dir / sums_name)} |
+
+          ---
+
+          ## Come installare l'APK su Android
+
+          1. Scarica **`{apk_name}`** dallo smartphone dalla sezione **Assets** qui sotto.
+          2. Apri il file scaricato dal browser o dal gestore file.
+          3. Se richiesto da Android, abilita **"Consenti da questa origine"** (*Installa app sconosciute*) per l'app usata per aprire il file.
+          4. Conferma su **Installa** e apri **Volley Ostellato**.
+
+          > Gli aggiornamenti futuri firmati con la stessa chiave possono essere installati direttamente sopra la versione precedente senza perdere i dati salvati.
+
+          ---
+
+          ## Verifica integrità e firma (SHA-256)
+
+          Impronta SHA-256 del certificato di firma APK:
+          ```text
+          {cert_sha256}
+          ```
+
+          Checksum dei file (verificabili con `sha256sum -c {sums_name}`):
+          ```text
+          {(assets_dir / sums_name).read_text(encoding="utf-8").strip()}
+          ```
+
+          ---
+
+          📖 [README](https://github.com/{repo}/blob/{tag}/README.md) · 📋 [Changelog completo](https://github.com/{repo}/blob/{tag}/CHANGELOG.md) · 🔒 [Informativa Privacy](https://github.com/{repo}/blob/{tag}/PRIVACY_POLICY.md)
+          """
+
+          Path("release-notes.md").write_text(notes.strip() + "\n", encoding="utf-8")
+          PY
+          cat release-notes.md
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          IS_PRERELEASE: ${{ steps.meta.outputs.is_prerelease }}
+          IS_DRAFT: ${{ steps.meta.outputs.is_draft }}
+          EVENT_NAME: ${{ github.event_name }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          TITLE="Volley Ostellato ${TAG}"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release ${TAG} esiste già: aggiorno metadati e artefatti."
+            EDIT_ARGS=(--title "$TITLE" --notes-file release-notes.md)
+            [ "$IS_PRERELEASE" = "true" ] && EDIT_ARGS+=(--prerelease) || EDIT_ARGS+=(--prerelease=false)
+            [ "$IS_DRAFT" = "true" ] && EDIT_ARGS+=(--draft) || EDIT_ARGS+=(--draft=false)
+            gh release edit "$TAG" "${EDIT_ARGS[@]}"
+            gh release upload "$TAG" release-assets/* --clobber
+          else
+            CREATE_ARGS=(--title "$TITLE" --notes-file release-notes.md)
+            [ "$IS_PRERELEASE" = "true" ] && CREATE_ARGS+=(--prerelease)
+            [ "$IS_DRAFT" = "true" ] && CREATE_ARGS+=(--draft)
+            if [ "$EVENT_NAME" = "push" ]; then
+              CREATE_ARGS+=(--verify-tag)
+            else
+              CREATE_ARGS+=(--target "$COMMIT_SHA")
+            fi
+            gh release create "$TAG" release-assets/* "${CREATE_ARGS[@]}"
+          fi
+
+      - name: Upload workflow backup artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: volley-ostellato-${{ steps.meta.outputs.tag }}
+          path: release-assets/*
+          retention-days: 30
+
+      - name: Upload Lint report (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-lint-results
+          path: app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+
+      - name: Clean up decoded keystore
+        if: always()
+        run: rm -f "${{ runner.temp }}/volley-upload.jks"

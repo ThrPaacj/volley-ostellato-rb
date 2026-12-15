@@ -4,7 +4,20 @@
 
 # Volley Ostellato — Android App
 
-Applicazione Android nativa ufficiale nello stile Gialloblù di [**volleyostellato.com**](https://volleyostellato.com), progettata per la pubblicazione su **Google Play Store** (Android App Bundle `.aab`).
+<p align="left">
+  <a href="https://github.com/ThrPaacj/volley-ostellato-rb/releases/latest">
+    <img src="https://img.shields.io/github/v/release/ThrPaacj/volley-ostellato-rb?label=Release&color=0A2540&labelColor=FFD700" alt="Ultima Release" />
+  </a>
+  <a href="https://github.com/ThrPaacj/volley-ostellato-rb/releases">
+    <img src="https://img.shields.io/github/downloads/ThrPaacj/volley-ostellato-rb/total?label=Download&color=0A2540" alt="Download totali" />
+  </a>
+  <a href="https://github.com/ThrPaacj/volley-ostellato-rb/actions/workflows/android.yml">
+    <img src="https://github.com/ThrPaacj/volley-ostellato-rb/actions/workflows/android.yml/badge.svg" alt="Android CI" />
+  </a>
+  <img src="https://img.shields.io/badge/Android-10%2B%20(API%2029--35)-3DDC84?logo=android&logoColor=white" alt="Android 10+" />
+</p>
+
+Applicazione Android nativa ufficiale nello stile Gialloblù di [**volleyostellato.com**](https://volleyostellato.com), distribuita sia tramite **GitHub Releases (APK firmato)** sia pronta per **Google Play Store (Android App Bundle `.aab`)**.
 
 Mostra calendario, risultati, classifiche, forma (ultime 5 gare) e probabilità di vittoria per le 5 squadre di **ASD Volley Ostellato 2008** (con **Serie C** selezionata di default):
 - Serie C Femminile Gir. C *(predefinita)*
@@ -12,6 +25,16 @@ Mostra calendario, risultati, classifiche, forma (ultime 5 gare) e probabilità 
 - 17FC Femminile
 - U15F Femminile Gir. C
 - U13F Femminile Gir. C
+
+## Download e installazione (APK)
+
+Scarica l'ultima versione direttamente dalla pagina [**GitHub Releases**](https://github.com/ThrPaacj/volley-ostellato-rb/releases/latest):
+
+1. Apri l'ultima release e scarica il file **`volley-ostellato-vX.Y.Z.apk`** dagli **Assets**.
+2. Apri l'APK sullo smartphone Android (10 o superiore) e, se richiesto, consenti l'installazione da origini sconosciute per il browser/gestore file.
+3. Completa l'installazione.
+
+Ogni release include inoltre l'Android App Bundle (`.aab`), la mappa di deoffuscamento R8 (`mapping.txt`), i checksum **`SHA256SUMS.txt`** e l'impronta SHA-256 del certificato di firma per verificare l'integrità dei file. Consulta [`CHANGELOG.md`](CHANGELOG.md) per lo storico delle versioni.
 
 ## Anteprima dell'app
 
@@ -44,6 +67,18 @@ Mostra calendario, risultati, classifiche, forma (ultime 5 gare) e probabilità 
 ```
 
 Su Windows usare `gradlew.bat` con JDK 17.
+
+## Pubblicazione di una release su GitHub
+
+Il workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) automatizza la creazione di una GitHub Release completa a ogni push di un tag SemVer (`v*`):
+
+1. Aggiorna [`CHANGELOG.md`](CHANGELOG.md) aggiungendo la sezione `## [X.Y.Z] - YYYY-MM-DD`.
+2. Crea e pubblica il tag:
+   ```bash
+   git tag -a v1.0.0 -m "Release v1.0.0"
+   git push origin v1.0.0
+   ```
+3. GitHub Actions esegue unit test e Android Lint, compila e firma APK + AAB con il keystore nei Repository Secrets (`VOLLEY_KEYSTORE_*`), verifica le firme con `apksigner` e `jarsigner`, genera `SHA256SUMS.txt` e pubblica la GitHub Release con le note estratte automaticamente da `CHANGELOG.md`.
 
 ## Pubblicazione su Google Play Store
 
