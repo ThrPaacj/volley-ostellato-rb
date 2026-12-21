@@ -51,6 +51,7 @@ Dati ufficiali dai portali pubblici FIPAV Ferrara e FIPAV Emilia-Romagna. Nessun
 | Screenshot telefono 1 (Campionati — Serie C) | `docs/screenshots/01_campionati.png` | `1080 × 2340 px` PNG |
 | Screenshot telefono 2 (Classifica) | `docs/screenshots/02_classifica.png` | `1080 × 2340 px` PNG |
 | Screenshot telefono 3 (Calendario Ostellato) | `docs/screenshots/03_calendario.png` | `1080 × 2340 px` PNG |
+| Screenshot telefono 4 (Dettaglio squadra) | `docs/screenshots/04_dettaglio_squadra.png` | `1080 × 2340 px` PNG |
 
 ## Note di rilascio (v1.0.0)
 

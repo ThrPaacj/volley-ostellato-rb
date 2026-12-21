@@ -38,9 +38,9 @@ Ogni release include inoltre l'Android App Bundle (`.aab`), la mappa di deoffusc
 
 ## Anteprima dell'app
 
-| Campionati (Serie C) | Classifica | Calendario Ostellato |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/01_campionati.png" alt="Schermata Campionati Serie C" width="260" /> | <img src="docs/screenshots/02_classifica.png" alt="Schermata Classifica Serie C" width="260" /> | <img src="docs/screenshots/03_calendario.png" alt="Schermata Calendario Ostellato" width="260" /> |
+| Campionati (Serie C) | Classifica | Calendario Ostellato | Dettaglio Squadra |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01_campionati.png" alt="Schermata Campionati Serie C" width="200" /> | <img src="docs/screenshots/02_classifica.png" alt="Schermata Classifica Serie C" width="200" /> | <img src="docs/screenshots/03_calendario.png" alt="Schermata Calendario Ostellato" width="200" /> | <img src="docs/screenshots/04_dettaglio_squadra.png" alt="Schermata Dettaglio Squadra" width="200" /> |
 
 ## Caratteristiche principali
 
