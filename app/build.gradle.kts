@@ -25,8 +25,8 @@ fun volleySecret(prop: String, env: String): String? =
         ?: volleyLocalProps.getProperty(prop)?.takeIf { it.isNotBlank() }
         ?: System.getenv(env)?.takeIf { it.isNotBlank() }
 
-val appVersionCode = volleySecret("volley.versionCode", "VOLLEY_VERSION_CODE")?.toIntOrNull() ?: 1
-val appVersionName = volleySecret("volley.versionName", "VOLLEY_VERSION_NAME") ?: "1.0.0"
+val appVersionCode = volleySecret("volley.versionCode", "VOLLEY_VERSION_CODE")?.toIntOrNull() ?: 10001
+val appVersionName = volleySecret("volley.versionName", "VOLLEY_VERSION_NAME") ?: "1.0.1"
 
 android {
     namespace = "it.volley.ostellato"

@@ -6,6 +6,11 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-21
+
+### Modificato
+- Incremento versione (`versionName` `1.0.1`, `versionCode` `10001`) per pubblicazione su Google Play Console e aggiornamento pacchetti release APK/AAB.
+
 ## [1.0.0] - 2026-12-15
 
 Prima release ufficiale dell'app Android nativa di **ASD Volley Ostellato 2008**.
@@ -35,5 +40,6 @@ Prima release ufficiale dell'app Android nativa di **ASD Volley Ostellato 2008**
 - Ottimizzazione release con **R8** (minificazione codice + resource shrinking) e distribuzione sia **APK firmato** che **Android App Bundle (`.aab`)** per Google Play Store.
 - Traffico di rete esclusivamente **HTTPS** (`network_security_config.xml`), nessuna pubblicità, nessun tracciamento, nessun account richiesto ([Informativa Privacy](https://github.com/ThrPaacj/volley-ostellato-rb/blob/master/PRIVACY_POLICY.md)).
 
-[Unreleased]: https://github.com/ThrPaacj/volley-ostellato-rb/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ThrPaacj/volley-ostellato-rb/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/ThrPaacj/volley-ostellato-rb/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ThrPaacj/volley-ostellato-rb/releases/tag/v1.0.0
