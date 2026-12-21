@@ -6,6 +6,12 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-21
+
+### Modificato
+- Aggiornato livello API target e di compilazione ad **Android 16 (`targetSdk 36` / `compileSdk 36`)** per conformità ai requisiti Google Play Store (`versionCode` `10002`).
+- Aggiornati Android Gradle Plugin a `8.9.1` e Gradle Wrapper a `8.11.1`.
+
 ## [1.0.1] - 2026-12-21
 
 ### Modificato
@@ -40,6 +46,7 @@ Prima release ufficiale dell'app Android nativa di **ASD Volley Ostellato 2008**
 - Ottimizzazione release con **R8** (minificazione codice + resource shrinking) e distribuzione sia **APK firmato** che **Android App Bundle (`.aab`)** per Google Play Store.
 - Traffico di rete esclusivamente **HTTPS** (`network_security_config.xml`), nessuna pubblicità, nessun tracciamento, nessun account richiesto ([Informativa Privacy](https://github.com/ThrPaacj/volley-ostellato-rb/blob/master/PRIVACY_POLICY.md)).
 
-[Unreleased]: https://github.com/ThrPaacj/volley-ostellato-rb/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/ThrPaacj/volley-ostellato-rb/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/ThrPaacj/volley-ostellato-rb/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/ThrPaacj/volley-ostellato-rb/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ThrPaacj/volley-ostellato-rb/releases/tag/v1.0.0

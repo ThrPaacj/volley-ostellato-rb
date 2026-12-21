@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
     private val refreshRepo by lazy { RefreshRepository(db) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Android 15 (targetSdk 35) edge-to-edge compliance: deep navy header
+        // Android 15+ (targetSdk 36) edge-to-edge compliance: deep navy header
         // flows behind a transparent status bar with light icons; light canvas
         // flows cleanly behind the navigation bar.
         enableEdgeToEdge(

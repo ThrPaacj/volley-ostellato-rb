@@ -9,7 +9,7 @@ and configured for **Google Play Store** distribution via Android App Bundle
 ## Stack
 
 - Kotlin + Jetpack Compose (Material3) + Room + OkHttp/Jsoup + Coil.
-- `minSdk=29` (Android 10), `targetSdk=35`, `compileSdk=35`, JDK 17, AGP 8.5.2,
+- `minSdk=29` (Android 10), `targetSdk=36`, `compileSdk=36`, JDK 17, AGP 8.9.1,
   Kotlin 2.0.20, KSP (Room compiler).
 - Modules mirror `volley`: `model` (pure) / `data` (Room + scraper) / `ui`
   (Compose + `ui/theme/` Gialloblù design system).
@@ -57,7 +57,7 @@ $env:PATH="$env:JAVA_HOME\bin;$env:PATH"
 ```
 
 Android SDK: `%LOCALAPPDATA%\Android\Sdk` with `platform-tools`,
-`platforms;android-35`, `build-tools;35.0.0`. `local.properties` (gitignored)
+`platforms;android-36`, `build-tools;36.0.0`. `local.properties` (gitignored)
 holds `sdk.dir` + optional release-signing secrets (`volley.keystore.*`,
 or `VOLLEY_KEYSTORE_*` env). Without keystore, release stays
 `app-release-unsigned.apk`; with keystore it is signed `app-release.apk`.

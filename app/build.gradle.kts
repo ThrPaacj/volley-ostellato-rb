@@ -25,12 +25,12 @@ fun volleySecret(prop: String, env: String): String? =
         ?: volleyLocalProps.getProperty(prop)?.takeIf { it.isNotBlank() }
         ?: System.getenv(env)?.takeIf { it.isNotBlank() }
 
-val appVersionCode = volleySecret("volley.versionCode", "VOLLEY_VERSION_CODE")?.toIntOrNull() ?: 10001
-val appVersionName = volleySecret("volley.versionName", "VOLLEY_VERSION_NAME") ?: "1.0.1"
+val appVersionCode = volleySecret("volley.versionCode", "VOLLEY_VERSION_CODE")?.toIntOrNull() ?: 10002
+val appVersionName = volleySecret("volley.versionName", "VOLLEY_VERSION_NAME") ?: "1.0.2"
 
 android {
     namespace = "it.volley.ostellato"
-    compileSdk = 35
+    compileSdk = 36
 
     signingConfigs {
         val keystorePath = volleySecret("volley.keystore.path", "VOLLEY_KEYSTORE_PATH")
@@ -47,7 +47,7 @@ android {
     defaultConfig {
         applicationId = "it.volley.ostellato"
         minSdk = 29
-        targetSdk = 35
+        targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersionName
 

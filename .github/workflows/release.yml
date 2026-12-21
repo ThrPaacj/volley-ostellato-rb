@@ -125,6 +125,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Ensure Android API 36 SDK is installed
+        run: |
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK_DIR/platforms/android-36" ]; then
+            yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+            "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+          fi
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
@@ -272,7 +280,7 @@ jobs:
           |---|---|
           | **Versione** | `{version_name}` (`versionCode: {version_code}`) |
           | **Package ID** | `it.volley.ostellato` |
-          | **Requisiti** | Android 10 o superiore (`minSdk 29` / `targetSdk 35`) |
+          | **Requisiti** | Android 10 o superiore (`minSdk 29` / `targetSdk 36`) |
           | **Commit** | [`{commit_short}`](https://github.com/{repo}/commit/{os.environ["COMMIT_SHA"]}) |
 
           ---

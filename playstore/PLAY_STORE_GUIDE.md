@@ -2,7 +2,7 @@
 
 Questa app è già configurata per la distribuzione su **Google Play Store** in formato **Android App Bundle (`.aab`)** con:
 - `applicationId`: `it.volley.ostellato`
-- `minSdk = 29` (Android 10) / `targetSdk = 35` / `compileSdk = 35` (Android 15)
+- `minSdk = 29` (Android 10) / `targetSdk = 36` / `compileSdk = 36` (Android 16)
 - Supporto **Edge-to-Edge** per Android 15 (`enableEdgeToEdge()`)
 - Ottimizzazione release **R8** (`isMinifyEnabled = true`, `isShrinkResources = true`) + regole ProGuard dedicate
 - Sicurezza di rete HTTPS-only (`network_security_config.xml`), backup rules (`data_extraction_rules.xml`), configurazione lingua (`locales_config.xml`) e `<queries>` per Android 11+
@@ -37,7 +37,7 @@ volley.key.password=LA_TUA_PASSWORD_CHIAVE
 
 ## 2. Generare l'Android App Bundle (`.aab`) firmato
 
-Con JDK 17 e Android SDK (API 35):
+Con JDK 17 e Android SDK (API 36):
 
 ```bash
 ./gradlew :app:testDebugUnitTest

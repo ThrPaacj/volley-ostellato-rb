@@ -14,7 +14,7 @@
   <a href="https://github.com/ThrPaacj/volley-ostellato-rb/actions/workflows/android.yml">
     <img src="https://github.com/ThrPaacj/volley-ostellato-rb/actions/workflows/android.yml/badge.svg" alt="Android CI" />
   </a>
-  <img src="https://img.shields.io/badge/Android-10%2B%20(API%2029--35)-3DDC84?logo=android&logoColor=white" alt="Android 10+" />
+  <img src="https://img.shields.io/badge/Android-10%2B%20(API%2029--36)-3DDC84?logo=android&logoColor=white" alt="Android 10+" />
 </p>
 
 Applicazione Android nativa ufficiale nello stile Gialloblù di [**volleyostellato.com**](https://volleyostellato.com), distribuita sia tramite **GitHub Releases (APK firmato)** sia pronta per **Google Play Store (Android App Bundle `.aab`)**.
@@ -44,17 +44,17 @@ Ogni release include inoltre l'Android App Bundle (`.aab`), la mappa di deoffusc
 
 ## Caratteristiche principali
 
-- **Stile coordinato con `volleyostellato.com`**: palette Gialloblù (`#061527` / `#0A2540` navy + `#FFD700` oro + superfici chiare `#F4F6F9` / `#FFFFFF`), font **Poppins** integrato offline, stemma ufficiale del club, header edge-to-edge (Android 10–15).
+- **Stile coordinato con `volleyostellato.com`**: palette Gialloblù (`#061527` / `#0A2540` navy + `#FFD700` oro + superfici chiare `#F4F6F9` / `#FFFFFF`), font **Poppins** integrato offline, stemma ufficiale del club, header edge-to-edge (Android 10–16).
 - **Offline-first**: database locale Room pre-popolato (`assets/seed.db`), consultabile anche in modalità aereo.
 - **Aggiornamento automatico e manuale**: auto-refresh silenzioso all'apertura (`ON_START`, soglia 6 ore per campionato) + pulsante **Aggiorna dati** con cooldown di 15 minuti.
 - **Navigazione palestra**: pulsante **Naviga** che apre l'app di mappe senza richiedere permessi di localizzazione.
 - **Dettaglio squadra**: tocco sul nome di qualsiasi squadra per visualizzare tutte le sue gare della stagione.
-- **Pronta per Google Play Store**: formato `.aab` (`bundleRelease`), `minSdk=29` / `targetSdk=35`, R8 + resource shrinking, traffico HTTPS-only (`network_security_config.xml`), icone adattive + asset Play Store in `playstore/`, `PRIVACY_POLICY.md` e CI GitHub Actions.
+- **Pronta per Google Play Store**: formato `.aab` (`bundleRelease`), `minSdk=29` / `targetSdk=36`, R8 + resource shrinking, traffico HTTPS-only (`network_security_config.xml`), icone adattive + asset Play Store in `playstore/`, `PRIVACY_POLICY.md` e CI GitHub Actions.
 
 ## Stack tecnico
 
 - Kotlin 2.0.20 + Jetpack Compose (Material 3) + Room + OkHttp / Jsoup + Coil
-- `minSdk = 29` (Android 10), `targetSdk = 35`, `compileSdk = 35`, JDK 17, AGP 8.5.2, KSP
+- `minSdk = 29` (Android 10), `targetSdk = 36`, `compileSdk = 36`, JDK 17, AGP 8.9.1, KSP
 
 ## Comandi di build e test
 
